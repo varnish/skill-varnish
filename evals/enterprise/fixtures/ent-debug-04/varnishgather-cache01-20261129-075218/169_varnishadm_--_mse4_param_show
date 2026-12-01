@@ -1,0 +1,13 @@
+--------------------------------
+Item 169: varnishadm -- mse4.param.show
+--------------------------------
+memcache_chunksize                               4M [bytes] (default)
+storage_statelog_path                            /var/lib/mse [string] (default)
+require_all_devices                              false [bool] (default)
+default_subdivisions                             1 [unsigned] (default)
+default_reorder_interval                         2 [double] (default)
+eviction_busy_promotion                          4 [unsigned] (default)
+default_store_select                             smooth [string] (default)
+default_category                                 pages [string]
+log_background_chunk_faults                      false [bool] (default)
+

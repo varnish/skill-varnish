@@ -1,0 +1,5 @@
+--------------------------------
+Item 168: varnishadm -- panic.show
+--------------------------------
+Command failed with error code 300
+Child has not panicked or panic has been cleared

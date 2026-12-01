@@ -1,0 +1,20 @@
+Backend name                   Admin      Probe                Last updated
+boot.origin                    probe      Healthy (no probe)   Sun, 29 Nov 2026 08:31:56 GMT
+boot.udo.cluster.cluster_cache02 probe      Healthy 7/8         
+  Current states  good:  7 threshold:  3 window:  8
+  Average response time of good probes: 0.000750
+  Oldest ================================================== Newest
+  ----------------------------------------------------------444444 Good IPv4
+  ----------------------------------------------------------XXXXXX Good Xmit
+  ----------------------------------------------------------RRRRRR Good Recv
+  -------------------------------------------------------HH-HHHHHH Happy
+ Sun, 29 Nov 2026 08:32:01 GMT
+boot.udo.cluster.cluster_cache01 probe      Healthy 8/8         
+  Current states  good:  8 threshold:  3 window:  8
+  Average response time of good probes: 0.005268
+  Oldest ================================================== Newest
+  ---------------------------------------------------------4444444 Good IPv4
+  ---------------------------------------------------------XXXXXXX Good Xmit
+  ---------------------------------------------------------RRRRRRR Good Recv
+  -------------------------------------------------------HHHHHHHHH Happy
+ Sun, 29 Nov 2026 08:31:56 GMT

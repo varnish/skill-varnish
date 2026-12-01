@@ -1,0 +1,7 @@
+{
+  "name": "varnish",
+  "description": "Skills for Varnish Cache 9.0+ and Varnish Enterprise 6.0: VCL, configuration, testing, logging and troubleshooting.",
+  "version": "0.1.0",
+  "author": { "name": "Varnish Software" },
+  "license": "BSD-2-Clause"
+}

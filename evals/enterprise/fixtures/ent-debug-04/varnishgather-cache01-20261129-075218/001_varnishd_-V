@@ -1,0 +1,8 @@
+--------------------------------
+Item 1: varnishd -V
+--------------------------------
+varnishd (varnish-plus-6.0.18r8 revision 73dd28969ac8cdd5dba7d2af2841a01993d6e816)
+Copyright (c) 2006 Verdens Gang AS
+Copyright (c) 2006-2026 Varnish Software AS
+This build of Varnish Enterprise requires a license file.
+Support: Varnish Software <support@varnish-software.com>

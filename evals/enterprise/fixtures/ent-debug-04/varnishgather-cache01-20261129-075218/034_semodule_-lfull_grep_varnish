@@ -1,0 +1,4 @@
+--------------------------------
+Item 34: semodule -lfull | grep varnish
+--------------------------------
+/usr/bin/varnishgather: 118: semodule: not found

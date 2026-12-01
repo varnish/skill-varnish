@@ -1,0 +1,75 @@
+*   << Request  >> 2053      
+-   Begin          req 2052 rxreq
+-   Timestamp      Start: 1795941202.018606 0.000000 0.000000
+-   Timestamp      Req: 1795941202.018606 0.000000 0.000000
+-   ReqStart       10.20.0.1 58374 http http
+-   ReqMethod      GET
+-   ReqURL         /page/4
+-   ReqProtocol    HTTP/1.1
+-   ReqHeader      Host: www.shop.example
+-   ReqHeader      User-Agent: curl/8.23.0
+-   ReqHeader      Accept: */*
+-   ReqHeader      X-Forwarded-For: 10.20.0.1
+-   VCL_call       RECV
+-   VCL_return     hash
+-   VCL_call       HASH
+-   VCL_return     lookup
+-   VCL_call       MISS
+-   VCL_return     fetch
+-   Link           bereq 2054 fetch
+-   Timestamp      Fetch: 1795941202.018937 0.000331 0.000331
+-   RespProtocol   HTTP/1.1
+-   RespStatus     503
+-   RespReason     Backend fetch failed
+-   RespHeader     Date: Sun, 29 Nov 2026 08:33:22 GMT
+-   RespHeader     Server: Varnish
+-   RespHeader     Content-Type: text/html; charset=utf-8
+-   RespHeader     Retry-After: 5
+-   RespHeader     X-Varnish: 2053
+-   RespHeader     Age: 0
+-   RespHeader     Via: 1.1 varnish (Varnish/6.0)
+-   VCL_call       DELIVER
+-   VCL_return     deliver
+-   Timestamp      Process: 1795941202.018960 0.000354 0.000022
+-   RespHeader     Content-Length: 281
+-   RespHeader     Connection: keep-alive
+-   MSE4_ObjIter   0.000075 281 0.000074 0.000000
+-   Timestamp      Resp: 1795941202.019051 0.000445 0.000092
+-   ReqAcct        86 0 86 249 281 530
+-   End            
+**  << BeReq    >> 2054      
+--  Begin          bereq 2053 fetch
+--  VCL_use        boot
+--  Timestamp      Start: 1795941202.018745 0.000000 0.000000
+--  BereqMethod    GET
+--  BereqURL       /page/4
+--  BereqProtocol  HTTP/1.1
+--  BereqHeader    Host: www.shop.example
+--  BereqHeader    User-Agent: curl/8.23.0
+--  BereqHeader    Accept: */*
+--  BereqHeader    X-Forwarded-For: 10.20.0.1
+--  BereqHeader    Accept-Encoding: gzip
+--  BereqHeader    X-Varnish: 2054
+--  VCL_call       BACKEND_FETCH
+--  VCL_return     fetch
+--  Timestamp      Fetch: 1795941202.018773 0.000028 0.000028
+--  FetchError     Director app returned no backend
+--  FetchError     No backend
+--  Timestamp      Beresp: 1795941202.018788 0.000043 0.000015
+--  Timestamp      Error: 1795941202.018791 0.000046 0.000003
+--  BerespProtocol HTTP/1.1
+--  BerespStatus   503
+--  BerespReason   Service Unavailable
+--  BerespReason   Backend fetch failed
+--  BerespHeader   Date: Sun, 29 Nov 2026 08:33:22 GMT
+--  BerespHeader   Server: Varnish
+--  VCL_call       BACKEND_ERROR
+--  BerespHeader   Content-Type: text/html; charset=utf-8
+--  BerespHeader   Retry-After: 5
+--  VCL_return     deliver
+--  Storage        mse4_ephemeral s0
+--  MSE4_NewObject 1 665 0.000035 0.000002 0.000002
+--  Length         281
+--  BereqAcct      0 0 0 0 0 0
+--  End            
+

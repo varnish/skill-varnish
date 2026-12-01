@@ -1,0 +1,107 @@
+# Enterprise counters the image does not emit until a feature runs.
+# Merged into enterprise-counters.txt by tools/gen-names.sh. '*' = dynamic part.
+#
+# Source: https://docs.varnish-software.com/varnish-high-availability/monitoring/
+# (VHA6 stats via vmod_kvstore; '*' is the VCL name, "boot" in the example).
+KVSTORE.vha6_stats.*.broadcast_candidates
+KVSTORE.vha6_stats.*.broadcasts
+KVSTORE.vha6_stats.*.fetch_peer
+KVSTORE.vha6_stats.*.fetch_origin
+KVSTORE.vha6_stats.*.fetch_origin_deliver
+KVSTORE.vha6_stats.*.fetch_peer_insert
+KVSTORE.vha6_stats.*.error_fetch
+KVSTORE.vha6_stats.*.error_fetch_insert
+KVSTORE.vha6_stats.*.broadcast_skip
+# Source: https://docs.varnish-software.com/varnish-high-availability/monitoring/
+# (names also present in the shipped VHA VCL, varnish-plus-ha 6.0.18r8).
+KVSTORE.vha6_stats.*.error_bad_token
+KVSTORE.vha6_stats.*.error_version_mismatch
+#
+# Source: https://docs.varnish-software.com/varnish-enterprise/vmods/accounting/
+# (vmod_accounting: ACCG.<namespace>.<key>.<stat_name>, 50 predefined counters per key).
+ACCG.*.*.client_req_count
+ACCG.*.*.client_req_hdrbytes
+ACCG.*.*.client_req_bodybytes
+ACCG.*.*.client_resp_hdrbytes
+ACCG.*.*.client_resp_bodybytes
+ACCG.*.*.client_hit_count
+ACCG.*.*.client_grace_hit_count
+ACCG.*.*.client_hit_req_hdrbytes
+ACCG.*.*.client_hit_req_bodybytes
+ACCG.*.*.client_hit_resp_hdrbytes
+ACCG.*.*.client_hit_resp_bodybytes
+ACCG.*.*.client_miss_count
+ACCG.*.*.client_miss_req_hdrbytes
+ACCG.*.*.client_miss_req_bodybytes
+ACCG.*.*.client_miss_resp_hdrbytes
+ACCG.*.*.client_miss_resp_bodybytes
+ACCG.*.*.client_pass_count
+ACCG.*.*.client_pass_req_hdrbytes
+ACCG.*.*.client_pass_req_bodybytes
+ACCG.*.*.client_pass_resp_hdrbytes
+ACCG.*.*.client_pass_resp_bodybytes
+ACCG.*.*.client_synth_count
+ACCG.*.*.client_synth_req_hdrbytes
+ACCG.*.*.client_synth_req_bodybytes
+ACCG.*.*.client_synth_resp_hdrbytes
+ACCG.*.*.client_synth_resp_bodybytes
+ACCG.*.*.client_pipe_count
+ACCG.*.*.client_pipe_req_hdrbytes
+ACCG.*.*.client_pipe_req_bodybytes
+ACCG.*.*.client_pipe_resp_hdrbytes
+ACCG.*.*.client_pipe_resp_bodybytes
+ACCG.*.*.client_200_count
+ACCG.*.*.client_304_count
+ACCG.*.*.client_404_count
+ACCG.*.*.client_503_count
+ACCG.*.*.client_2xx_count
+ACCG.*.*.client_3xx_count
+ACCG.*.*.client_4xx_count
+ACCG.*.*.client_5xx_count
+ACCG.*.*.backend_req_count
+ACCG.*.*.backend_req_hdrbytes
+ACCG.*.*.backend_req_bodybytes
+ACCG.*.*.backend_resp_hdrbytes
+ACCG.*.*.backend_resp_bodybytes
+ACCG.*.*.backend_200_count
+ACCG.*.*.backend_304_count
+ACCG.*.*.backend_404_count
+ACCG.*.*.backend_503_count
+ACCG.*.*.backend_2xx_count
+ACCG.*.*.backend_3xx_count
+ACCG.*.*.backend_4xx_count
+ACCG.*.*.backend_5xx_count
+#
+# Source: https://docs.varnish-software.com/varnish-enterprise/features/cluster/, "Metrics"
+# (cluster.vcl stats via vmod_kvstore; '*' is the VCL name, e.g. "boot". Seen in the
+# 6.0.18r8 image with a two-node cluster.vcl VTC: error_token, self_identified.)
+KVSTORE.cluster_stats.*.error_token
+KVSTORE.cluster_stats.*.error_fallback_limit
+KVSTORE.cluster_stats.*.error_unhealthy
+KVSTORE.cluster_stats.*.skipped
+KVSTORE.cluster_stats.*.passed
+KVSTORE.cluster_stats.*.hitmiss
+KVSTORE.cluster_stats.*.self_identified
+#
+# Source: https://docs.varnish-software.com/varnish-enterprise/features/mse_4/categories/, "Content categories and Varnish counters"
+# (per-category MSE4 counters, only present when mse4.conf defines categories; '*' is the
+# category path in parentheses, e.g. "(media.video)". Names from the 6.0.18r8 image.)
+MSE4_CAT.*.g_bytes
+MSE4_CAT.*.g_bytes_ephemeral
+MSE4_CAT.*.g_bytes_persisted
+MSE4_CAT.*.g_bytes_pass
+MSE4_CAT.*.g_objects
+MSE4_CAT.*.g_objects_ephemeral
+MSE4_CAT.*.g_objects_persisted
+MSE4_CAT.*.g_objects_pass
+MSE4_CAT.*.g_allocations
+MSE4_CAT.*.c_allocation
+MSE4_CAT.*.c_allocation_ephemeral
+MSE4_CAT.*.c_allocation_persisted
+MSE4_CAT.*.c_allocation_pass
+MSE4_CAT.*.c_free
+MSE4_CAT.*.c_free_ephemeral
+MSE4_CAT.*.c_free_persisted
+MSE4_CAT.*.c_free_pass
+MSE4_CAT.*.c_memcache_hit
+MSE4_CAT.*.c_memcache_miss

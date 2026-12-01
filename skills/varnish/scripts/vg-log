@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+#
+# vg-log: read the binary varnishlog.raw of an extracted varnishgather
+# with varnishlog, varnishncsa or varnishlog-json, either from a local
+# install or from the official varnish:<version> Docker image that
+# matches the gather. Read-only: the gather is mounted read-only.
+#
+# -s prints a summary report; otherwise the arguments after -- go straight
+# to the tool. The gather is untrusted input: prefer -m docker for a gather
+# you did not produce, so the readers run in a container.
+
+set -u
+PROG=vg-log
+
+usage() {
+    cat <<EOF
+Usage: $PROG [-g GATHER_DIR] [-m auto|local|docker] [-t log|ncsa|json] [-n] [--] TOOL_ARGS...
+       $PROG [-g GATHER_DIR] [-m auto|local|docker] -s
+
+  -g DIR   extracted gather containing varnishlog.raw (default: .)
+  -m MODE  auto (default): local tools if they are of the gather's release
+           series, else docker
+           local: tool from PATH; docker: image varnish:<gather version>
+  -t TOOL  log (default) = varnishlog, ncsa = varnishncsa,
+           json = varnishlog-json (all three ship with Varnish Cache)
+  -s       summary report: time span, handling and status mix,
+           response times, 5xx URLs, FetchError and VCL_Error reasons,
+           uncacheable responses, incomplete or overflowed transactions
+  -n       dry run: print the command instead of running it
+  -h, --help  this help
+
+Examples:
+  $PROG -g DIR -s
+  $PROG -g DIR -- -g request -q 'RespStatus >= 500'
+  $PROG -g DIR -t ncsa -- -F '%{Varnish:handling}x %s %U %D'
+  $PROG -g DIR -t json -- -g request -q 'FetchError'
+
+Options come first; tool arguments only after --. No argument at all prints
+this help.
+
+Exit status: tool's status; 1 when -s could not read the log (no summary
+is printed); 2 on usage error or missing varnishlog.raw.
+EOF
+}
+
+die() { printf '%s: %s\n' "$PROG" "$1" >&2; exit 2; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+MODE=auto TOOL=log G=. DRY=0 SUMMARY=0
+[ $# -eq 0 ] && { usage >&2; exit 2; }
+[ "${1:-}" = "--help" ] && { usage; exit 0; }
+while getopts ':g:m:t:snh' opt; do
+    case $opt in
+        g) G=$OPTARG ;;
+        m) MODE=$OPTARG ;;
+        t) TOOL=$OPTARG ;;
+        s) SUMMARY=1 ;;
+        n) DRY=1 ;;
+        h) usage; exit 0 ;;
+        :) die "option -$OPTARG needs an argument" ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
+DASHDASH=0
+[ "$OPTIND" -gt 1 ] && [ "${@:OPTIND-1:1}" = "--" ] && DASHDASH=1
+shift $((OPTIND - 1))
+# Options stop at the first non-option word: "vg-log -m docker DIR -s" would
+# pass "DIR -s" to the tool. Catch it instead of running a surprising command.
+if [ $# -gt 0 ] && [ "$DASHDASH" -eq 0 ]; then
+    die "unexpected argument '$1': options (-g DIR, -s, ...) go first, tool arguments after -- (see -h)"
+fi
+
+case $MODE in auto|local|docker) ;; *) die "bad mode '$MODE' (auto, local, docker)" ;; esac
+case $TOOL in
+    log) BIN=varnishlog ;;
+    ncsa) BIN=varnishncsa ;;
+    json) BIN=varnishlog-json ;;
+    *) die "bad tool '$TOOL' (log, ncsa, json)" ;;
+esac
+RAW=$G/varnishlog.raw
+[ -L "$RAW" ] && die "$RAW is a symbolic link; refusing to follow it"
+[ -f "$RAW" ] || die "no varnishlog.raw in $G (gather taken with -L?)"
+
+# Release of the varnishd that wrote the gather, e.g. "varnish-9.1.0".
+GREL=""
+for f in "$G"/*varnishd_-V; do
+    [ -f "$f" ] && [ ! -L "$f" ] && GREL=$(sed -n 's/.*(\(varnish-[a-z0-9.-]*\) revision.*/\1/p' "$f" | head -1)
+    break
+done
+case $GREL in
+    varnish-plus-*) die "$GREL is Varnish Enterprise: use the vg-log of the varnish-enterprise skill" ;;
+esac
+# Image tag: "varnish-9.1.0" -> 9.1.0
+GVER=$(printf '%s\n' "$GREL" | sed -n 's/^varnish-\([0-9][0-9.]*\)$/\1/p')
+
+# series RELEASE: product and major.minor, e.g. "varnish-plus-6.0", "varnish-9.1".
+series() { printf '%s\n' "$1" | sed 's/^\(varnish-\(plus-\)\{0,1\}[0-9]*\.[0-9]*\).*/\1/'; }
+# local_mismatch: why the tools in PATH cannot be trusted with this gather
+# (empty when they match or when either release is unknown).
+local_mismatch() {
+    local lrel
+    [ -n "$GREL" ] && have varnishd || return 0
+    lrel=$(varnishd -V 2>&1 | sed -n 's/.*(\(varnish-[a-z0-9.-]*\) revision.*/\1/p' | head -1)
+    [ -n "$lrel" ] && [ "$(series "$lrel")" != "$(series "$GREL")" ] &&
+        printf 'local tools are %s, the gather is %s: the binary log format differs between release series' "$lrel" "$GREL"
+    return 0
+}
+
+if [ "$MODE" = auto ]; then
+    if have varnishlog; then
+        WHY=$(local_mismatch)
+        if [ -z "$WHY" ]; then MODE=local
+        elif have docker && [ -n "$GVER" ]; then
+            printf '%s: %s; using docker\n' "$PROG" "$WHY" >&2; MODE=docker
+        else die "$WHY; install docker or tools of the gather's release"
+        fi
+    elif have docker; then MODE=docker
+    else die "neither varnishlog nor docker in PATH; install varnish or docker"
+    fi
+elif [ "$MODE" = local ]; then
+    WHY=$(local_mismatch)
+    [ -n "$WHY" ] && printf '%s: warning: %s (use -m docker)\n' "$PROG" "$WHY" >&2
+fi
+if [ "$MODE" = docker ]; then
+    have docker || die "docker not in PATH"
+    [ -n "$GVER" ] || die "cannot read a Varnish Cache version from *varnishd_-V; use -m local"
+    ABS=$(cd "$G" && pwd) || die "cannot resolve $G"
+    case $ABS in *:*) die "docker cannot mount a path that contains ':' ($ABS); move the gather" ;; esac
+    IMAGE=varnish:$GVER
+fi
+
+# run BINARY ARGS...: run a log tool on the raw file, locally or in docker.
+# Times are printed in UTC in both modes.
+run() {
+    local bin=$1; shift
+    if [ "$MODE" = docker ]; then
+        set -- docker run --rm -e TZ=UTC -v "$ABS:/gather:ro" "$IMAGE" "$bin" -r /gather/varnishlog.raw "$@"
+    else
+        have "$bin" || die "$bin not in PATH (use -m docker)"
+        set -- env TZ=UTC "$bin" -r "$RAW" "$@"
+    fi
+    if [ "$DRY" -eq 1 ]; then printf '%q ' "$@"; echo; return 0; fi
+    "$@"
+}
+
+if [ "$SUMMARY" -eq 0 ]; then
+    run "$BIN" "$@"
+    exit $?
+fi
+
+# ------------------------------------------------------------- summary
+if [ "$DRY" -eq 1 ]; then
+    run varnishncsa -F '%t %{Varnish:handling}x %s %{Varnish:time_firstbyte}x %U%q'
+    run varnishlog -g raw -i FetchError,VCL_Error,TTL
+    run varnishlog -g request -i VSL
+    exit 0
+fi
+
+# A reader that fails has read nothing: stop instead of reporting "none".
+failed() {
+    printf '%s: %s failed (status %s) on %s: no summary. Use tools of the release that wrote the gather (%s): -m docker\n' \
+        "$PROG" "$2" "$1" "$RAW" "${GREL:-see *varnishd_-V}" >&2
+    exit 1
+}
+
+NCSA=$(run varnishncsa -F '%t %{Varnish:handling}x %s %{Varnish:time_firstbyte}x %U%q') || failed $? varnishncsa
+RAWREC=$(run varnishlog -g raw -i FetchError,VCL_Error,TTL) || failed $? varnishlog
+VSLREC=$(run varnishlog -g request -i VSL) || failed $? varnishlog
+
+echo "== varnishlog.raw summary (${MODE}${IMAGE:+ $IMAGE}; client transactions, last vsl_space of traffic, times in UTC)"
+if [ -z "$NCSA" ]; then
+    echo "no complete client transactions in the log"
+else
+    awk '
+        { n++; if (n == 1) first = $1 " " $2; last = $1 " " $2
+          h[$3]++; s[$4]++; t[$3] += $5
+          if ($4 >= 500) { u[$4 " " $6]++; nu5++ } }
+        END {
+            printf "requests: %d, from %s to %s\n", n, first, last
+            printf "handling:"; for (k in h) printf " %s=%d (%.1f%%)", k, h[k], 100 * h[k] / n; print ""
+            printf "status:  "; for (k in s) printf " %s=%d", k, s[k]; print ""
+            printf "avg time to first byte (s):"; for (k in h) printf " %s=%.4f", k, t[k] / h[k]; print ""
+            if (nu5) {
+                print "top 5xx (count status url):"
+                for (k in u) printf "%d %s\n", u[k], k | "sort -rn | head -10 | sed \"s/^/  /\""
+                close("sort -rn | head -10 | sed \"s/^/  /\"")
+            }
+        }' <<<"$NCSA"
+fi
+
+awk '
+    $2 == "FetchError" { m = $0; sub(/^ *[0-9]+ FetchError +[bc] /, "", m); fe[m]++; nfe++ }
+    $2 == "VCL_Error" { m = $0; sub(/^ *[0-9]+ VCL_Error +[bc] /, "", m); ve[m]++; nve++ }
+    $2 == "TTL" && $NF == "uncacheable" { unc[$4]++; nu++ }
+    $2 == "TTL" && $NF == "cacheable" { nc++ }
+    END {
+        if (nfe) { print "FetchError reasons (count reason):"; for (k in fe) printf "  %d %s\n", fe[k], k }
+        else print "FetchError: none"
+        if (nve) { print "VCL_Error messages (count message):"; for (k in ve) printf "  %d %s\n", ve[k], k }
+        else print "VCL_Error: none"
+        printf "backend responses: %d cacheable, %d uncacheable", nc, nu
+        if (nu) { printf " (by TTL source:"; for (k in unc) printf " %s=%d", k, unc[k]; printf ")" }
+        print ""
+    }' <<<"$RAWREC"
+
+# Reader-synthesized VSL records: "store overflow" = more transactions were
+# open at once than the reader's -L limit allows; "timeout" = transaction not finished within -T;
+# "flush" = still incomplete at the end of the file (normal for a dump).
+OVF=$(grep -c 'store overflow' <<<"$VSLREC")
+TMO=$(grep -cE 'VSL +timeout' <<<"$VSLREC")
+FLU=$(grep -cE 'VSL +flush' <<<"$VSLREC")
+if [ "$OVF" -gt 0 ]; then
+    echo "log store overflow: $OVF transaction(s) cut short; raise the reader's -L (transaction limit) or narrow the query"
+else
+    echo "log store overflow: none"
+fi
+echo "incomplete transactions: $TMO timed out (-T), $FLU still open at end of capture (expected in a ring dump)"
+exit 0

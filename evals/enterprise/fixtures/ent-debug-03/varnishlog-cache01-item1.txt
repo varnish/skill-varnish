@@ -1,0 +1,91 @@
+*   << Request  >> 2108      
+-   Begin          req 2107 rxreq
+-   Timestamp      Start: 1795941144.449131 0.000000 0.000000
+-   Timestamp      Req: 1795941144.449131 0.000000 0.000000
+-   ReqStart       10.20.0.1 57738 http http
+-   ReqMethod      GET
+-   ReqURL         /item/1
+-   ReqProtocol    HTTP/1.1
+-   ReqHeader      Host: www.shop.example
+-   ReqHeader      User-Agent: curl/8.23.0
+-   ReqHeader      Accept: */*
+-   ReqHeader      X-Forwarded-For: 10.20.0.1
+-   VCL_call       RECV
+-   VCL_return     hash
+-   VCL_call       HASH
+-   VCL_return     lookup
+-   VCL_call       MISS
+-   VCL_return     fetch
+-   Link           bereq 2109 fetch
+-   Timestamp      Fetch: 1795941144.450413 0.001283 0.001283
+-   RespProtocol   HTTP/1.1
+-   RespStatus     200
+-   RespReason     OK
+-   RespHeader     Content-Type: application/octet-stream
+-   RespHeader     Cache-Control: max-age=3600
+-   RespHeader     Content-Length: 8192
+-   RespHeader     Date: Sun, 29 Nov 2026 08:32:24 GMT
+-   RespHeader     X-Cluster-Trace: cache01->MISS, origin
+-   RespHeader     X-Varnish: 2108
+-   RespHeader     Age: 0
+-   RespHeader     Via: 1.1 varnish (Varnish/6.0)
+-   VCL_call       DELIVER
+-   RespUnset      X-Cluster-Trace: cache01->MISS, origin
+-   VCL_Log        accounting.set_namespace: cluster
+-   VCL_Log        accounting.add_key: client_deliver
+-   VCL_return     deliver
+-   Timestamp      Process: 1795941144.450435 0.001304 0.000022
+-   RespHeader     Accept-Ranges: bytes
+-   RespHeader     Connection: keep-alive
+-   MSE4_ObjIter   0.000039 8192 0.000037 0.000000
+-   Timestamp      Resp: 1795941144.450484 0.001353 0.000049
+-   ReqAcct        86 0 86 250 8192 8442
+-   End            
+**  << BeReq    >> 2109      
+--  Begin          bereq 2108 fetch
+--  VCL_use        boot
+--  Timestamp      Start: 1795941144.449180 0.000000 0.000000
+--  BereqMethod    GET
+--  BereqURL       /item/1
+--  BereqProtocol  HTTP/1.1
+--  BereqHeader    Host: www.shop.example
+--  BereqHeader    User-Agent: curl/8.23.0
+--  BereqHeader    Accept: */*
+--  BereqHeader    X-Forwarded-For: 10.20.0.1
+--  BereqHeader    Accept-Encoding: gzip
+--  BereqHeader    X-Varnish: 2109
+--  VCL_call       BACKEND_FETCH
+--  VCL_Log        Cluster: Not self-routing, this is a primary node
+--  VCL_return     fetch
+--  Timestamp      Fetch: 1795941144.449238 0.000058 0.000058
+--  Timestamp      Connected: 1795941144.449363 0.000183 0.000125
+--  BackendOpen    82 boot.origin 10.20.0.50 8080 10.20.0.11 53154 connect
+--  BackendStart   10.20.0.50 8080
+--  Timestamp      Bereq: 1795941144.449416 0.000236 0.000053
+--  Timestamp      Beresp: 1795941144.450316 0.001136 0.000900
+--  BerespProtocol HTTP/1.1
+--  BerespStatus   200
+--  BerespReason   OK
+--  BerespHeader   Content-Type: application/octet-stream
+--  BerespHeader   Cache-Control: max-age=3600
+--  BerespHeader   Content-Length: 8192
+--  BerespHeader   Connection: close
+--  BerespHeader   Date: Sun, 29 Nov 2026 08:32:24 GMT
+--  TTL            RFC 3600 10 0 1795941144 1795941144 1795941144 0 3600 cacheable
+--  VCL_call       BACKEND_RESPONSE
+--  BerespHeader   X-Cluster-Trace: cache01->MISS, origin
+--  VCL_Log        accounting.set_namespace: cluster
+--  VCL_Log        accounting.add_key: origin_backend_response
+--  VCL_return     deliver
+--  VCL_call       VHA_INTERNAL
+--  VCL_return     ok
+--  Timestamp      Process: 1795941144.450363 0.001183 0.000047
+--  Storage        mse4_ephemeral s0
+--  Fetch_Body     3 length stream
+--  BackendClose   82 boot.origin
+--  Timestamp      BerespBody: 1795941144.450470 0.001290 0.000107
+--  MSE4_NewObject 1 8608 0.000100 0.000004 0.000004
+--  Length         8192
+--  BereqAcct      154 0 154 129 8192 8321
+--  End            
+

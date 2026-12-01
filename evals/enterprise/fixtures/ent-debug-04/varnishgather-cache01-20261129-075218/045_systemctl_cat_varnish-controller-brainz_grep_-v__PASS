@@ -1,0 +1,4 @@
+--------------------------------
+Item 45: systemctl cat varnish-controller-brainz | grep -v _PASS
+--------------------------------
+/usr/bin/varnishgather: 118: systemctl: not found

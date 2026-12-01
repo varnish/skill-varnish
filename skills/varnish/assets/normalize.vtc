@@ -1,0 +1,53 @@
+varnishtest "query normalisation: tracking parameters"
+
+# The sub is inlined from normalize.vcl (same regexes); vcl_recv answers itself.
+varnish v1 -vcl {
+	import std;
+	backend default none;
+
+	sub vcl_recv {
+		if (req.url ~ "[?&](utm_[a-z_]+|gclid|fbclid|msclkid|mc_cid|mc_eid|_ga)=") {
+			set req.url = regsub(req.url, "\?", "?&");
+			set req.url = regsuball(req.url,
+			    "&(utm_[a-z_]+|gclid|fbclid|msclkid|mc_cid|mc_eid|_ga)=[^&]*", "");
+			set req.url = regsub(req.url, "\?&", "?");
+		}
+		set req.url = regsub(req.url, "[?&]+$", "");
+		set req.url = std.querysort(req.url);
+		return (synth(200));
+	}
+	sub vcl_synth {
+		set resp.http.X-Url = req.url;
+		return (deliver);
+	}
+} -start
+
+client c1 {
+	txreq -url "/p?utm_source=a&utm_medium=b"
+	rxresp
+	expect resp.http.X-Url == "/p"
+	txreq -url "/p?utm_source=a&a=1&b=2"
+	rxresp
+	expect resp.http.X-Url == "/p?a=1&b=2"
+	txreq -url "/p?a=1&gclid=x&b=2"
+	rxresp
+	expect resp.http.X-Url == "/p?a=1&b=2"
+	txreq -url "/p?a=1&b=2&fbclid=z"
+	rxresp
+	expect resp.http.X-Url == "/p?a=1&b=2"
+	txreq -url "/p?a=1&utm_source=a&utm_medium=b"
+	rxresp
+	expect resp.http.X-Url == "/p?a=1"
+	txreq -url "/p?a=1&utm_source=a&utm_medium=b&gclid=c&b=2"
+	rxresp
+	expect resp.http.X-Url == "/p?a=1&b=2"
+	txreq -url "/p"
+	rxresp
+	expect resp.http.X-Url == "/p"
+	txreq -url "/p?utm_source=a"
+	rxresp
+	expect resp.http.X-Url == "/p"
+	txreq -url "/p?b=2&a=1"
+	rxresp
+	expect resp.http.X-Url == "/p?a=1&b=2"
+} -run

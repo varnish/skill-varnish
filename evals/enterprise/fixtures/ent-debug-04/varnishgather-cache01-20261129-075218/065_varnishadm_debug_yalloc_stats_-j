@@ -1,0 +1,5 @@
+--------------------------------
+Item 65: varnishadm debug.yalloc_stats -j
+--------------------------------
+Command failed with error code 300
+yalloc is disabled

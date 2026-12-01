@@ -1,0 +1,99 @@
+varnishtest "Grace (stale-while-revalidate) and keep (conditional refetch)"
+
+# Run: varnishtest -v grace.vtc
+#
+# Part 1, grace: /g is fresh for 1s, then may be served stale for 10s.
+#   A request in the grace window gets the stale copy at once; the
+#   refresh runs in the background (the backend is held on a barrier
+#   until the client already has its answer, proving nobody waited).
+# Part 2, keep: /k has ttl 1s, grace 0s, keep 10s and an ETag.
+#   After expiry the request is a miss, but the kept copy turns the
+#   backend fetch into a conditional one; a 304 reuses the stored body.
+
+barrier b1 cond 2
+
+server s1 {
+	# Part 1: initial fetch
+	rxreq
+	expect req.url == "/g"
+	txresp -hdr "Cache-Control: max-age=1, stale-while-revalidate=10" \
+	    -body "v1"
+
+	# Part 1: background refresh, triggered by the grace hit
+	rxreq
+	expect req.url == "/g"
+	barrier b1 sync
+	txresp -hdr "Cache-Control: max-age=60" -body "v2"
+
+	# Part 2: initial fetch
+	rxreq
+	expect req.url == "/k"
+	txresp -hdr {ETag: "k1"} -body "kept body"
+
+	# Part 2: conditional refetch made possible by beresp.keep
+	rxreq
+	expect req.url == "/k"
+	expect req.http.If-None-Match == {"k1"}
+	txresp -status 304 -hdr {ETag: "k1"}
+} -start
+
+varnish v1 -vcl+backend {
+	sub vcl_backend_response {
+		if (bereq.url == "/k") {
+			set beresp.ttl = 1s;
+			set beresp.grace = 0s;
+			set beresp.keep = 10s;
+		}
+	}
+	sub vcl_deliver {
+		set resp.http.x-obj-ttl = obj.ttl;
+		set resp.http.x-obj-hits = obj.hits;
+	}
+} -start
+
+client c1 {
+	# Part 1: miss, stored with ttl 1s / grace 10s
+	txreq -url /g
+	rxresp
+	expect resp.body == "v1"
+	expect resp.http.x-obj-hits == 0
+
+	delay 1.5
+
+	# ttl expired, grace left: stale v1 delivered as a hit, no waiting
+	txreq -url /g
+	rxresp
+	expect resp.body == "v1"
+	expect resp.http.x-obj-hits == 1
+	expect resp.http.x-obj-ttl ~ "^-"
+
+	# now let the background fetch complete
+	barrier b1 sync
+	delay 0.5
+
+	# fresh v2 from the background fetch
+	txreq -url /g
+	rxresp
+	expect resp.body == "v2"
+	expect resp.http.x-obj-hits == 1
+} -run
+
+varnish v1 -expect cache_hit_grace == 1
+
+client c2 {
+	txreq -url /k
+	rxresp
+	expect resp.body == "kept body"
+
+	delay 1.5
+
+	# ttl and grace are over: miss, but the backend only sends a 304
+	txreq -url /k
+	rxresp
+	expect resp.status == 200
+	expect resp.body == "kept body"
+} -run
+
+varnish v1 -expect cache_miss == 3
+# the refresh of /k was a 304: the stored body was reused
+varnish v1 -expect fetch_304 == 1

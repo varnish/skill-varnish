@@ -1,0 +1,685 @@
+MGT.uptime                            16         0.94 Management process uptime
+MGT.child_start                             1         0.06 Child process started
+MGT.child_exit                             0         0.00 Child process normal exit
+MGT.child_stop                             0         0.00 Child process unexpected exit
+MGT.child_died                             0         0.00 Child process died (signal)
+MGT.child_dump                             0         0.00 Child process core dumped
+MGT.child_panic                             0         0.00 Child process panic
+MGT.vgs_registered                             0         0.00 Gravestone registered
+MGT.vgs_msg_rescued                             0         0.00 Gravestone messages rescued
+MGT.vgs_msg_frozen                             0         0.00 Gravestone messages frozen
+MGT.vgs_msg_cleared                             0         0.00 Gravestone messages cleared
+LICENSE.expiry                             0         0.00 Duration until license expires
+MAIN.summs                          2908       171.06 stat summ operations
+MAIN.uptime                            17         1.00 Child process uptime
+MAIN.sess_conn                           120         7.06 Sessions accepted
+MAIN.sess_drop                             0         0.00 Sessions dropped
+MAIN.sess_fail                             0         0.00 Session accept failures
+MAIN.sess_fail_econnaborted                             0         0.00 Session accept failures: connection aborted
+MAIN.sess_fail_eintr                             0         0.00 Session accept failures: interrupted system call
+MAIN.sess_fail_emfile                             0         0.00 Session accept failures: too many open files
+MAIN.sess_fail_ebadf                             0         0.00 Session accept failures: bad file descriptor
+MAIN.sess_fail_enomem                             0         0.00 Session accept failures: not enough memory
+MAIN.sess_fail_other                             0         0.00 Session accept failures: other
+MAIN.client_req_400                             0         0.00 Client requests received, subject to 400 errors
+MAIN.client_req_417                             0         0.00 Client requests received, subject to 417 errors
+MAIN.client_req                          2400       141.18 Good client requests received
+MAIN.esi_req                             0         0.00 ESI subrequests
+MAIN.esi_req_abort                             0         0.00 Aborted ESI subrequests
+MAIN.cache_hit                          1081        63.59 Cache hits
+MAIN.cache_hit_grace                             0         0.00 Cache grace hits
+MAIN.cache_hitpass                             0         0.00 Cache hits for pass.
+MAIN.cache_hitmiss                             0         0.00 Cache hits for miss.
+MAIN.cache_miss                          1319        77.59 Cache misses
+MAIN.backend_conn                          1316        77.41 Backend conn. success
+MAIN.backend_unhealthy                             0         0.00 Backend conn. not attempted
+MAIN.backend_busy                             0         0.00 Backend conn. too many
+MAIN.backend_fail                             0         0.00 Backend conn. failures
+MAIN.backend_reuse                             0         0.00 Backend conn. reuses
+MAIN.backend_recycle                             0         0.00 Backend conn. recycles
+MAIN.backend_retry                             0         0.00 Backend conn. retry
+MAIN.backend_wait                             0         0.00 Backend conn. waited in queue for a connection
+MAIN.backend_wait_fail                             0         0.00 Backend conn. waited in queue and did not get a connection
+MAIN.backend_tls_sess_reuse                             0         0.00 Backend TLS session reuses
+MAIN.backend_tls_sess_new                             0         0.00 Backend TLS new sessions
+MAIN.fetch_head                             0         0.00 Fetch no body (HEAD)
+MAIN.fetch_length                          1319        77.59 Fetch with Length
+MAIN.fetch_chunked                             0         0.00 Fetch chunked
+MAIN.fetch_eof                             0         0.00 Fetch EOF
+MAIN.fetch_bad                             0         0.00 Fetch bad T-E
+MAIN.fetch_none                             0         0.00 Fetch no body
+MAIN.fetch_1xx                             0         0.00 Fetch no body (1xx)
+MAIN.fetch_204                             0         0.00 Fetch no body (204)
+MAIN.fetch_304                             0         0.00 Fetch no body (304)
+MAIN.fetch_fast304                             0         0.00 Fast 304 inserts
+MAIN.fetch_stale_deliver                             0         0.00 Stale deliveries
+MAIN.fetch_stale_rearm                             0         0.00 Stale object rearmed
+MAIN.fetch_failed                             0         0.00 Fetch failed (all causes)
+MAIN.bgfetch_no_thread                             0         0.00 Background fetch failed (no thread)
+MAIN.pools                             2          .   Number of thread pools
+MAIN.threads                           200          .   Total number of threads
+MAIN.threads_limited                             0         0.00 Threads hit max
+MAIN.threads_created                           200        11.76 Threads created
+MAIN.threads_destroyed                             0         0.00 Threads destroyed
+MAIN.threads_failed                             0         0.00 Thread creation failed
+MAIN.thread_queue_len                             0          .   Length of session queue
+MAIN.task_track_slots                         58054          .   Available slots to track tasks
+MAIN.task_track_failed                             0         0.00 Failed to track a task
+MAIN.busy_sleep                            15         0.88 Number of requests sent to sleep on busy objhdr
+MAIN.busy_wakeup                            15         0.88 Number of requests woken after sleep on busy objhdr
+MAIN.busy_killed                             0         0.00 Number of requests killed after sleep on busy objhdr
+MAIN.sess_queued                             8         0.47 Sessions queued for thread
+MAIN.sess_dropped                             0         0.00 Sessions dropped for thread
+MAIN.req_dropped                             0         0.00 Requests dropped
+MAIN.req_reset                             0         0.00 Requests reset
+MAIN.n_object                           220          .   object structs made
+MAIN.n_object_hitmiss                             0          .   object structs made that are hit-for-miss
+MAIN.n_object_hitpass                             0          .   object structs made that are hit-for-pass
+MAIN.n_vampireobject                             0          .   unresurrected objects
+MAIN.n_objectcore                           231          .   objectcore structs made
+MAIN.n_objecthead                          1330          .   objecthead structs made
+MAIN.n_backend                             1          .   Number of backends
+MAIN.n_backend_cold                             0          .   Number of cold backends
+MAIN.n_backend_deleted                             0          .   Number of backends
+MAIN.n_expired                             0         0.00 Number of expired objects
+MAIN.n_superseded                             0         0.00 Number of superseded objects
+MAIN.n_lru_nuked                             0         0.00 Number of LRU nuked objects
+MAIN.n_lru_moved                             0         0.00 Number of LRU moved objects
+MAIN.n_lru_limited                             0         0.00 Reached nuke_limit
+MAIN.losthdr                             0         0.00 HTTP header overflows
+MAIN.s_sess                           120         7.06 Total sessions seen
+MAIN.s_pipe                             0         0.00 Total pipe sessions seen
+MAIN.s_connect                             0         0.00 Total CONNECT sessions seen
+MAIN.s_pass                             0         0.00 Total pass-ed requests seen
+MAIN.s_fetch                          1319        77.59 Total backend fetches initiated
+MAIN.s_synth                             0         0.00 Total synthetic responses made
+MAIN.s_req_hdrbytes                        216000     12705.88 Request header bytes
+MAIN.s_req_bodybytes                             0         0.00 Request body bytes
+MAIN.s_resp_hdrbytes                        617679     36334.06 Response header bytes
+MAIN.s_resp_bodybytes                    2516582400 148034258.82 Response body bytes
+MAIN.s_pipe_hdrbytes                             0         0.00 Pipe request header bytes
+MAIN.s_pipe_in                             0         0.00 Piped bytes from client
+MAIN.s_pipe_out                             0         0.00 Piped bytes to client
+MAIN.transit_stored                             0         0.00 Stored uncacheable body bytes
+MAIN.transit_buffered                             0         0.00 Buffered uncacheable response body bytes
+MAIN.s_connect_hdrbytes_in                             0         0.00 CONNECT request header bytes
+MAIN.s_connect_hdrbytes_out                             0         0.00 CONNECT response header bytes
+MAIN.s_connect_in                             0         0.00 CONNECT bytes tunnelled from client
+MAIN.s_connect_out                             0         0.00 CONNECT bytes tunnelled to client
+MAIN.sess_closed                             0         0.00 Session Closed
+MAIN.sess_closed_err                             0         0.00 Session Closed with error
+MAIN.sess_readahead                             0         0.00 Session Read Ahead
+MAIN.sess_herd                             0         0.00 Session herd
+MAIN.sc_rem_close                           120         7.06 Session OK  REM_CLOSE
+MAIN.sc_req_close                             0         0.00 Session OK  REQ_CLOSE
+MAIN.sc_req_http10                             0         0.00 Session Err REQ_HTTP10
+MAIN.sc_rx_bad                             0         0.00 Session Err RX_BAD
+MAIN.sc_rx_body                             0         0.00 Session Err RX_BODY
+MAIN.sc_rx_junk                             0         0.00 Session Err RX_JUNK
+MAIN.sc_rx_overflow                             0         0.00 Session Err RX_OVERFLOW
+MAIN.sc_rx_timeout                             0         0.00 Session Err RX_TIMEOUT
+MAIN.sc_tx_pipe                             0         0.00 Session OK  TX_PIPE
+MAIN.sc_tx_error                             0         0.00 Session Err TX_ERROR
+MAIN.sc_tx_eof                             0         0.00 Session OK  TX_EOF
+MAIN.sc_resp_close                             0         0.00 Session OK  RESP_CLOSE
+MAIN.sc_overload                             0         0.00 Session Err OVERLOAD
+MAIN.sc_pipe_overflow                             0         0.00 Session Err PIPE_OVERFLOW
+MAIN.sc_range_short                             0         0.00 Session Err RANGE_SHORT
+MAIN.sc_req_http20                             0         0.00 Session Err REQ_HTTP20
+MAIN.sc_vcl_failure                             0         0.00 Session Err VCL_FAILURE
+MAIN.sc_vdp_error                             0         0.00 Session Err VDP_FAILURE
+MAIN.sc_stream_failure                             0         0.00 Session Err VDP_ERROR_FETCH
+MAIN.sc_sock_closed                             0         0.00 Session OK SOCK_CLOSED
+MAIN.sc_rapid_reset                             0         0.00 Session Err RAPID_RESET
+MAIN.sc_bankrupt                             0         0.00 Session Err BANKRUPT
+MAIN.client_resp_500                             0         0.00 Delivery failed due to insufficient workspace.
+MAIN.ws_backend_overflow                             0         0.00 workspace_backend overflows
+MAIN.ws_client_overflow                             0         0.00 workspace_client overflows
+MAIN.ws_thread_overflow                             0         0.00 workspace_thread overflows
+MAIN.ws_session_overflow                             0         0.00 workspace_session overflows
+MAIN.shm_records                        151279      8898.76 SHM records
+MAIN.shm_writes                          6619       389.35 SHM writes
+MAIN.shm_flushes                             0         0.00 SHM flushes due to overflow
+MAIN.shm_cont                            33         1.94 SHM lock contention
+MAIN.shm_cycles                             0         0.00 SHM cycles through VSL space
+MAIN.shm_bytes                       4705036    276766.82 SHM bytes
+MAIN.backend_req                          1317        77.47 Backend requests made
+MAIN.n_vcl                             1          .   Number of loaded VCLs in total
+MAIN.n_vcl_avail                             1          .   Number of VCLs available
+MAIN.n_vcl_discard                             0          .   Number of discarded VCLs
+MAIN.vcl_fail                             0         0.00 VCL failures
+MAIN.bans                             1          .   Count of bans
+MAIN.bans_completed                             1          .   Number of bans marked 'completed'
+MAIN.bans_obj                             0          .   Number of bans using obj.*
+MAIN.bans_req                             0          .   Number of bans using req.*
+MAIN.bans_added                             1         0.06 Bans added
+MAIN.bans_deleted                             0         0.00 Bans deleted
+MAIN.bans_tested                             0         0.00 Bans tested against objects (lookup)
+MAIN.bans_obj_killed                             0         0.00 Objects killed by bans (lookup)
+MAIN.bans_lurker_tested                             0         0.00 Bans tested against objects (lurker)
+MAIN.bans_tests_tested                             0         0.00 Ban tests tested against objects (lookup)
+MAIN.bans_lurker_tests_tested                             0         0.00 Ban tests tested against objects (lurker)
+MAIN.bans_lurker_obj_killed                             0         0.00 Objects killed by bans (lurker)
+MAIN.bans_lurker_obj_killed_cutoff                             0         0.00 Objects killed by bans for cutoff (lurker)
+MAIN.bans_dups                             0         0.00 Bans superseded by other bans
+MAIN.bans_unsupported                             0          .   Unsupported bans present
+MAIN.bans_unsupported_obj_killed                             0         0.00 Objects killed by unsupported bans
+MAIN.bans_lurker_contention                             0         0.00 Lurker gave way for lookup
+MAIN.n_purges                             0         0.00 Number of purge operations executed
+MAIN.n_obj_purged                             0         0.00 Number of purged objects
+MAIN.exp_mailed                          2418       142.24 Number of objects mailed to expiry thread
+MAIN.exp_received                          2418       142.24 Number of objects received by expiry thread
+MAIN.goto_dns_cache_hits                             0         0.00 Cache hits within vmod_goto's DNS
+MAIN.goto_dns_lookups                             0         0.00 Number of DNS lookups from vmod_goto's DNS
+MAIN.goto_dns_lookup_fails                             0         0.00 Number of unresolved DNS lookups from vmod_goto's DNS
+MAIN.hcb_nolock                          5084       299.06 HCB Lookups without lock
+MAIN.hcb_lock                          1319        77.59 HCB Lookups with lock
+MAIN.hcb_insert                          1319        77.59 HCB Inserts
+MAIN.esi_errors                             0         0.00 ESI parse errors (unlock)
+MAIN.esi_warnings                             0         0.00 ESI parse warnings (unlock)
+MAIN.esi_maxdepth                             0         0.00 ESI hit max_esi_depth
+MAIN.vmods                             0          .   Loaded VMODs
+MAIN.n_gzip                             0         0.00 Gzip operations
+MAIN.n_gunzip                             0         0.00 Gunzip operations
+MAIN.n_test_gunzip                             0         0.00 Test gunzip operations
+MAIN.c_ykey_purges                             0         0.00 YKey purge operations
+MAIN.c_ykey_purges_slicer                             0         0.00 Internal slicer YKey purge operations
+MAIN.c_ykey_purges_expr                             0         0.00 YKey expression purge operations
+MAIN.c_ykey_purges_expr_failed                             0         0.00 Failed YKey expression purge operations
+MAIN.c_ykey_expr_visits                             0         0.00 YKey expression iteration visits
+MAIN.c_ykey_stats                             0         0.00 YKey stats operations
+MAIN.g_mem_rss                     182693888          .   Worker process RSS memory usage
+MAIN.g_mem_private                      66150400          .   Worker process private memory usage
+MAIN.g_mem_file                      11243520          .   RSS file usage
+MAIN.g_mem_swap                             0          .   Varnish worker process swap usage
+MAIN.http1_iovs_flush                             0         0.00 Premature iovec flushes
+MAIN.http1_absolute_form                             0         0.00 Requests with absolute form request target
+MAIN.vgs_msg_created                             0         0.00 Gravestone message created
+MAIN.vgs_msg_nospace                             0         0.00 Gravestone message insufficient space
+MAIN.vgs_msg_frozen                             0         0.00 Gravestone message frozen
+MAIN.vgs_msg_locked                             0         0.00 Gravestone message locked
+LCK.accg.creat                             1         0.06 Created locks
+LCK.accg.destroy                             0         0.00 Destroyed locks
+LCK.accg.locks                             0         0.00 Lock Operations
+LCK.accg.lock_retry                             0         0.00 Contended lock operations
+LCK.backend.creat                             2         0.12 Created locks
+LCK.backend.destroy                             0         0.00 Destroyed locks
+LCK.backend.locks                          2639       155.24 Lock Operations
+LCK.backend.lock_retry                             0         0.00 Contended lock operations
+LCK.ban.creat                            65         3.82 Created locks
+LCK.ban.destroy                             0         0.00 Destroyed locks
+LCK.ban.locks                          2553       150.18 Lock Operations
+LCK.ban.lock_retry                             0         0.00 Contended lock operations
+LCK.busyobj.creat                          4096       240.94 Created locks
+LCK.busyobj.destroy                             0         0.00 Destroyed locks
+LCK.busyobj.locks                         84147      4949.82 Lock Operations
+LCK.busyobj.lock_retry                             0         0.00 Contended lock operations
+LCK.cli.creat                             2         0.12 Created locks
+LCK.cli.destroy                             0         0.00 Destroyed locks
+LCK.cli.locks                            37         2.18 Lock Operations
+LCK.cli.lock_retry                             0         0.00 Contended lock operations
+LCK.exp.creat                             1         0.06 Created locks
+LCK.exp.destroy                             0         0.00 Destroyed locks
+LCK.exp.locks                          7500       441.18 Lock Operations
+LCK.exp.lock_retry                             0         0.00 Contended lock operations
+LCK.hcb.creat                          1024        60.24 Created locks
+LCK.hcb.destroy                             0         0.00 Destroyed locks
+LCK.hcb.locks                          3440       202.35 Lock Operations
+LCK.hcb.lock_retry                             0         0.00 Contended lock operations
+LCK.lru.creat                             0         0.00 Created locks
+LCK.lru.destroy                             0         0.00 Destroyed locks
+LCK.lru.locks                             0         0.00 Lock Operations
+LCK.lru.lock_retry                             0         0.00 Contended lock operations
+LCK.mempool.creat                             8         0.47 Created locks
+LCK.mempool.destroy                             0         0.00 Destroyed locks
+LCK.mempool.locks                          3346       196.82 Lock Operations
+LCK.mempool.lock_retry                             0         0.00 Contended lock operations
+LCK.objhdr.creat                          1458        85.76 Created locks
+LCK.objhdr.destroy                             0         0.00 Destroyed locks
+LCK.objhdr.locks                         26678      1569.29 Lock Operations
+LCK.objhdr.lock_retry                             0         0.00 Contended lock operations
+LCK.pipestat.creat                             1         0.06 Created locks
+LCK.pipestat.destroy                             0         0.00 Destroyed locks
+LCK.pipestat.locks                             0         0.00 Lock Operations
+LCK.pipestat.lock_retry                             0         0.00 Contended lock operations
+LCK.sess.creat                           120         7.06 Created locks
+LCK.sess.destroy                           120         7.06 Destroyed locks
+LCK.sess.locks                          2757       162.18 Lock Operations
+LCK.sess.lock_retry                             0         0.00 Contended lock operations
+LCK.conn_pool.creat                             2         0.12 Created locks
+LCK.conn_pool.destroy                             0         0.00 Destroyed locks
+LCK.conn_pool.locks                          2639       155.24 Lock Operations
+LCK.conn_pool.lock_retry                             0         0.00 Contended lock operations
+LCK.dead_pool.creat                             1         0.06 Created locks
+LCK.dead_pool.destroy                             0         0.00 Destroyed locks
+LCK.dead_pool.locks                            11         0.65 Lock Operations
+LCK.dead_pool.lock_retry                             0         0.00 Contended lock operations
+LCK.vbe.creat                             1         0.06 Created locks
+LCK.vbe.destroy                             0         0.00 Destroyed locks
+LCK.vbe.locks                            14         0.82 Lock Operations
+LCK.vbe.lock_retry                             0         0.00 Contended lock operations
+LCK.vcapace.creat                             1         0.06 Created locks
+LCK.vcapace.destroy                             0         0.00 Destroyed locks
+LCK.vcapace.locks                             0         0.00 Lock Operations
+LCK.vcapace.lock_retry                             0         0.00 Contended lock operations
+LCK.vcashut.creat                             1         0.06 Created locks
+LCK.vcashut.destroy                             0         0.00 Destroyed locks
+LCK.vcashut.locks                           250        14.71 Lock Operations
+LCK.vcashut.lock_retry                             0         0.00 Contended lock operations
+LCK.vst.creat                             2         0.12 Created locks
+LCK.vst.destroy                             0         0.00 Destroyed locks
+LCK.vst.locks                           246        14.47 Lock Operations
+LCK.vst.lock_retry                             0         0.00 Contended lock operations
+LCK.vxid.creat                             1         0.06 Created locks
+LCK.vxid.destroy                             0         0.00 Destroyed locks
+LCK.vxid.locks                            22         1.29 Lock Operations
+LCK.vxid.lock_retry                             0         0.00 Contended lock operations
+LCK.waiter.creat                             8         0.47 Created locks
+LCK.waiter.destroy                             0         0.00 Destroyed locks
+LCK.waiter.locks                             8         0.47 Lock Operations
+LCK.waiter.lock_retry                             0         0.00 Contended lock operations
+LCK.wq.creat                             3         0.18 Created locks
+LCK.wq.destroy                             0         0.00 Destroyed locks
+LCK.wq.locks                          6241       367.12 Lock Operations
+LCK.wq.lock_retry                             0         0.00 Contended lock operations
+LCK.wstat.creat                             1         0.06 Created locks
+LCK.wstat.destroy                             0         0.00 Destroyed locks
+LCK.wstat.locks                          2914       171.41 Lock Operations
+LCK.wstat.lock_retry                             0         0.00 Contended lock operations
+LCK.mse.creat                             0         0.00 Created locks
+LCK.mse.destroy                             0         0.00 Destroyed locks
+LCK.mse.locks                             0         0.00 Lock Operations
+LCK.mse.lock_retry                             0         0.00 Contended lock operations
+LCK.mse4.creat                           546        32.12 Created locks
+LCK.mse4.destroy                            12         0.71 Destroyed locks
+LCK.mse4.locks                         34412      2024.24 Lock Operations
+LCK.mse4.lock_retry                             0         0.00 Contended lock operations
+LCK.mse4_ykey.creat                         65537      3855.12 Created locks
+LCK.mse4_ykey.destroy                         32768      1927.53 Destroyed locks
+LCK.mse4_ykey.locks                             0         0.00 Lock Operations
+LCK.mse4_ykey.lock_retry                             0         0.00 Contended lock operations
+LCK.tls.creat                             1         0.06 Created locks
+LCK.tls.destroy                             0         0.00 Destroyed locks
+LCK.tls.locks                             0         0.00 Lock Operations
+LCK.tls.lock_retry                             0         0.00 Contended lock operations
+LCK.ykey.creat                           112         6.59 Created locks
+LCK.ykey.destroy                             0         0.00 Destroyed locks
+LCK.ykey.locks                             0         0.00 Lock Operations
+LCK.ykey.lock_retry                             0         0.00 Contended lock operations
+LCK.ocsp.creat                             0         0.00 Created locks
+LCK.ocsp.destroy                             0         0.00 Destroyed locks
+LCK.ocsp.locks                             0         0.00 Lock Operations
+LCK.ocsp.lock_retry                             0         0.00 Contended lock operations
+LCK.yalloc.creat                             0         0.00 Created locks
+LCK.yalloc.destroy                             0         0.00 Destroyed locks
+LCK.yalloc.locks                             0         0.00 Lock Operations
+LCK.yalloc.lock_retry                             0         0.00 Contended lock operations
+COND.busyobj.init                          4096       240.94 Initialized condition variables.
+COND.busyobj.fini                             0         0.00 Uninitialized condition variables.
+COND.busyobj.signal                             0         0.00 Number of times a signal is posted on condition variables.
+COND.busyobj.broadcast                         21389      1258.18 Number of times a broadcast is posted on condition variables.
+COND.busyobj.wait                          8032       472.47 Number of times a wait occurred on condition variables.
+COND.busyobj.waiting                             0          .   Number of threads currently waiting on condition variables.
+COND.busyobj.wait_duration_ns                    5933771738 349045396.35 Amount of nanoseconds spent waiting of condition variables.
+COND.busyobj.waiter_sig_sq                          8146       479.18 Square of the number of threads notified to wakeup by a broadcast.
+COND.mse4.init                          3005       176.76 Initialized condition variables.
+COND.mse4.fini                          2995       176.18 Uninitialized condition variables.
+COND.mse4.signal                          3792       223.06 Number of times a signal is posted on condition variables.
+COND.mse4.broadcast                             0         0.00 Number of times a broadcast is posted on condition variables.
+COND.mse4.wait                          3330       195.88 Number of times a wait occurred on condition variables.
+COND.mse4.waiting                             5          .   Number of threads currently waiting on condition variables.
+COND.mse4.wait_duration_ns                   30070960038 1768880002.24 Amount of nanoseconds spent waiting of condition variables.
+COND.mse4.waiter_sig_sq                             0         0.00 Square of the number of threads notified to wakeup by a broadcast.
+GOV.g_mem_target                      67108864          .   Governor memory target
+GOV.g_mem_non_objects                      35549184          .   Estimate by governor of non-objects memory usage
+GOV.n_eviction_failed                             0         0.00 Times governor failed to evict any object
+GOV.g_overloaded                             0          .   Memory governor is overloaded
+GOV.n_enter_overload                             0         0.00 Number of times the memory governor was overloaded
+GOV.n_alloc_failed_overload                             0         0.00 Number of times the overloaded memory governor failed an allocation
+VMOD_HTTP.handle_requests                             0         0.00 HTTP requests
+VMOD_HTTP.handle_completed                             0         0.00 Completed HTTP requests
+VMOD_HTTP.handle_allocations                             0         0.00 HTTP handle allocations
+VMOD_HTTP.handle_abandon                             0         0.00 Abandoned HTTP requests
+VMOD_HTTP.handle_freed                             0         0.00 HTTP handle deallocations
+VMOD_HTTP.handle_count                             0          .   Number of allocated handles
+VMOD_HTTP.handle_active                             0          .   Number of active handles
+VMOD_HTTP.handle_active_async                             0          .   Number of asynchronous active handles
+VMOD_HTTP.abandon_queue                             0          .   Number of asynchronous active handles (deprecated)
+VMOD_HTTP.handle_internal_error                             0         0.00 Handles that reached an internal error state
+VMOD_HTTP.handle_limited                             0         0.00 Number of handles limited due to max tasks
+SLICER.slice_req                             0         0.00 Count of slicer subrequests
+SLICER.slice_cache_hit                             0         0.00 Count of slicer subrequest cache hits
+SLICER.slice_cache_miss                             0         0.00 Count of slicer subrequest cache misses
+SLICER.meta_req                             0         0.00 Count of slicer top-level requests
+SLICER.meta_cache_hit                             0         0.00 Count of cache hits for slicer top-level requests
+SLICER.meta_cache_miss                             0         0.00 Count of cache misses for slicer top-level requests
+SLICER.slice_beresp_200                             0         0.00 Count of slicer subrequests fetched with a 200 response code
+SLICER.slice_beresp_206                             0         0.00 Count of slicer subrequests fetched with a 206 response code
+SLICER.slice_fail_transient                             0         0.00 Count of transient slicer segment fetch failures
+SLICER.slice_fail_coherence                             0         0.00 Count of slicer segment fetch failures due to a mismatching backend object
+BROTLI.c_br                             0         0.00 Brotli compressions
+BROTLI.c_br_bytes_in                             0         0.00 Bytes into compressor
+BROTLI.c_br_bytes_out                             0         0.00 Bytes out of compressor
+BROTLI.c_br_fail                             0         0.00 Brotli compressions failures
+BROTLI.c_unbr                             0         0.00 Brotli decompressions
+BROTLI.c_unbr_bytes_in                             0         0.00 Bytes into decompressor
+BROTLI.c_unbr_bytes_out                             0         0.00 Bytes out of decompressor
+BROTLI.c_unbr_fail                             0         0.00 Brotli decompression Failures
+BROTLI.c_testunbr                             0         0.00 Brotli test decompressions
+BROTLI.c_testunbr_fail                             0         0.00 Brotli test decompressions failures
+MEMPOOL.req0.live                             0          .   In use
+MEMPOOL.req0.pool                            10          .   In Pool
+MEMPOOL.req0.sz_wanted                         65536          .   Size requested
+MEMPOOL.req0.sz_actual                         65504          .   Size allocated
+MEMPOOL.req0.allocs                            58         3.41 Allocations
+MEMPOOL.req0.frees                            58         3.41 Frees
+MEMPOOL.req0.recycle                            58         3.41 Recycled from pool
+MEMPOOL.req0.timeout                             5         0.29 Timed out from pool
+MEMPOOL.req0.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.req0.surplus                             0         0.00 Too many for pool
+MEMPOOL.req0.randry                             0         0.00 Pool ran dry
+MEMPOOL.sess0.live                             0          .   In use
+MEMPOOL.sess0.pool                            10          .   In Pool
+MEMPOOL.sess0.sz_wanted                           768          .   Size requested
+MEMPOOL.sess0.sz_actual                           736          .   Size allocated
+MEMPOOL.sess0.allocs                            58         3.41 Allocations
+MEMPOOL.sess0.frees                            58         3.41 Frees
+MEMPOOL.sess0.recycle                            58         3.41 Recycled from pool
+MEMPOOL.sess0.timeout                             5         0.29 Timed out from pool
+MEMPOOL.sess0.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.sess0.surplus                             0         0.00 Too many for pool
+MEMPOOL.sess0.randry                             0         0.00 Pool ran dry
+WAITER.pool0_0.conns                             0          .   Number of idle connections
+WAITER.pool0_0.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool0_0.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool0_0.action                             0         0.00 Number of idle connections read events
+WAITER.pool0_1.conns                             0          .   Number of idle connections
+WAITER.pool0_1.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool0_1.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool0_1.action                             0         0.00 Number of idle connections read events
+WAITER.pool0_2.conns                             0          .   Number of idle connections
+WAITER.pool0_2.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool0_2.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool0_2.action                             0         0.00 Number of idle connections read events
+WAITER.pool0_3.conns                             0          .   Number of idle connections
+WAITER.pool0_3.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool0_3.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool0_3.action                             0         0.00 Number of idle connections read events
+MEMPOOL.ssl_buf0.live                             0          .   In use
+MEMPOOL.ssl_buf0.pool                            10          .   In Pool
+MEMPOOL.ssl_buf0.sz_wanted                         20480          .   Size requested
+MEMPOOL.ssl_buf0.sz_actual                         20448          .   Size allocated
+MEMPOOL.ssl_buf0.allocs                             0         0.00 Allocations
+MEMPOOL.ssl_buf0.frees                             0         0.00 Frees
+MEMPOOL.ssl_buf0.recycle                             0         0.00 Recycled from pool
+MEMPOOL.ssl_buf0.timeout                             0         0.00 Timed out from pool
+MEMPOOL.ssl_buf0.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.ssl_buf0.surplus                             0         0.00 Too many for pool
+MEMPOOL.ssl_buf0.randry                             0         0.00 Pool ran dry
+MEMPOOL.busyobj0.live                             0          .   In use
+MEMPOOL.busyobj0.pool                            10          .   In Pool
+MEMPOOL.busyobj0.sz_wanted                         65536          .   Size requested
+MEMPOOL.busyobj0.sz_actual                         65504          .   Size allocated
+MEMPOOL.busyobj0.allocs                           614        36.12 Allocations
+MEMPOOL.busyobj0.frees                           614        36.12 Frees
+MEMPOOL.busyobj0.recycle                           614        36.12 Recycled from pool
+MEMPOOL.busyobj0.timeout                             1         0.06 Timed out from pool
+MEMPOOL.busyobj0.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.busyobj0.surplus                             0         0.00 Too many for pool
+MEMPOOL.busyobj0.randry                             0         0.00 Pool ran dry
+MEMPOOL.req1.live                             0          .   In use
+MEMPOOL.req1.pool                            10          .   In Pool
+MEMPOOL.req1.sz_wanted                         65536          .   Size requested
+MEMPOOL.req1.sz_actual                         65504          .   Size allocated
+MEMPOOL.req1.allocs                            62         3.65 Allocations
+MEMPOOL.req1.frees                            62         3.65 Frees
+MEMPOOL.req1.recycle                            62         3.65 Recycled from pool
+MEMPOOL.req1.timeout                             3         0.18 Timed out from pool
+MEMPOOL.req1.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.req1.surplus                             0         0.00 Too many for pool
+MEMPOOL.req1.randry                             0         0.00 Pool ran dry
+MEMPOOL.sess1.live                             0          .   In use
+MEMPOOL.sess1.pool                            10          .   In Pool
+MEMPOOL.sess1.sz_wanted                           768          .   Size requested
+MEMPOOL.sess1.sz_actual                           736          .   Size allocated
+MEMPOOL.sess1.allocs                            62         3.65 Allocations
+MEMPOOL.sess1.frees                            62         3.65 Frees
+MEMPOOL.sess1.recycle                            62         3.65 Recycled from pool
+MEMPOOL.sess1.timeout                             3         0.18 Timed out from pool
+MEMPOOL.sess1.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.sess1.surplus                             0         0.00 Too many for pool
+MEMPOOL.sess1.randry                             0         0.00 Pool ran dry
+WAITER.pool1_0.conns                             0          .   Number of idle connections
+WAITER.pool1_0.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool1_0.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool1_0.action                             0         0.00 Number of idle connections read events
+WAITER.pool1_1.conns                             0          .   Number of idle connections
+WAITER.pool1_1.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool1_1.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool1_1.action                             0         0.00 Number of idle connections read events
+ACCG_DIAG.set_key_failure                             0         0.00 Failed attempts to set key any reason
+ACCG_DIAG.out_of_key_slots                             0         0.00 Failed to set key due to no key slots
+ACCG_DIAG.key_without_namespace                             0         0.00 Failed to set key due to no namespace
+ACCG_DIAG.namespace_already_set                             0         0.00 Attempt to escape namespace
+ACCG_DIAG.namespace_undefined                             0         0.00 Failed to set namespace due to not created
+ACCG_DIAG.create_namespace_failure                             0         0.00 Failed attempts to create namespace any reason
+ACCG_DIAG.req_dropped                             0         0.00 Number of times a request was not accounted for
+ACCG_DIAG.bereq_dropped                             0         0.00 Number of times a backend request was not accounted for
+MSE4.g_varyspec                             0         0.00 Number of Vary header keys
+MSE4.c_removed                          1099        64.65 Number of persisted objects forcefully removed from disk
+MSE4.g_ykey_keys                             0          .   Number of YKeys registered
+MSE4.c_ykey_purged                             0         0.00 Number of objects purged with YKey
+MSE4.c_ykey_purged_slicer                             0         0.00 Number of slicer objects purged with YKey
+MSE4.c_ykey_purged_expr                             0         0.00 Number of objects purged via YKey expression
+MSE4.c_ykey_stats                             0         0.00 Number of objects queried using YKey stats
+MSE4.c_ykey_stats_slicer                             0         0.00 Number of slicer objects queried using YKey stats
+MSE4_MEM.g_bytes                      30601216          .   Bytes in use
+MSE4_MEM.g_bytes_ephemeral                             0          .   Bytes in use for ephemeral object chunks
+MSE4_MEM.g_bytes_persisted                      30601216          .   Bytes in use for in memory chunks of persisted objects
+MSE4_MEM.g_bytes_pass                             0          .   Bytes allocated for passed objects
+MSE4_MEM.g_bytes_synthetic                             0          .   Bytes in use for client response synthetic objects
+MSE4_MEM.g_bytes_reqbody                             0          .   Bytes in use for request body objects
+MSE4_MEM.g_bytes_buffer                             0          .   Bytes in use for misc buffer space
+MSE4_MEM.g_objects                            47          .   Number of objects in memory.
+MSE4_MEM.g_objects_ephemeral                             0          .   Number of cached ephemeral objects
+MSE4_MEM.g_objects_persisted                            47          .   Number of persisted objects with at least one chunk in memory
+MSE4_MEM.g_objects_pass                             0          .   Number of pass objects allocated
+MSE4_MEM.g_objects_reqbody                             0          .   Number of request body objects
+MSE4_MEM.g_objects_synthetic                             0          .   Number of client response synthetic objects
+MSE4_MEM.g_buffers                             0          .   Number of stevedore managed buffers allocated
+MSE4_MEM.g_space                        958464          .   Bytes available
+MSE4_MEM.g_allocations                            76          .   Allocations in use
+MSE4_MEM.c_allocation                          4151       244.18 Memory allocations
+MSE4_MEM.c_allocation_ephemeral                             0         0.00 Memory allocations for ephemeral objects
+MSE4_MEM.c_allocation_persisted                          4151       244.18 Memory allocations for persisted objects
+MSE4_MEM.c_allocation_pass                             0         0.00 Memory allocations for private pass objects
+MSE4_MEM.c_allocation_synthetic                             0         0.00 Memory allocations for synthetic client objects
+MSE4_MEM.c_allocation_reqbody                             0         0.00 Memory allocations for temporary request objects
+MSE4_MEM.c_allocation_buffer                             0         0.00 Stevedore managed buffer allocations
+MSE4_MEM.c_free                          4075       239.71 Number of memory chunk releases
+MSE4_MEM.c_free_ephemeral                             0         0.00 Number of memory chunk releases for ephemeral objects
+MSE4_MEM.c_free_persisted                          4075       239.71 Number of memory chunk releases for persisted objects
+MSE4_MEM.c_free_pass                             0         0.00 Number of memory chunk releases for pass objects
+MSE4_MEM.c_free_synthetic                             0         0.00 Number of memory chunk releases for synthetic client objects
+MSE4_MEM.c_free_reqbody                             0         0.00 Number of memory chunk releases for request body objects
+MSE4_MEM.c_free_buffer                             0         0.00 Number of memory chunk releases for stevedore managed buffers
+MSE4_MEM.c_eviction                          3880       228.24 Number of evicted objects or persisted chunks
+MSE4_MEM.c_allocation_failure                             0         0.00 Allocator failures
+MSE4_MEM.c_memcache_hit                    1704165376 100245022.12 Stored objects memory cache hits
+MSE4_MEM.c_memcache_miss                     837603328  49270784.00 Stored objects memory cache misses
+WAITER.pool1_2.conns                             0          .   Number of idle connections
+WAITER.pool1_2.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool1_2.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool1_2.action                             0         0.00 Number of idle connections read events
+WAITER.pool1_3.conns                             0          .   Number of idle connections
+WAITER.pool1_3.remclose                             0         0.00 Number of idle connections closed by peer
+WAITER.pool1_3.timeout                             0         0.00 Number of idle connections timeout
+WAITER.pool1_3.action                             0         0.00 Number of idle connections read events
+MSE4_LRU.(ROOT).g_bytes                         21568          .   Estimated memory usage in bytes
+MSE4_LRU.(ROOT).g_length                            76          .   Length of eviction list
+MSE4_LRU.(ROOT).c_eviction                          3880       228.24 Evictions
+MSE4_LRU.(ROOT).c_rejection                          1944       114.35 Eviction rejections
+MSE4_LRU.(ROOT).c_reorder                             0         0.00 Reordering events
+MSE4_LRU.(ROOT).c_promotion                           180        10.59 Promotion events
+MSE4_LRU.(ROOT).c_reorder_busy                             0         0.00 Reordering events skipped because the object was busy
+MSE4_LRU.(ROOT).c_capacity_error                             0         0.00 List capacity errors
+MSE4_LRU.(ROOT).c_reset                             0         0.00 Eviction resets
+MSE4_LRU.(ROOT).c_merge                            21         1.24 Blocks merged
+MSE4_LRU.(ROOT).c_compaction                            64         3.76 Blocks compacted
+MSE4_LRU.(ROOT).c_yield                             0         0.00 Yield
+MEMPOOL.ssl_buf1.live                             0          .   In use
+MEMPOOL.ssl_buf1.pool                            10          .   In Pool
+MEMPOOL.ssl_buf1.sz_wanted                         20480          .   Size requested
+MEMPOOL.ssl_buf1.sz_actual                         20448          .   Size allocated
+MEMPOOL.ssl_buf1.allocs                             0         0.00 Allocations
+MEMPOOL.ssl_buf1.frees                             0         0.00 Frees
+MEMPOOL.ssl_buf1.recycle                             0         0.00 Recycled from pool
+MEMPOOL.ssl_buf1.timeout                             0         0.00 Timed out from pool
+MEMPOOL.ssl_buf1.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.ssl_buf1.surplus                             0         0.00 Too many for pool
+MEMPOOL.ssl_buf1.randry                             0         0.00 Pool ran dry
+MEMPOOL.busyobj1.live                             0          .   In use
+MEMPOOL.busyobj1.pool                            10          .   In Pool
+MEMPOOL.busyobj1.sz_wanted                         65536          .   Size requested
+MEMPOOL.busyobj1.sz_actual                         65504          .   Size allocated
+MEMPOOL.busyobj1.allocs                           705        41.47 Allocations
+MEMPOOL.busyobj1.frees                           705        41.47 Frees
+MEMPOOL.busyobj1.recycle                           705        41.47 Recycled from pool
+MEMPOOL.busyobj1.timeout                             2         0.12 Timed out from pool
+MEMPOOL.busyobj1.toosmall                             0         0.00 Too small to recycle
+MEMPOOL.busyobj1.surplus                             0         0.00 Too many for pool
+MEMPOOL.busyobj1.randry                             0         0.00 Pool ran dry
+MSE4_BOOK.book1.online                             1          .   Non-zero if the book is online
+MSE4_BOOK.book1.g_slots_used                           220          .   Number of slots in use
+MSE4_BOOK.book1.g_slots_unused                        284948          .   Number of slots free
+MSE4_BOOK.book1.g_objects                           220          .   Number of objects defined in the book
+MSE4_BOOK.book1.g_unreachable_objects                             0          .   Number of objects from unreachable stores in the book
+MSE4_BOOK.book1.g_varyspec                             0         0.00 Number of Vary header instruction keys
+MSE4_BOOK.book1.c_freeslot_queued                             0         0.00 Number of times a thread has been queued waiting for a free slot
+MSE4_BOOK.book1.g_freeslot_queue                             0          .   Length of queue of threads waiting for a free slot
+MSE4_BOOK.book1.c_submitslot_queued                             0         0.00 Number of times a thread has been queued waiting to commit a slot
+MSE4_BOOK.book1.g_submitslot_queue                             0          .   Length of queue of threads waiting to submit a slot
+MSE4_BOOK.book1.c_io_read_bytes                       5677056    333944.47 Number of bytes read from the book
+MSE4_BOOK.book1.c_io_write_bytes                        589824     34695.53 Number of bytes written to the book
+MSE4_BOOK.book1.c_io_write_journal_slots                          3456       203.29 Number of slots written to the to the slot journal
+MSE4_BOOK.book1.c_io_write_journal_slots_padding                          2038       119.88 Number of padding slots written to the to the slot journal
+MSE4_BOOK.book1.c_io_write_journal_bytes                        589824     34695.53 Number of bytes written to the slot journal
+MSE4_BOOK.book1.c_io_write_slot_table_bytes                             0         0.00 Number of bytes written to the slot table
+MSE4_BOOK.book1.g_io_write_slot_table                             0          .   Number of in-progress IO writes to the book slot table
+MSE4_BOOK.book1.g_io_write_slot_table_bytes                             0          .   Number of bytes of in-progress IO writes to the book slot table
+MSE4_BOOK.book1.c_io_retried                             0         0.00 Number of times AIO requests have been retried
+MSE4_BOOK.book1.c_checkpoint                             0         0.00 Number of times the slot table has been checkpointed
+MSE4_BOOK.book1.g_dirty_blocks                            11          .   Number of dirty blocks to write out during next checkpoint
+MSE4_BOOK.book1.c_objects_liberated                             0         0.00 Number of objects evicted to gain free book slots
+MSE4_BOOK.book1.c_slot_liberation_failure                             0         0.00 Slot liberation failed
+MSE4_BOOK.book1.g_ykey_keys                             0          .   Number of YKeys registered in book
+MSE4_BOOK.book1.c_ykey_purged                             0         0.00 Number of objects purged with YKey
+MSE4_BOOK.book1.c_ykey_purged_slicer                             0         0.00 Number of slicer objects purged with YKey
+MSE4_BOOK.book1.c_ykey_purged_expr                             0         0.00 Number of objects purged via YKey expression
+MSE4_BOOK.book1.c_ykey_stats                             0         0.00 Number of objects with YKey stats
+MSE4_BOOK.book1.c_ykey_stats_slicer                             0         0.00 Number of slicer objects with YKey stats
+MSE4_BOOK.book1.g_ykey_bytes                             0          .   Number of bytes spent on Ykey search trees
+MSE4_BOOK.book1.g_ykey_nodes                             0          .   Number of Ykey search tree nodes in use
+MSE4_BOOK.book1.c_ykey_iter_10ms                             0         0.00 Number of ykey iterations taking 0.01s or less
+MSE4_BOOK.book1.c_ykey_iter_100ms                             0         0.00 Number of ykey iterations taking between 0.01s and 0.1s
+MSE4_BOOK.book1.c_ykey_iter_1000ms                             0         0.00 Number of ykey iterations taking between 0.1s and 1s
+MSE4_BOOK.book1.c_ykey_iter_1000ms_up                             0         0.00 Number of ykey iterations taking more than 1s
+MSE4_BANJRN.book1.g_space                      10477536          .   Number of bytes available in the banlist journal
+MSE4_BANJRN.book1.g_bans                             1          .   Number of bans persisted in the banlist journal
+MSE4_BANJRN.book1.g_bytes                            16          .   Number of bytes of ban data currently stored in the banlist journal
+MSE4_BANJRN.book1.g_overflow_bans                             0          .   Number of bans not recorded in the banlist journal
+MSE4_BANJRN.book1.g_overflow_bytes                             0          .   Number of bytes of ban data not recorded in the banlist journal
+MSE4_STORE.book1.store1.online                             1          .   Non-zero if the store is online
+MSE4_STORE.book1.store1.g_objects                           220          .   Number of objects in the store
+MSE4_STORE.book1.store1.g_allocations                           440          .   Number of data allocations in the store
+MSE4_STORE.book1.store1.g_bytes_used                     231587840          .   Number of bytes in use
+MSE4_STORE.book1.store1.g_bytes_unused                      36843520          .   Number of bytes not in use
+MSE4_STORE.book1.store1.c_allocation_success                          2638       155.18 Number of successful allocation requests
+MSE4_STORE.book1.store1.c_allocation_success_truncated                             0         0.00 Number of times an allocation request was truncated
+MSE4_STORE.book1.store1.c_allocation_failure                             0         0.00 Number of times an allocation request failed
+MSE4_STORE.book1.store1.c_allocation_failure_timeout                             0         0.00 Number of times an allocation request failed due to a timeout
+MSE4_STORE.book1.store1.c_allocation_failure_noslot                             0         0.00 Number of times an allocation request failed due to no slot available
+MSE4_STORE.book1.store1.g_allocation_queue                             0          .   Length of allocation queue
+MSE4_STORE.book1.store1.c_allocation_queued                             0         0.00 Number of times an allocation request was queued
+MSE4_STORE.book1.store1.c_eviction_reorder                             0         0.00 Number of eviction list reorder operations
+MSE4_STORE.book1.store1.g_slist_usage                          6112          .   Number of bytes of memory used for the object slot slists
+MSE4_STORE.book1.store1.c_segment_remap                            16         0.94 Number of times a segment has been remapped for free chunks
+MSE4_STORE.book1.store1.c_segment_remap_fail                             0         0.00 Number of times segment remap failed to produce towards the reserve
+MSE4_STORE.book1.store1.c_segment_prune                           147         8.65 Number of times a segment has been pruned
+MSE4_STORE.book1.store1.c_segment_prune_fail                             0         0.00 Number of times segment pruning failed to produce towards the reserve
+MSE4_STORE.book1.store1.c_segment_pruned_objects                          1099        64.65 Number of objects evicted during segment pruning
+MSE4_STORE.book1.store1.c_checksum_verification_passed                          1513        89.00 Number of object chunks that passed checksum verification
+MSE4_STORE.book1.store1.c_checksum_verification_skipped                             0         0.00 Number of chunks that had their checksum verification skipped
+MSE4_STORE.book1.store1.c_checksum_verification_failed                             0         0.00 Number of object chunks that failed their checksum verification
+MSE4_STORE.book1.store1.g_io_running                             0          .   Number of IO operations currently running
+MSE4_STORE.book1.store1.g_io_running_read                             0          .   Number of read IO operations currently running
+MSE4_STORE.book1.store1.g_io_running_write                             0          .   Number of write IO operations currently running
+MSE4_STORE.book1.store1.g_io_running_bytes                             0          .   Number of bytes in IO operations currently running
+MSE4_STORE.book1.store1.g_io_running_bytes_read                             0          .   Number of bytes in read IO operations currently running
+MSE4_STORE.book1.store1.g_io_running_bytes_write                             0          .   Number of bytes in write IO operations currently running
+MSE4_STORE.book1.store1.c_io_finished                          4151       244.18 Number of IO operations executed
+MSE4_STORE.book1.store1.c_io_finished_read                          1513        89.00 Numer of read IO operations executed
+MSE4_STORE.book1.store1.c_io_finished_write                          2638       155.18 Numer of write IO operations executed
+MSE4_STORE.book1.store1.c_io_finished_bytes                    2226077696 130945746.82 Number of bytes in IO operations executed
+MSE4_STORE.book1.store1.c_io_finished_bytes_read                     837603328  49270784.00 Number of bytes in read IO operations executed
+MSE4_STORE.book1.store1.c_io_finished_bytes_write                    1388474368  81674962.82 Number of bytes in write IO operations executed
+MSE4_STORE.book1.store1.c_io_limited                             0         0.00 Number of times the IO engine has been request limited
+MSE4_STORE.book1.store1.c_io_retried                             0         0.00 Number of times AIO requests have been retried
+MSE4_STORE.book1.store1.c_io_read_10us                             0         0.00 Read IO operations completing in 10us or less
+MSE4_STORE.book1.store1.c_io_read_100us                           230        13.53 Read IO operations completing between 10us and 100us
+MSE4_STORE.book1.store1.c_io_read_1000us                          1032        60.71 Read IO operations completing between 100us and 1000us
+MSE4_STORE.book1.store1.c_io_read_10000us                           251        14.76 Read IO operations completing between 1000us and 10000us
+MSE4_STORE.book1.store1.c_io_read_100000us                             0         0.00 Read IO operations completing between 10000us and 100000us
+MSE4_STORE.book1.store1.c_io_read_1000000us                             0         0.00 Read IO operations completing between 100000us and 1000000us
+MSE4_STORE.book1.store1.c_io_read_1000000us_up                             0         0.00 Read IO operations completing in more than 1000000us
+MSE4_STORE.book1.store1.c_io_write_10us                             0         0.00 Write IO operations completing in 10us or less
+MSE4_STORE.book1.store1.c_io_write_100us                             9         0.53 Write IO operations completing between 10us and 100us
+MSE4_STORE.book1.store1.c_io_write_1000us                          2282       134.24 Write IO operations completing between 100us and 1000us
+MSE4_STORE.book1.store1.c_io_write_10000us                           347        20.41 Write IO operations completing between 1000us and 10000us
+MSE4_STORE.book1.store1.c_io_write_100000us                             0         0.00 Write IO operations completing between 10000us and 100000us
+MSE4_STORE.book1.store1.c_io_write_1000000us                             0         0.00 Write IO operations completing between 100000us and 1000000us
+MSE4_STORE.book1.store1.c_io_write_1000000us_up                             0         0.00 Write IO operations completing in more than 1000000us
+MSE4_STORE.book1.store1.g_io_queued                             0          .   Number of IO operations queued for scheduling
+MSE4_STORE.book1.store1.g_io_queued_read                             0          .   Number of read IO operations queued for scheduling
+MSE4_STORE.book1.store1.g_io_queued_write                             0          .   Number of write IO operations queued for scheduling
+MSE4_STORE.book1.store1.g_io_blocked                             0          .   Number of IO operations currently blocked
+MSE4_STORE.book1.store1.g_io_blocked_read                             0          .   Number of read IO operations currently blocked
+MSE4_STORE.book1.store1.g_io_blocked_write                             0          .   Number of write IO operations currently blocked
+MSE4_STORE.book1.store1.g_mapped_segments                            15          .   Number of segments currently mapped for free space
+MSE4_STORE.book1.store1.g_reserve_bytes                      28835840          .   Number of bytes of mapped free space to use for allocations
+MSE4_STORE.book1.store1.g_reserve_map_usage                          7560          .   Number of bytes of memory used for holding free chunk data
+MSE4_STORE.book1.store1.g_reserve_class_0                             0          .   Class 0 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_1                             0          .   Class 1 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_2                             0          .   Class 2 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_3                             0          .   Class 3 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_4                             0          .   Class 4 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_5                             0          .   Class 5 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_6                             0          .   Class 6 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_7                             0          .   Class 7 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_8                             0          .   Class 8 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_9                             0          .   Class 9 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_10                             0          .   Class 10 free chunks currently mapped
+MSE4_STORE.book1.store1.g_reserve_class_11                             2          .   Class 11 free chunks currently mapped
+VBE.boot.default.happy                             0          .   Happy health probes
+VBE.boot.default.is_healthy                             1          .   Backend health status
+VBE.boot.default.bereq_hdrbytes                        209418     12318.71 Request header bytes
+VBE.boot.default.bereq_bodybytes                             0         0.00 Request body bytes
+VBE.boot.default.beresp_hdrbytes                        175427     10319.24 Response header bytes
+VBE.boot.default.beresp_bodybytes                    1383071744  81357161.41 Response body bytes
+VBE.boot.default.pipe_hdrbytes                             0         0.00 Pipe request header bytes
+VBE.boot.default.pipe_out                             0         0.00 Piped bytes to backend
+VBE.boot.default.pipe_in                             0         0.00 Piped bytes from backend
+VBE.boot.default.connect_out                             0         0.00 CONNECT bytes tunnelled to backend
+VBE.boot.default.connect_in                             0         0.00 CONNECT bytes tunnelled from backend
+VBE.boot.default.conn                             0          .   Concurrent connections to backend
+VBE.boot.default.req                          1319        77.59 Backend requests sent
+VBE.boot.default.unhealthy                             0         0.00 Fetches not attempted due to backend being unhealthy
+VBE.boot.default.busy                             0         0.00 Fetches not attempted due to backend being busy
+VBE.boot.default.fail                             0         0.00 Connections failed
+VBE.boot.default.fail_eacces                             0         0.00 Connections failed with EACCES or EPERM
+VBE.boot.default.fail_eaddrnotavail                             0         0.00 Connections failed with EADDRNOTAVAIL
+VBE.boot.default.fail_econnrefused                             0         0.00 Connections failed with ECONNREFUSED
+VBE.boot.default.fail_enetunreach                             0         0.00 Connections failed with ENETUNREACH
+VBE.boot.default.fail_etimedout                             0         0.00 Connections failed ETIMEDOUT
+VBE.boot.default.fail_other                             0         0.00 Connections failed for other reason
+VBE.boot.default.helddown                             0         0.00 Connection opens not attempted

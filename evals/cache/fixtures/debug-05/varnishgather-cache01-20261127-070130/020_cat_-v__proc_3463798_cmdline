@@ -1,0 +1,4 @@
+--------------------------------
+Item 20: cat -v /proc/3463798/cmdline
+--------------------------------
+varnishd^@-a^@:80^@-f^@/etc/varnish/shop.vcl^@-s^@malloc,512m^@-p^@thread_pool_max=1000^@-p^@default_ttl=300^@-P^@/run/varnish/varnishd.pid^@

@@ -1,0 +1,7 @@
+--------------------------------
+Item 165: varnishadm -- param.show changed
+--------------------------------
+feature                       +https_scheme,+http2,+validate_client_responses,+validate_backend_requests,+vcl_req_reset,+vcl_ban
+memory_target                 200M [bytes|percentage]
+scoreboard_enable             on
+

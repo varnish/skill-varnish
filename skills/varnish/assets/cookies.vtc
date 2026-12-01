@@ -1,0 +1,72 @@
+varnishtest "cookies.vcl: allow-list caches anonymous traffic, passes sessions"
+
+# Proves ../assets/cookies.vcl:
+#  - analytics-only cookies are stripped: second request is a hit
+#  - a session cookie passes, and the backend sees only that cookie
+#  - static files are cached even with cookies and a Set-Cookie reply
+#  - bypass paths (/admin...) keep every cookie, listed or not
+# Run from anywhere: varnishtest -v cookies.vtc (cookies.vcl must sit
+# next to this file; ${testdir} is the directory of this .vtc).
+
+server s1 {
+	# 1: anonymous page, fetched once then cached
+	rxreq
+	expect req.url == "/page"
+	expect req.http.Cookie == <undef>
+	txresp -hdr "Cache-Control: max-age=60" -body "public"
+
+	# 2: logged-in request, passed, only the allow-listed cookie sent
+	rxreq
+	expect req.url == "/page"
+	expect req.http.Cookie == "sessionid=abc"
+	txresp -hdr "Cache-Control: private" -body "private"
+
+	# 3: static file with a stray Set-Cookie, still cached
+	rxreq
+	expect req.url == "/app.css?v=3"
+	expect req.http.Cookie == <undef>
+	txresp -hdr "Set-Cookie: tracker=1" \
+	    -hdr "Cache-Control: max-age=60" -body "css"
+
+	# 4: admin request, passed with all its cookies untouched
+	rxreq
+	expect req.url == "/admin/users"
+	expect req.http.Cookie == "_ga=GA1; admin_token=t0k"
+	txresp -body "admin"
+} -start
+
+varnish v1 -vcl+backend {
+	include "${testdir}/cookies.vcl";
+} -start
+
+client c1 {
+	txreq -url "/page" -hdr "Cookie: _ga=GA1.2.3; _gid=x"
+	rxresp
+	expect resp.body == "public"
+
+	txreq -url "/page" -hdr "Cookie: _ga=GA1.2.4"
+	rxresp
+	expect resp.body == "public"
+	# hit: two VXIDs in X-Varnish
+	expect resp.http.X-Varnish ~ "^[0-9]+ [0-9]+$"
+
+	txreq -url "/page" -hdr "Cookie: _ga=GA1.2.3; sessionid=abc"
+	rxresp
+	expect resp.body == "private"
+
+	txreq -url "/app.css?v=3" -hdr "Cookie: sessionid=abc"
+	rxresp
+	expect resp.http.Set-Cookie == <undef>
+
+	txreq -url "/app.css?v=3" -hdr "Cookie: sessionid=def"
+	rxresp
+	expect resp.body == "css"
+	expect resp.http.X-Varnish ~ "^[0-9]+ [0-9]+$"
+
+	txreq -url "/admin/users" -hdr "Cookie: _ga=GA1; admin_token=t0k"
+	rxresp
+	expect resp.body == "admin"
+} -run
+
+varnish v1 -expect cache_hit == 2
+varnish v1 -expect s_pass == 2

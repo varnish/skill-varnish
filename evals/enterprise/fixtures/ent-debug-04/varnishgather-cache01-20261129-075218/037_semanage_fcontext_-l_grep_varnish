@@ -1,0 +1,4 @@
+--------------------------------
+Item 37: semanage fcontext -l | grep varnish
+--------------------------------
+/usr/bin/varnishgather: 118: semanage: not found

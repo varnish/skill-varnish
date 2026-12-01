@@ -1,0 +1,22 @@
+--------------------------------
+Item 167: varnishadm -- backend.list -p *.*
+--------------------------------
+Backend name                   Admin      Probe                Last updated
+boot.web01                     probe      Healthy 5/5         
+  Current states  good:  5 threshold:  3 window:  5
+  Average response time of good probes: 0.002369
+  Oldest ================================================== Newest
+  -----------------------------------------------44444444444444444 Good IPv4
+  -----------------------------------------------XXXXXXXXXXXXXXXXX Good Xmit
+  -----------------------------------------------RRRRRRRRRRRRRRRRR Good Recv
+  ---------------------------------------------HHHHHHHHHHHHHHHHHHH Happy
+ Sun, 29 Nov 2026 07:51:45 GMT
+boot.web02                     probe      Sick 0/5            
+  Current states  good:  0 threshold:  3 window:  5
+  Average response time of good probes: 0.007265
+  Oldest ================================================== Newest
+  --------------------------------------------------4444444------- Good IPv4
+  --------------------------------------------------XXXXXXX------- Good Xmit
+  --------------------------------------------------RRRRRRR------- Good Recv
+  ------------------------------------------------HHHHHHHHH------- Happy
+ Sun, 29 Nov 2026 07:52:06 GMT

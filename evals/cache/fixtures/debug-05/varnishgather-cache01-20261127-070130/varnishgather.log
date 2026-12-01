@@ -1,0 +1,17 @@
+Varnishgather version: 1.105
+Info: Complete varnishadm command line deduced to: 
+Task: 1: varnishd -V
+Task: 9: date
+Task: 12: hostname
+Task: 20: cat -v /proc/3463798/cmdline
+Task: 27: uptime
+Task: 98: varnishstat -1
+Task: 136: varnishadm -- vcl.list
+Task: 137: varnishadm -- vcl.show -v boot
+Task: 138: varnishadm -- param.show
+Task: 139: varnishadm -- param.show changed
+Task: 140: varnishadm -- ban.list
+Task: 141: varnishadm -- backend.list -p *.*
+Task: 142: varnishadm -- panic.show
+Task: 145: varnishadm -- tls.cert.list
+Task: 147: timeout -s TERM 90 varnishlog -d -g raw -w /tmp/varnishgather.Mv3kq2Zp/varnishlog.raw

@@ -1,0 +1,98 @@
+--------------------------------
+Item 63: varnishadm debug.jemalloc_stats
+--------------------------------
+___ Begin jemalloc statistics ___
+Version: 3.6.0-0-g46c0af68bd248b04df75e4f92d5fb804c3d75340
+Assertions disabled
+Run-time option settings:
+  opt.abort: false
+  opt.lg_chunk: 22
+  opt.dss: "secondary"
+  opt.narenas: 48
+  opt.lg_dirty_mult: 3
+  opt.stats_print: false
+  opt.junk: false
+  opt.quarantine: 0
+  opt.redzone: false
+  opt.zero: false
+  opt.tcache: true
+  opt.lg_tcache_max: 15
+CPUs: 12
+Arenas: 48
+Pointer size: 8
+Quantum size: 16
+Page size: 4096
+Min active:dirty page ratio per arena: 8:1
+Maximum thread-cached size class: 32768
+Chunk size: 4194304 (2^22)
+Allocated: 205702448, active: 206643200, mapped: 364904448
+Current active ceiling: 360710144
+chunks: nchunks   highchunks    curchunks
+            169           90           87
+huge: nmalloc      ndalloc    allocated
+          127           82    188743680
+
+Merged arenas stats:
+assigned threads: 40
+dss allocation precedence: N/A
+dirty pages: 4370:74 active:dirty, 4 sweeps, 13 madvises, 129 purged
+            allocated      nmalloc      ndalloc    nrequests
+small:        4654384        46660         3615       111807
+large:       12304384          345           77          348
+total:       16958768        47005         3692       112155
+active:      17899520
+mapped:     171966464
+bins:     bin  size regs pgs    allocated      nmalloc      ndalloc    nrequests       nfills     nflushes      newruns       reruns      curruns
+            0     8  501   1        26880         3400           40         5206           36            2           14            0           14
+            1    16  252   1        71872         4850          358        18362           49            4           26            2           26
+            2    32  126   1       523296        17200          847        48082          173            9          135           12          133
+            3    48   84   1       242400         5082           32        16632           61            1           61            0           61
+            4    64   63   1       103360         1855          240         3232           33            5           27            7           27
+            5    80   50   1       179040         2300           62         2449           77            6           45            0           45
+            6    96   84   2        65184          839          160         1538           16            8           10            1            9
+            7   112   72   2       223664         2124          127         2408           37            5           29            0           28
+            8   128   63   2       200448         1642           76         3465           54            9           26            1           25
+            9   160   51   2        98880          690           72          813           19            6           13            0           13
+           10   192   63   3       207936         1185          102         1583           23            8           19            3           18
+           11   224   72   4        60032          432          164          257           11            8            5            0            4
+           12   256   63   4       115456          562          111         1015           14            9           10            2            8
+           13   320   63   5       111040          466          119         2630           14            9            7            1            6
+           14   384   63   6       304896          957          163          453           19            7           16            3           13
+           15   448   63   7        20160          129           84          765            7            9            1            0            1
+           16   512   63   8       308736          727          124          367           17            9           12            1           10
+           17   640   51   8       193920          443          140          816           12            8            8            1            6
+           18   768   47   9       101376          206           74          326           10           10            4            0            3
+           19   896   45  10        84224          166           72          414            7            8            5            2            3
+           20  1024   63  16       636928          712           90          153           16            8           11            0           10
+           21  1280   51  16        10240           69           61          254            5            8            2            0            1
+           22  1536   42  16         7680           49           44          123            3            5            1            0            1
+           23  1792   38  17         3584           46           44          129            3            5            2            0            1
+           24  2048   65  33       274432          201           67           16            5            6            3            0            3
+           25  2560   52  33       465920          238           56          310           62            5            4            0            4
+           26  3072   43  33         9216           51           48            8            5            7            3            0            1
+           27  3584   39  35         3584           39           38            1            1            3            1            0            1
+large:   size pages      nmalloc      ndalloc    nrequests      curruns
+         4096     1          102           50          102           52
+         8192     2           37            3           40           34
+        12288     3           73            1           73           72
+        16384     4            1            1            1            0
+        20480     5           22            2           22           20
+        24576     6            1            1            1            0
+        28672     7            1            1            1            0
+        32768     8           30            1           30           29
+        36864     9            2            2            2            0
+        40960    10            1            1            1            0
+        45056    11            1            1            1            0
+[1]
+        53248    13            1            1            1            0
+[2]
+        65536    16           53           12           53           41
+[7]
+        98304    24            8            0            8            8
+[55]
+       327680    80            1            0            1            1
+[47]
+       524288   128           11            0           11           11
+[890]
+--- End jemalloc statistics ---
+

@@ -1,0 +1,4 @@
+--------------------------------
+Item 36: ausearch --context varnish --raw | audit2allow
+--------------------------------
+/usr/bin/varnishgather: 116: audit2allow: not found

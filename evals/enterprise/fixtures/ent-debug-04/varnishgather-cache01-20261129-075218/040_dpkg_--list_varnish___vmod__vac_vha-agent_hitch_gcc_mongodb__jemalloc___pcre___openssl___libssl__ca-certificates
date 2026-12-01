@@ -1,0 +1,33 @@
+--------------------------------
+Item 40: dpkg --list varnish* *vmod* vac vha-agent hitch gcc mongodb *jemalloc* *pcre* *openssl* *libssl* ca-certificates
+--------------------------------
+dpkg-query: no packages found matching vac
+dpkg-query: no packages found matching vha-agent
+dpkg-query: no packages found matching hitch
+dpkg-query: no packages found matching mongodb
+dpkg-query: no packages found matching *jemalloc*
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name                                                  Version           Architecture Description
++++-=====================================================-=================-============-===================================================================
+ii  ca-certificates                                       20250419+deb13u1  all          Common CA certificates
+ii  gcc                                                   4:14.2.0-1        amd64        GNU C compiler
+ii  libpcre2-8-0:amd64                                    10.46-1~deb13u3   amd64        New Perl Compatible Regular Expression Library- 8 bit runtime files
+un  libssl3                                               <none>            <none>       (no description available)
+ii  libssl3t64:amd64                                      3.5.7-1~deb13u3   amd64        Secure Sockets Layer toolkit - shared libraries
+ii  openssl                                               3.5.7-1~deb13u3   amd64        Secure Sockets Layer toolkit - cryptographic utility
+ii  openssl-provider-legacy                               3.5.7-1~deb13u3   amd64        Secure Sockets Layer toolkit - cryptographic utility
+hn  varnish                                               <none>            amd64        (no description available)
+ii  varnish-broadcaster                                   1.6.4-1~trixie    amd64        Varnish Broadcaster broadcasts requests to multiple Varnish caches
+un  varnish-dbg                                           <none>            <none>       (no description available)
+un  varnish-doc                                           <none>            <none>       (no description available)
+ii  varnish-otel                                          3.0.1-1~trixie    amd64        OTLP exporter for Varnish
+ii  varnish-plus                                          6.0.18r8-1~trixie amd64        A supercharged version of the popular web cache, Varnish Cache
+un  varnish-plus-dev                                      <none>            <none>       (no description available)
+ii  varnish-plus-discovery                                1.6.4-1~trixie    amd64        
+un  varnish-plus-ha                                       <none>            <none>       (no description available)
+un  varnish-plus-vmods                                    <none>            <none>       (no description available)
+ii  varnish-plus-vmods-extra                              6.0.18r8-1~trixie amd64        Extra package of Varnish Modules (VMODs) for Varnish Cache Plus.
+un  varnishd-abi-73dd28969ac8cdd5dba7d2af2841a01993d6e816 <none>            <none>       (no description available)
+un  varnishd-vrt                                          <none>            <none>       (no description available)

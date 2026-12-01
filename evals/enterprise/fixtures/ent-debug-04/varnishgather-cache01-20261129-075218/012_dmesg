@@ -1,0 +1,4 @@
+--------------------------------
+Item 12: dmesg
+--------------------------------
+dmesg: read kernel buffer failed: Operation not permitted

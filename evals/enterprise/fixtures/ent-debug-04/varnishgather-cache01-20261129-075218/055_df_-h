@@ -1,0 +1,10 @@
+--------------------------------
+Item 55: df -h
+--------------------------------
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         200G   41G  159G  21% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+/dev/sda1       200G   41G  159G  21% /etc/hosts
+tmpfs            16G  1.2G   15G   8% /etc/varnish/mse4.conf
+tmpfs           4.0K     0  4.0K   0% /proc/acpi

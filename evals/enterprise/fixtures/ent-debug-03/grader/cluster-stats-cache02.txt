@@ -1,0 +1,8 @@
+KVSTORE.cluster_stats.boot.__keys                             7         0.21 Number of keys
+KVSTORE.cluster_stats.boot.error_token                             0         0.00 Bad tokens received
+KVSTORE.cluster_stats.boot.error_fallback_limit                             0         0.00 Cluster fallback limit exceeded
+KVSTORE.cluster_stats.boot.error_unhealthy                             0         0.00 No healthy nodes in the cluster
+KVSTORE.cluster_stats.boot.skipped                             0         0.00 Requests not Self-Routed due to X-Cluster-Skip being set
+KVSTORE.cluster_stats.boot.passed                             0         0.00 Requests not Self-Routed due to being a PASS
+KVSTORE.cluster_stats.boot.hitmiss                             0         0.00 Requests not Self-Routed due to being a Hit-For-Miss
+KVSTORE.cluster_stats.boot.self_identified                             1         0.03 The node has identified itself

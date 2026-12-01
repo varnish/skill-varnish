@@ -1,0 +1,18 @@
+--------------------------------
+Item 87: cat /etc/varnish/nodes.conf
+--------------------------------
+# Example nodes.conf added by varnish-broadcaster
+#
+# Group nodes into groups with ini-style [headers]:
+[groupa]
+Cache1 = http://localhost:6081
+Cache2 = http://localhost:6082
+#
+[groupb]
+Cache3 = http://localhost:6083
+Cache5 = http://127.0.0.1:6084
+#
+# You can also specify nodes with protocol prefixes:
+#[GroupC]
+#TLSCache1 = https://example.com
+#TLSCache2 = https://another.example.com

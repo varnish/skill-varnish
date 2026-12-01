@@ -1,0 +1,14 @@
+{
+  "name": "skill-varnish",
+  "owner": { "name": "Varnish Software" },
+  "metadata": {
+    "description": "Agent skills for Varnish Cache 9.0+ and Varnish Enterprise 6.0."
+  },
+  "plugins": [
+    {
+      "name": "varnish",
+      "source": "./",
+      "description": "Skills for Varnish Cache 9.0+ and Varnish Enterprise 6.0: VCL, configuration, testing, logging and troubleshooting."
+    }
+  ]
+}

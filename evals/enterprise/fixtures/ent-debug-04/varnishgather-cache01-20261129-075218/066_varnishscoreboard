@@ -1,0 +1,14 @@
+--------------------------------
+Item 66: varnishscoreboard
+--------------------------------
+Age      Type       State    Transaction   Parent   Address        Description
+ 1.84s   acceptor   accept             0        0   0.0.0.0:80     http :80 (pool 0)
+33.10s   acceptor   accept             0        0   :::80          http :80 (pool 0)
+33.10s   acceptor   accept             0        0   0.0.0.0:8443   proxy :8443 (pool 0)
+33.10s   acceptor   accept             0        0   :::8443        proxy :8443 (pool 0)
+ 1.84s   acceptor   accept             0        0   0.0.0.0:80     http :80 (pool 1)
+33.07s   acceptor   accept             0        0   :::80          http :80 (pool 1)
+33.07s   acceptor   accept             0        0   0.0.0.0:8443   proxy :8443 (pool 1)
+33.07s   acceptor   accept             0        0   :::8443        proxy :8443 (pool 1)
+Threads running/in pool: 8/192
+Tasks waiting/in queue: 0/0

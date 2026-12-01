@@ -1,0 +1,4 @@
+--------------------------------
+Item 19: ps aux | egrep (varnish|vha-agent|vac|vstatd|vcs|apache|mysql|nginx|httpd|stud|hitch|stunnel|api-engine|broadcaster|mongod|varnish-controller)
+--------------------------------
+/usr/bin/varnishgather: 118: ps: not found

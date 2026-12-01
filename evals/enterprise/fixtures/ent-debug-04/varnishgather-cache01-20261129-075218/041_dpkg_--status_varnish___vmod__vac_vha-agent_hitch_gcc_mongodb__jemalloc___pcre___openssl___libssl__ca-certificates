@@ -1,0 +1,6 @@
+--------------------------------
+Item 41: dpkg --status varnish* *vmod* vac vha-agent hitch gcc mongodb *jemalloc* *pcre* *openssl* *libssl* ca-certificates
+--------------------------------
+dpkg-query: error: --status needs a valid package name but 'varnish*' is not: illegal package name in specifier 'varnish*': character '*' not allowed (only letters, digits and characters '-+._')
+
+Use --help for help about querying packages.

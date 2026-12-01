@@ -1,0 +1,4 @@
+--------------------------------
+Item 24: ps axo pid,user,pmem,vsz,rss,exe,comm k -pmem | head -n 11
+--------------------------------
+/usr/bin/varnishgather: 118: ps: not found

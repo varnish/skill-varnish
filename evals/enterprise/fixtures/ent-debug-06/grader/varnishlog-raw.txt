@@ -1,0 +1,31 @@
+         0 ADNS           - libadns: Loaded
+         0 ADNS           - libadns: Warmed
+         0 ADNS           - libadns: Resolved local A from app.shop.internal, addr: 10.20.0.50, ttl: 0
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Went sick -------H 2 3 5 0.000000 0.000000 
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still sick -------H 2 3 5 0.000000 0.000000 
+         0 VCL_Log        - udo: Created backend udo.app.(sa4:10.20.0.50:8080)
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Back healthy 4---X-RH 3 3 5 0.001021 0.000340 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 4 3 5 0.001479 0.000625 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001449 0.000831 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001034 0.000882 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001029 0.000919 HTTP/1.1 200 OK
+         0 ADNS           - libadns: Resolved local A from app.shop.internal, addr: 10.20.0.50, ttl: 0
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001060 0.000954 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.002296 0.001290 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001731 0.001400 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.000998 0.001299 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.002316 0.001554 HTTP/1.1 200 OK
+         0 ADNS           - libadns: Resolved local A from app.shop.internal, addr: 10.20.0.61, ttl: 0
+         0 VCL_Log        - udo: Deleted backend udo.app.(sa4:10.20.0.50:8080)
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.61:8080) Went sick -------H 2 3 5 0.000000 0.000000 
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.61:8080) Still sick -------H 2 3 5 0.000000 0.000000 
+         0 VCL_Log        - udo: Created backend udo.app.(sa4:10.20.0.61:8080)
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001546 0.001552 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.61:8080) Still sick -------- 2 3 5 0.000000 0.000000 Open error 110 (Connection timed out)
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001063 0.001430 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.61:8080) Still sick -------- 2 3 5 0.000000 0.000000 Open error 113 (No route to host)
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.002067 0.001589 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.002776 0.001886 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.61:8080) Still sick -------- 2 3 5 0.000000 0.000000 Open error 110 (Connection timed out)
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.50:8080) Still healthy 4---X-RH 5 3 5 0.001692 0.001837 HTTP/1.1 200 OK
+         0 Backend_health - boot.udo.app.(sa4:10.20.0.61:8080) Still sick -------- 1 3 5 0.000000 0.000000 Open error 113 (No route to host)

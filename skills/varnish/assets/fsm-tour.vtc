@@ -1,0 +1,115 @@
+varnishtest "FSM tour: miss, hit, pass, hit-for-miss and synth paths"
+
+# Run: varnishtest -v fsm-tour.vtc
+# Each response carries X-Path, set in vcl_deliver from the path the
+# request took, and X-Varnish: one XID on miss/pass, "<this> <stored>" on hit.
+
+server s1 {
+	# 1. /cacheable: fetched once (miss), then served from cache (hit)
+	rxreq
+	expect req.url == "/cacheable"
+	txresp -hdr "Cache-Control: max-age=60" -body "cached body"
+
+	# 2. /cacheable with a Cookie: built-in vcl_recv returns pass
+	rxreq
+	expect req.url == "/cacheable"
+	expect req.http.Cookie == "session=1"
+	txresp -body "passed body"
+
+	# 3. /private: Set-Cookie makes built-in vcl_backend_response create
+	#    a hit-for-miss object, so the next request goes to the backend
+	rxreq
+	expect req.url == "/private"
+	txresp -hdr "Set-Cookie: a=b" -body "private 1"
+	rxreq
+	expect req.url == "/private"
+	txresp -hdr "Set-Cookie: a=b" -body "private 2"
+} -start
+
+varnish v1 -vcl+backend {
+	sub vcl_recv {
+		if (req.url == "/synth") {
+			return (synth(418, "Short and stout"));
+		}
+		# No return: built-in vcl_recv runs next (Cookie => pass).
+	}
+
+	sub vcl_hit {
+		set req.http.X-Path = "hit";
+	}
+
+	sub vcl_miss {
+		if (req.is_hitmiss) {
+			set req.http.X-Path = "hit-for-miss";
+		} else {
+			set req.http.X-Path = "miss";
+		}
+	}
+
+	sub vcl_pass {
+		set req.http.X-Path = "pass";
+	}
+
+	sub vcl_deliver {
+		set resp.http.X-Path = req.http.X-Path;
+	}
+
+	sub vcl_synth {
+		# vcl_deliver is NOT called for synthetic responses.
+		set resp.http.X-Path = "synth";
+		set resp.body = "teapot";
+		return (deliver);
+	}
+} -start
+
+client c1 {
+	# miss: one XID, body from backend
+	txreq -url "/cacheable"
+	rxresp
+	expect resp.status == 200
+	expect resp.http.X-Path == "miss"
+	expect resp.http.X-Varnish ~ "^[0-9]+$"
+	expect resp.body == "cached body"
+
+	# hit: two XIDs (this request, the request that stored the object)
+	txreq -url "/cacheable"
+	rxresp
+	expect resp.http.X-Path == "hit"
+	expect resp.http.X-Varnish ~ "^[0-9]+ [0-9]+$"
+	expect resp.body == "cached body"
+
+	# pass: Cookie present, built-in vcl_recv returns pass
+	txreq -url "/cacheable" -hdr "Cookie: session=1"
+	rxresp
+	expect resp.http.X-Path == "pass"
+	expect resp.http.X-Varnish ~ "^[0-9]+$"
+	expect resp.body == "passed body"
+
+	# first fetch of /private is a plain miss ...
+	txreq -url "/private"
+	rxresp
+	expect resp.http.X-Path == "miss"
+	expect resp.body == "private 1"
+
+	# ... which left a hit-for-miss marker: vcl_miss with req.is_hitmiss
+	txreq -url "/private"
+	rxresp
+	expect resp.http.X-Path == "hit-for-miss"
+	expect resp.body == "private 2"
+
+	# synth: built in Varnish, no backend involved
+	txreq -url "/synth"
+	rxresp
+	expect resp.status == 418
+	expect resp.reason == "Short and stout"
+	expect resp.http.X-Path == "synth"
+	expect resp.body == "teapot"
+} -run
+
+server s1 -wait
+
+varnish v1 -expect cache_hit == 1
+varnish v1 -expect cache_miss == 3
+varnish v1 -expect cache_hitmiss == 1
+varnish v1 -expect s_pass == 1
+varnish v1 -expect s_synth == 1

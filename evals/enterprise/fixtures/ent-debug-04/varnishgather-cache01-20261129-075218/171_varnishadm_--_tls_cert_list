@@ -1,0 +1,5 @@
+--------------------------------
+Item 171: varnishadm -- tls.cert.list
+--------------------------------
+Command failed with error code 300
+TLS has not been configured

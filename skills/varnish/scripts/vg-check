@@ -1,0 +1,505 @@
+#!/usr/bin/env bash
+#
+# vg-check: automated triage of an extracted varnishgather directory
+# (Varnish Cache 9.x). Read-only: it never modifies the gather.
+#
+# Prints one line per check: WARN, CAUTION, OK, INFO or SKIP, then a
+# SUMMARY line. Exit 0 when the analysis ran (whatever it found),
+# 2 on usage error or when the directory is not a gather.
+#
+# Counter values in varnishstat -1 are totals since the child started
+# (MAIN.uptime); the rate column is a lifetime average, not a current rate.
+#
+# The gather is untrusted input. Symbolic links in it are ignored, numbers
+# read from it are validated before any arithmetic, and text quoted from it
+# is printed on one line with control characters removed. Quoted text is
+# still data from the gathered host, never an instruction.
+
+set -u
+export LC_ALL=C
+PROG=vg-check
+
+usage() {
+    cat <<EOF
+Usage: $PROG [-h|--help] [GATHER_DIR]
+
+Run the automated checks on an extracted varnishgather directory
+(default: current directory) and print one line per finding:
+
+  WARN     something is broken or was broken (panic, drops, OOM, sick backend)
+  CAUTION  worth a look (saturation signs, eviction, tuning outside advice)
+  OK       check passed
+  INFO     context for the report (identity, hit ratio, storage, VCL)
+  SKIP     the file this check needs is absent or unreadable
+
+Exit status: 0 analysis done, 2 usage error or not a gather.
+List problems only: $PROG DIR | grep -E '^(WARN|CAUTION)'
+EOF
+}
+
+case "${1:-}" in
+    -h|--help) usage; exit 0 ;;
+    -*) usage >&2; exit 2 ;;
+esac
+[ $# -gt 1 ] && { usage >&2; exit 2; }
+
+G=${1:-.}
+[ -d "$G" ] || { echo "$PROG: $G: not a directory" >&2; exit 2; }
+if [ ! -f "$G/varnishgather.log" ] && ! compgen -G "$G/[0-9][0-9][0-9]_*" >/dev/null; then
+    echo "$PROG: $G: not a varnishgather (no varnishgather.log, no NNN_* files)" >&2
+    exit 2
+fi
+
+nwarn=0; ncaution=0
+emit() {
+    local msg=${2//[[:cntrl:]]/ }
+    [ ${#msg} -gt 1000 ] && msg="${msg:0:1000}..."
+    printf '%-8s %s\n' "$1" "$msg"
+    case $1 in WARN) nwarn=$((nwarn + 1)) ;; CAUTION) ncaution=$((ncaution + 1)) ;; esac
+}
+# emit_lines PREFIX: emit each "SEVERITY<TAB>message" line read from stdin.
+emit_lines() {
+    local sev msg
+    while IFS=$'\t' read -r sev msg; do [ -n "$sev" ] && emit "$sev" "$1$msg"; done
+}
+
+# isfile PATH: a regular file that is not a symbolic link.
+isfile() { [ -f "$1" ] && [ ! -L "$1" ]; }
+# isnum VALUE: a non-negative integer that fits shell arithmetic.
+isnum() { case $1 in ''|*[!0-9]*) return 1 ;; esac; [ ${#1} -le 18 ]; }
+# isname VALUE: safe to use inside a file glob (PID, VCL name).
+isname() { case $1 in ''|*[!A-Za-z0-9_.-]*) return 1 ;; esac; }
+
+# ffind GLOB: first file matching GLOB in the gather, or empty.
+ffind() {
+    local f
+    for f in "$G"/$1; do isfile "$f" && { printf '%s\n' "$f"; return 0; }; done
+    return 1
+}
+# body FILE: file content without the 3-line "Item NNN" banner.
+body() { tail -n +4 -- "$1"; }
+# cli_failed FILE: the varnishadm item holds an error instead of data.
+cli_failed() { body "$1" | grep -qE 'Could not get hold of varnishd|Connection refused|Authentication required|Rejected [0-9]+'; }
+
+# VS: the varnishstat -1 item, only if it holds counters.
+VS=$(ffind '*varnishstat_-1*' || true)
+VSRAW=$VS
+[ -n "$VS" ] && ! grep -q '^MAIN\.uptime[[:space:]]' "$VS" && VS=""
+# vs NAME: total of the exact counter NAME (empty if absent or not a number).
+vs() {
+    [ -n "$VS" ] && awk -v n="$1" '$1 == n { if ($2 ~ /^[0-9]+$/ && length($2) <= 18) print $2; exit }' "$VS"
+}
+
+# ---------------------------------------------------------------- identity
+identity() {
+    local f v host date gv inv n
+    f=$(ffind '*varnishd_-V') && v=$(body "$f" | sed -n 's/.*(\(varnish-[^ )]*\).*/\1/p' | head -1)
+    f=$(ffind '*_hostname') && host=$(body "$f" | head -1)
+    f=$(ffind '*_date') && date=$(body "$f" | head -1)
+    if isfile "$G/varnishgather.log"; then
+        gv=$(sed -n 's/^Varnishgather version: //p' "$G/varnishgather.log" | head -1)
+        inv=$(sed -n 's/^Invoked by: //p' "$G/varnishgather.log" | head -1)
+        n=$(sed -n 's/^Complete varnishadm command line deduced to: *//p' "$G/varnishgather.log" | head -1)
+    fi
+    emit INFO "identity: ${v:-varnishd version unknown} on ${host:-?}, captured ${date:-?}, varnishgather ${gv:-?}"
+    case "${v:-}" in
+        varnish-[0-8].*) emit CAUTION "identity: $v is older than 9.0; this skill and its thresholds target Varnish Cache 9.x" ;;
+        varnish-plus*) emit CAUTION "identity: $v is Varnish Enterprise, not Varnish Cache: use the varnish-enterprise skill (its vg-check covers license, MSE4 and the memory governor)" ;;
+    esac
+    if [ -n "${inv:-}" ] && [ "$inv" != 0 ]; then
+        emit INFO "gather: run as uid $inv (not root): dmesg, other users' lsof and some /proc files may be missing"
+    fi
+    GATHER_N=$(printf '%s\n' "${n:-}" | sed -n 's/.*-n \([^ ]*\).*/\1/p')
+    n=$(printf '%s' "${n:-}" | sed 's/ *$//')
+    emit INFO "gather: varnishadm args '${n:-none recorded}'"
+}
+
+# ------------------------------------------------------- gather sanity
+# A gather taken with the wrong -n, without rights, or while varnishd was
+# down holds error text where the data should be.
+check_gather() {
+    local f n=0 first=""
+    if [ -n "$VSRAW" ] && [ -z "$VS" ]; then
+        emit WARN "gather: $(basename "$VSRAW") holds no counters ($(body "$VSRAW" | grep -m1 '[^.[:space:]]')): varnishd was not running or the gather used the wrong -n; counter checks are skipped"
+    fi
+    for f in "$G"/*varnishadm_*; do
+        isfile "$f" || continue
+        cli_failed "$f" && { n=$((n + 1)); [ -z "$first" ] && first=$(body "$f" | grep -m1 '[^.[:space:]]'); }
+    done
+    [ "$n" -gt 0 ] && emit WARN "gather: $n varnishadm item(s) failed ($first): varnishd was not running, the gather used the wrong -n, or it could not read the secret; CLI checks are skipped"
+    return 0
+}
+
+# -------------------------------------------------------------- instances
+# Sets TPID (manager PID of the gathered instance) and TWORKDIR.
+instances() {
+    local f args ids="" count=0 pid n wd
+    TPID=""; TWORKDIR=""
+    for f in "$G"/*cat_-v__proc_*_cmdline; do
+        isfile "$f" || continue
+        args=$(body "$f" | sed 's/\^@/ /g')
+        case "$args" in *varnishd*) ;; *) continue ;; esac
+        pid=$(printf '%s\n' "$f" | sed -n 's/.*__proc_\([0-9]*\)_cmdline$/\1/p')
+        n=$(printf '%s\n' "$args" | awk '{ for (i = 1; i < NF; i++) if ($i == "-n") { print $(i + 1); exit } }')
+        isname "$pid" || continue
+        count=$((count + 1)); ids="$ids $pid(${n:-default})"
+        if [ -n "${GATHER_N:-}" ]; then
+            # Gather taken with -n: only the instance with that name is the target.
+            if [ "$n" = "$GATHER_N" ] || { [ -n "$n" ] && [ "${n##*/}" = "${GATHER_N##*/}" ]; }; then
+                TPID=$pid; wd=$n; TARGS=$args
+            fi
+        elif [ -z "$TPID" ]; then
+            TPID=$pid; wd=$n; TARGS=$args
+        fi
+    done
+    if [ "$count" -eq 0 ]; then
+        emit SKIP "instances: no varnishd cmdline files (pgrep/pidof missing, e.g. inside the official container)"
+        case "${GATHER_N:-}" in
+            "") ;;
+            /*) TWORKDIR=$GATHER_N ;;
+            *) TWORKDIR=/var/lib/varnish/$GATHER_N ;;
+        esac
+        return
+    fi
+    if [ -z "$TPID" ]; then
+        emit WARN "instances: the gather was taken with -n $GATHER_N but no varnishd on the host runs with it (found:$ids): CLI, varnishstat and log items are probably empty; per-PID checks are skipped"
+        case $GATHER_N in /*) TWORKDIR=$GATHER_N ;; *) TWORKDIR=/var/lib/varnish/$GATHER_N ;; esac
+        return
+    fi
+    if [ "$count" -gt 1 ]; then
+        emit CAUTION "instances: $count varnishd managers on the host:$ids; per-PID files (limits, lsof, maps) may belong to another instance"
+    fi
+    if isfile "$G/varnishgather.log" && [ -z "${GATHER_N:-}" ] && [ -n "${wd:-}" ]; then
+        emit WARN "instances: varnishd runs with -n $wd but the gather was taken without -n; CLI/varnishstat/log items may be empty or from another instance"
+    fi
+    case "${wd:-}" in
+        "") TWORKDIR=/var/lib/varnish/varnishd ;;
+        /*) TWORKDIR=$wd ;;
+        *) TWORKDIR=/var/lib/varnish/$wd ;;
+    esac
+    emit INFO "instances: target manager PID $TPID, workdir $TWORKDIR, cmdline: $TARGS"
+    f=$(ffind "*__proc_${TPID}_cgroup") && {
+        if body "$f" | grep -q kubepods; then emit INFO "instances: running in Kubernetes (cgroup)"
+        elif body "$f" | grep -qE 'docker|containerd'; then emit INFO "instances: running in a container (cgroup)"; fi
+    }
+}
+
+# ------------------------------------------------------------------ panic
+check_panic() {
+    local f
+    f=$(ffind '*panic_show') || { emit SKIP "panic: no *panic_show file"; return; }
+    cli_failed "$f" && { emit SKIP "panic: varnishadm failed in the gather"; return; }
+    if body "$f" | grep -q 'Panic at'; then
+        emit WARN "panic: panic text present, quote it verbatim: $(body "$f" | grep -m1 'Panic at')"
+        body "$f" | grep -q 'STACK OVERFLOW' &&
+            emit WARN "panic: 'THIS PROBABLY IS A STACK OVERFLOW': raise thread_pool_stack (e.g. +128k) and restart"
+    elif body "$f" | grep -q 'has not panicked'; then
+        emit OK "panic: no panic recorded since start or last panic.clear"
+    else
+        emit SKIP "panic: unrecognised content in $(basename "$f")"
+    fi
+}
+
+# ------------------------------------------------------------ child health
+check_child() {
+    [ -n "$VS" ] || { emit SKIP "child: no *varnishstat_-1* file"; return; }
+    local c v
+    for c in MGT.child_panic MGT.child_died MGT.child_dump MGT.child_stop; do
+        v=$(vs $c); [ -n "$v" ] && [ "$v" -gt 0 ] && emit WARN "child: $c = $v (worker restarted; malloc cache content lost)"
+    done
+    v=$(vs MGT.child_start)
+    [ -n "$v" ] && [ "$v" -gt 1 ] && emit WARN "child: MGT.child_start = $v (child started more than once)"
+    local mu cu
+    mu=$(vs MGT.uptime); cu=$(vs MAIN.uptime)
+    if [ -n "$mu" ] && [ -n "$cu" ]; then
+        if [ $((mu - cu)) -gt 300 ]; then
+            emit CAUTION "child: MGT.uptime ${mu}s vs MAIN.uptime ${cu}s: child restarted after manager start"
+        else
+            emit OK "child: one child since manager start (MGT.uptime ${mu}s, MAIN.uptime ${cu}s)"
+        fi
+    fi
+}
+
+# --------------------------------------------------------- stat counters
+check_counters() {
+    [ -n "$VS" ] || { emit SKIP "counters: no *varnishstat_-1* file"; return; }
+    local out
+    out=$(awk '
+        BEGIN {
+            w["MAIN.sess_dropped"] = "HTTP/1 sessions dropped: thread queue full (thread_queue_limit)"
+            w["MAIN.req_dropped"] = "HTTP/2 streams refused: thread queue full"
+            w["MAIN.threads_failed"] = "OS refused thread creation (vm.max_map_count, nproc, TasksMax)"
+            w["MAIN.sess_fail_emfile"] = "accept() out of file descriptors (LimitNOFILE)"
+            w["MAIN.sess_fail_enomem"] = "accept() out of memory"
+            w["MAIN.ws_client_overflow"] = "client workspace overflow (workspace_client)"
+            w["MAIN.ws_backend_overflow"] = "backend workspace overflow (workspace_backend)"
+            w["MAIN.ws_session_overflow"] = "session workspace overflow (workspace_session)"
+            w["MAIN.ws_thread_overflow"] = "thread workspace overflow (workspace_thread)"
+            w["MAIN.vcl_fail"] = "VCL failures, client got 503"
+            w["MAIN.n_lru_limited"] = "fetches failed on nuke_limit, client got 503"
+            w["MAIN.bgfetch_no_thread"] = "background fetch had no thread"
+            c["MAIN.threads_limited"] = "thread_pool_max reached"
+            c["MAIN.sess_queued"] = "sessions waited for a thread"
+            c["MAIN.sc_overload"] = "sessions closed on overload"
+            c["MAIN.busy_killed"] = "requests killed on the waiting list"
+            c["MAIN.fetch_failed"] = "backend fetches failed (503 unless grace)"
+            c["MAIN.backend_fail"] = "backend TCP connect failures"
+            c["MAIN.backend_unhealthy"] = "fetches not attempted: backend sick"
+            c["MAIN.backend_busy"] = "fetches not attempted: .max_connections reached"
+            c["MAIN.n_lru_nuked"] = "objects evicted to make room (cache full)"
+            c["MAIN.losthdr"] = "headers dropped (workspace or http_max_hdr)"
+            c["MAIN.client_resp_500"] = "delivery failed with 500 (workspace)"
+            c["MAIN.esi_errors"] = "ESI parse errors"
+        }
+        $2 + 0 == 0 { next }
+        ($1 in w) { printf "WARN\t%s = %s (avg %s/s): %s\n", $1, $2, $3, w[$1]; next }
+        ($1 in c) { printf "CAUTION\t%s = %s (avg %s/s): %s\n", $1, $2, $3, c[$1]; next }
+        $1 == "MAIN.thread_queue_len" { printf "CAUTION\t%s = %s: sessions queued right now\n", $1, $2; next }
+        $1 ~ /^SM[AF]\..*\.c_fail$/ { printf "CAUTION\t%s = %s: storage allocation failures\n", $1, $2 }
+    ' "$VS")
+    if [ -z "$out" ]; then
+        emit OK "counters: no drop, failure, overflow or eviction counter is non-zero"
+        return
+    fi
+    emit_lines "counters: " <<<"$out"
+}
+
+# ------------------------------------------------------------- traffic
+check_traffic() {
+    [ -n "$VS" ] || { emit SKIP "traffic: no *varnishstat_-1* file"; return; }
+    local hit miss pass pipe synth creq breq up hfm grace
+    hit=$(vs MAIN.cache_hit); miss=$(vs MAIN.cache_miss); pass=$(vs MAIN.s_pass)
+    pipe=$(vs MAIN.s_pipe); synth=$(vs MAIN.s_synth); creq=$(vs MAIN.client_req)
+    breq=$(vs MAIN.backend_req); up=$(vs MAIN.uptime); hfm=$(vs MAIN.cache_hitmiss)
+    grace=$(vs MAIN.cache_hit_grace)
+    emit INFO "traffic: $(awk -v h="${hit:-0}" -v m="${miss:-0}" -v p="${pass:-0}" -v pi="${pipe:-0}" \
+        -v s="${synth:-0}" -v c="${creq:-0}" -v b="${breq:-0}" -v u="${up:-0}" -v hm="${hfm:-0}" -v g="${grace:-0}" 'BEGIN {
+        r = (u > 0) ? c / u : 0
+        printf "client_req %.0f over %.0fs (lifetime avg %.1f/s); ", c, u, r
+        if (h + m > 0) printf "hit ratio %.1f%% = cache_hit/(cache_hit+cache_miss) (grace hits %.0f, hit-for-miss %.0f inside miss); ", 100 * h / (h + m), g, hm
+        else printf "no lookups; "
+        if (c > 0) printf "offload %.1f%% = 1-backend_req/client_req; ", 100 * (1 - b / c)
+        t = h + m + p + pi + s
+        if (t > 0) printf "mix hit %.1f%% miss %.1f%% pass %.1f%% pipe %.1f%% synth %.1f%%", 100*h/t, 100*m/t, 100*p/t, 100*pi/t, 100*s/t
+    }')"
+    emit INFO "traffic: these are lifetime totals; for current ratios diff two varnishstat samples"
+}
+
+# ------------------------------------------------------------- storage
+check_storage() {
+    [ -n "$VS" ] || { emit SKIP "storage: no *varnishstat_-1* file"; return; }
+    emit_lines "" < <(awk '
+        $1 ~ /^SM[AF]\..*\.g_bytes$/ { s = $1; sub(/\.g_bytes$/, "", s); used[s] = $2; order[++n] = s }
+        $1 ~ /^SM[AF]\..*\.g_space$/ { s = $1; sub(/\.g_space$/, "", s); free[s] = $2 }
+        END {
+            for (i = 1; i <= n; i++) {
+                s = order[i]
+                if (s ~ /Transient$/)
+                    printf "INFO\tstorage: %s uses %.1f MiB (pass/uncacheable/short-lived bodies; unbounded unless -s Transient=malloc,SIZE)\n", s, used[s] / 1048576
+                else
+                    printf "INFO\tstorage: %s uses %.1f MiB, %.1f MiB free\n", s, used[s] / 1048576, free[s] / 1048576
+            }
+        }' "$VS")
+
+}
+
+# ----------------------------------------------------------- waitinglist, bans
+check_queues() {
+    [ -n "$VS" ] || return
+    local sl wk bans done_
+    sl=$(vs MAIN.busy_sleep); wk=$(vs MAIN.busy_wakeup)
+    if [ -n "$sl" ] && [ -n "$wk" ] && [ $((sl - wk)) -gt 100 ]; then
+        emit CAUTION "waitinglist: busy_sleep - busy_wakeup = $((sl - wk)) requests waiting (snapshot; slow backend or uncacheable hot object without hit-for-miss)"
+    fi
+    bans=$(vs MAIN.bans); done_=$(vs MAIN.bans_completed)
+    if [ -n "$bans" ] && [ -n "$done_" ]; then
+        if [ $((bans - done_)) -gt 1000 ]; then
+            emit CAUTION "bans: $((bans - done_)) active bans of $bans (heuristic >1000: use lurker-friendly obj.* bans)"
+        else
+            emit INFO "bans: $bans in list, $((bans - done_)) not completed"
+        fi
+    fi
+}
+
+# ------------------------------------------------------------- backends
+check_backends() {
+    local f out
+    f=$(ffind '*backend_list*') || { emit SKIP "backends: no *backend_list* file"; return; }
+    cli_failed "$f" && { emit SKIP "backends: varnishadm failed in the gather"; return; }
+    out=$(body "$f" | awk '
+        /^Backend name/ { hdr = 1; next }
+        !hdr || /^[ \t]/ || NF < 4 { next }
+        {
+            n++; a = tolower($2); h = tolower($4)
+            if (a == "sick") printf "CAUTION\t%s forced sick by an operator (Admin column; backend.set_health %s auto)\n", $1, $1
+            else if (h == "sick") printf "WARN\t%s is sick (probe %s): requests to it get 503 unless a director picks another\n", $1, $3
+        }
+        END { printf "INFO\t%d backend(s) listed\n", n }')
+    emit_lines "backends: " <<<"$out"
+}
+
+# ------------------------------------------------------------------ VCL
+check_vcl() {
+    local f out nvcl act warm
+    f=$(ffind '*vcl_list') || { emit SKIP "vcl: no *vcl_list file"; return; }
+    cli_failed "$f" && { emit SKIP "vcl: varnishadm failed in the gather"; return; }
+    out=$(body "$f" | awk '
+        NF >= 5 { n++; if ($1 == "active") act = $NF; if ($3 == "warm" && $1 != "active") w++ }
+        END { printf "%d %s %d", n, (act == "" ? "none" : act), w }')
+    read -r nvcl act warm <<<"$out"
+    emit INFO "vcl: active '$act', $nvcl loaded, $warm warm non-active (warm VCLs keep probes running; discard old ones)"
+    [ "$nvcl" -gt 10 ] && emit CAUTION "vcl: $nvcl VCLs loaded; discard unused ones (vcl.discard) to free memory"
+    isname "$act" || return
+    f=$(ffind "*vcl_show*_$act") || return
+    out=$(body "$f" | awk '/^import / { gsub(/[;]/, "", $2); if (!($2 in seen)) { seen[$2] = 1; m = m (m == "" ? "" : " ") $2 } }
+        /^\/\/ VCL.SHOW/ && $NF != "<builtin>" { files++ }
+        END { printf "active VCL spans %d file(s); imports: %s", files, (m == "" ? "none" : m) }')
+    emit INFO "vcl: $out"
+}
+
+# ------------------------------------------------------------ parameters
+check_params() {
+    local f out
+    f=$(ffind '*[!4]_param_show_changed') && ! cli_failed "$f" && {
+        out=$(body "$f" | awk 'NF >= 2 && $1 !~ /^(Command|Unknown)/ { printf "%s=%s ", $1, $2 }')
+        emit INFO "params: changed from default: ${out:-none}"
+    }
+    f=$(ffind '*[!4]_param_show') || { emit SKIP "params: no *param_show file"; return; }
+    cli_failed "$f" && { emit SKIP "params: varnishadm failed in the gather"; return; }
+    out=$(body "$f" | awk '$1 ~ /^(thread_pools|thread_pool_min|thread_pool_max|thread_pool_stack|workspace_client|workspace_backend|vsl_space|feature)$/ { printf "%s=%s ", $1, $2 }')
+    emit INFO "params: $out"
+    body "$f" | awk '$1 == "thread_pool_add_delay" && $2 + 0 != 0 { found = 1 } END { exit !found }' &&
+        emit CAUTION "params: thread_pool_add_delay is non-zero (default 0): slows thread creation under spikes"
+}
+
+# ------------------------------------------------------------- TLS
+check_tls() {
+    local f
+    f=$(ffind '*tls_cert_list') || return
+    cli_failed "$f" && return
+    if body "$f" | grep -q 'TLS has not been configured'; then
+        emit INFO "tls: built-in TLS not configured (no -A file / HTTPS listener)"
+    elif body "$f" | grep -qE 'Unknown request|Command failed'; then
+        emit INFO "tls: tls.cert.list returned an error (no built-in TLS, or not supported by this varnishd)"
+    else
+        emit INFO "tls: built-in TLS in use, $(body "$f" | grep -vcE '^(Command|$)') line(s) in tls.cert.list; check expiry dates"
+    fi
+}
+
+# ------------------------------------------------------------ system
+check_system() {
+    local f v mp fs
+    if f=$(ffind '*transparent_hugepage_enabled'); then
+        if body "$f" | grep -q '\[always\]'; then
+            emit INFO "thp: transparent hugepages [always]; relevant only if cache-main RSS grows well beyond -s or latency spikes"
+        else
+            emit OK "thp: $(body "$f" | head -1)"
+        fi
+    else emit SKIP "thp: no *transparent_hugepage_enabled file"; fi
+
+    if f=$(ffind '*sysctl_-a') && v=$(body "$f" | awk -F' = ' '$1 == "vm.max_map_count" { print $2; exit }') && isnum "$v"; then
+        if [ "$v" -lt 262144 ]; then
+            emit CAUTION "max-map-count: vm.max_map_count = $v (< 262144; about 2 maps per thread, limits thread creation)"
+        else
+            emit OK "max-map-count: vm.max_map_count = $v"
+        fi
+    else emit SKIP "max-map-count: no vm.max_map_count in sysctl output"; fi
+
+    if [ -n "${TWORKDIR:-}" ] && f=$(ffind '*_mount'); then
+        read -r mp fs < <(body "$f" | awk -v d="$TWORKDIR" '
+            $2 == "on" && $4 == "type" { m = $3; if ((d == m || index(d, m == "/" ? "/" : m "/") == 1) && length(m) > best) { best = length(m); r = m " " $5 } }
+            END { print r }')
+        if [ "$fs" = tmpfs ]; then emit OK "workdir: $TWORKDIR is on tmpfs ($mp)"
+        elif [ -n "$fs" ]; then emit CAUTION "workdir: $TWORKDIR is on $fs ($mp), not tmpfs: shared-memory log writes may hit disk"
+        fi
+    fi
+
+    if f=$(ffind '*df_-h'); then
+        # A long device name wraps onto its own line: join it with the next.
+        # Memory filesystems are not disks, and a device bind-mounted several
+        # times (container files) is reported once.
+        emit_lines "" < <(body "$f" | awk '
+            NR == 1 { next }
+            NF == 1 { pre = $1; next }
+            pre != "" { $0 = pre " " $0; pre = "" }
+            $1 ~ /^(tmpfs|devtmpfs|shm|udev|none|efivarfs)$/ || ($1 in seen) { next }
+            { seen[$1] = 1; p = $(NF - 1); if (p !~ /^[0-9]+%$/) next
+              sub(/%/, "", p); if (p + 0 >= 95) s = "WARN"; else if (p + 0 > 85) s = "CAUTION"; else next
+              printf "%s\tdisk: %s at %s%% used (mounted on %s)\n", s, $1, p, $NF }')
+    fi
+
+    local src=() hits
+    for f in "$G"/*dmesg* "$G"/*var_log_messages "$G"/*var_log_syslog; do isfile "$f" && src+=("$f"); done
+    if [ ${#src[@]} -eq 0 ]; then
+        emit SKIP "oom: no dmesg or syslog file"
+    else
+        hits=$(cat -- "${src[@]}" | grep -ciE 'oom-kill|out of memory: kill')
+        if [ "$hits" -gt 0 ]; then emit WARN "oom: $hits OOM-killer line(s) in dmesg/syslog: check RSS vs RAM (-s + Transient + threads x workspaces)"
+        elif cat -- "${src[@]}" | grep -q 'Operation not permitted'; then emit SKIP "oom: dmesg not readable (non-root gather, or container without CAP_SYSLOG)"
+        else emit OK "oom: no OOM-killer activity in dmesg/syslog"; fi
+        hits=$(cat -- "${src[@]}" | grep -cE 'Child \([0-9]+\) (died|Panic|not responding)')
+        [ "$hits" -gt 0 ] && emit WARN "syslog: $hits 'Child (pid) died/Panic/not responding' line(s) from varnishd"
+    fi
+
+    if f=$(ffind '*ip_-s_l'); then
+        emit_lines "" < <(body "$f" | awk '
+            /^[0-9]+: / { i = $2; sub(/:$/, "", i); next }
+            /^[ \t]*(RX|TX):/ { m = $1; sub(/:$/, "", m); next }
+            m != "" { if ($2 > 1000 && $3 * 100 / $2 > 1) printf "CAUTION\tnet: %s %s errors %.0f of %.0f packets (> 1%%)\n", i, m, $3, $2; m = "" }')
+    fi
+}
+
+# --------------------------------------------------------------- FDs
+check_fds() {
+    [ -n "${TPID:-}" ] || return
+    local st child lsof lim count
+    for st in "$G"/*__proc_*_status; do
+        isfile "$st" || continue
+        body "$st" | grep -q "^PPid:[[:space:]]*$TPID\$" && child=$(body "$st" | awk '$1 == "Pid:" { print $2; exit }')
+    done
+    isname "${child:-}" || { emit SKIP "fds: no cache-main status file for manager $TPID"; return; }
+    lsof=$(ffind "*lsof_-p_$child") || { emit SKIP "fds: no lsof file for cache-main $child"; return; }
+    body "$lsof" | grep -q '^COMMAND' || { emit SKIP "fds: $(basename "$lsof") has no lsof table (lsof failed or was not allowed to read the process)"; return; }
+    count=$(body "$lsof" | awk '/^COMMAND/ { for (i = 1; i <= NF; i++) if ($i == "FD") c = i; next }
+        c && $c ~ /^[0-9]+[rwu]?$/ { n++ } END { print n + 0 }')
+    lim=$(ffind '*_limits') && {
+        if body "$lim" | head -1 | grep -q "/proc/$TPID/"; then
+            lim=$(body "$lim" | awk '/^Max open files/ { print $4 }')
+        else lim=""; fi
+    }
+    if ! isnum "${lim:-}" || [ "$lim" -eq 0 ]; then
+        emit INFO "fds: cache-main $child has $count open FDs (no usable "Max open files" limit for this PID in the gather)"
+    elif [ $((count * 100 / lim)) -gt 80 ]; then
+        emit WARN "fds: cache-main $child has $count open FDs, > 80% of limit $lim (raise LimitNOFILE)"
+    else
+        emit OK "fds: cache-main $child has $count open FDs, limit $lim"
+    fi
+}
+
+# ------------------------------------------------------------- log
+check_log() {
+    if isfile "$G/varnishlog.raw"; then
+        emit INFO "log: varnishlog.raw present ($(wc -c <"$G/varnishlog.raw") bytes, last vsl_space worth of records); read it with vg-log, never cat/grep it"
+    else
+        emit INFO "log: no varnishlog.raw (gather run with -L, or varnishlog failed)"
+    fi
+}
+
+identity
+check_gather
+instances
+check_panic
+check_child
+check_counters
+check_traffic
+check_storage
+check_queues
+check_backends
+check_vcl
+check_params
+check_tls
+check_system
+check_fds
+check_log
+printf 'SUMMARY: warnings: %d, cautions: %d\n' "$nwarn" "$ncaution"
+exit 0

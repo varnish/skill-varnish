@@ -1,0 +1,27 @@
+MAIN.client_req                             8         0.27 Good client requests received
+MAIN.backend_unhealthy                             0         0.00 Backend conn. not attempted
+MAIN.backend_fail                             0         0.00 Backend conn. failures
+MAIN.fetch_failed                             5         0.17 Fetch failed (all causes)
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).happy                            48          .   Happy health probes
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).is_healthy                             0          .   Backend health status
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).bereq_hdrbytes                             0         0.00 Request header bytes
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).bereq_bodybytes                             0         0.00 Request body bytes
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).beresp_hdrbytes                             0         0.00 Response header bytes
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).beresp_bodybytes                             0         0.00 Response body bytes
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).pipe_hdrbytes                             0         0.00 Pipe request header bytes
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).pipe_out                             0         0.00 Piped bytes to backend
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).pipe_in                             0         0.00 Piped bytes from backend
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).connect_out                             0         0.00 CONNECT bytes tunnelled to backend
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).connect_in                             0         0.00 CONNECT bytes tunnelled from backend
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).conn                             0          .   Concurrent connections to backend
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).req                             0         0.00 Backend requests sent
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).unhealthy                             0         0.00 Fetches not attempted due to backend being unhealthy
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).busy                             0         0.00 Fetches not attempted due to backend being busy
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail                             0         0.00 Connections failed
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail_eacces                             0         0.00 Connections failed with EACCES or EPERM
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail_eaddrnotavail                             0         0.00 Connections failed with EADDRNOTAVAIL
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail_econnrefused                             0         0.00 Connections failed with ECONNREFUSED
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail_enetunreach                             0         0.00 Connections failed with ENETUNREACH
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail_etimedout                             2         0.07 Connections failed ETIMEDOUT
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).fail_other                             2         0.07 Connections failed for other reason
+VBE.boot.udo.app.(sa4:10.20.0.61:8080).helddown                             0         0.00 Connection opens not attempted

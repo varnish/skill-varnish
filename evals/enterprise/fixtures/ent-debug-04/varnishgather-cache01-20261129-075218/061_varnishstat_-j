@@ -1,0 +1,3888 @@
+--------------------------------
+Item 61: varnishstat -j
+--------------------------------
+{
+  "timestamp": "2026-11-29T07:52:18",
+    "MGT.uptime": {
+      "description": "Management process uptime",
+      "flag": "c",
+      "format": "d",
+      "value": 32
+    },
+    "MGT.child_start": {
+      "description": "Child process started",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MGT.child_exit": {
+      "description": "Child process normal exit",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.child_stop": {
+      "description": "Child process unexpected exit",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.child_died": {
+      "description": "Child process died (signal)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.child_dump": {
+      "description": "Child process core dumped",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.child_panic": {
+      "description": "Child process panic",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.vgs_registered": {
+      "description": "Gravestone registered",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.vgs_msg_rescued": {
+      "description": "Gravestone messages rescued",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.vgs_msg_frozen": {
+      "description": "Gravestone messages frozen",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MGT.vgs_msg_cleared": {
+      "description": "Gravestone messages cleared",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LICENSE.expiry": {
+      "description": "Duration until license expires",
+      "flag": "c",
+      "format": "d",
+      "value": 0
+    },
+    "MAIN.summs": {
+      "description": "stat summ operations",
+      "flag": "c",
+      "format": "i",
+      "value": 634
+    },
+    "MAIN.uptime": {
+      "description": "Child process uptime",
+      "flag": "c",
+      "format": "d",
+      "value": 33
+    },
+    "MAIN.sess_conn": {
+      "description": "Sessions accepted",
+      "flag": "c",
+      "format": "i",
+      "value": 4
+    },
+    "MAIN.sess_drop": {
+      "description": "Sessions dropped",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail": {
+      "description": "Session accept failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail_econnaborted": {
+      "description": "Session accept failures: connection aborted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail_eintr": {
+      "description": "Session accept failures: interrupted system call",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail_emfile": {
+      "description": "Session accept failures: too many open files",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail_ebadf": {
+      "description": "Session accept failures: bad file descriptor",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail_enomem": {
+      "description": "Session accept failures: not enough memory",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_fail_other": {
+      "description": "Session accept failures: other",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.client_req_400": {
+      "description": "Client requests received, subject to 400 errors",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.client_req_417": {
+      "description": "Client requests received, subject to 417 errors",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.client_req": {
+      "description": "Good client requests received",
+      "flag": "c",
+      "format": "i",
+      "value": 460
+    },
+    "MAIN.esi_req": {
+      "description": "ESI subrequests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.esi_req_abort": {
+      "description": "Aborted ESI subrequests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.cache_hit": {
+      "description": "Cache hits",
+      "flag": "c",
+      "format": "i",
+      "value": 178
+    },
+    "MAIN.cache_hit_grace": {
+      "description": "Cache grace hits",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.cache_hitpass": {
+      "description": "Cache hits for pass.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.cache_hitmiss": {
+      "description": "Cache hits for miss.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.cache_miss": {
+      "description": "Cache misses",
+      "flag": "c",
+      "format": "i",
+      "value": 200
+    },
+    "MAIN.backend_conn": {
+      "description": "Backend conn. success",
+      "flag": "c",
+      "format": "i",
+      "value": 26
+    },
+    "MAIN.backend_unhealthy": {
+      "description": "Backend conn. not attempted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.backend_busy": {
+      "description": "Backend conn. too many",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.backend_fail": {
+      "description": "Backend conn. failures",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MAIN.backend_reuse": {
+      "description": "Backend conn. reuses",
+      "flag": "c",
+      "format": "i",
+      "value": 276
+    },
+    "MAIN.backend_recycle": {
+      "description": "Backend conn. recycles",
+      "flag": "c",
+      "format": "i",
+      "value": 279
+    },
+    "MAIN.backend_retry": {
+      "description": "Backend conn. retry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.backend_wait": {
+      "description": "Backend conn. waited in queue for a connection",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.backend_wait_fail": {
+      "description": "Backend conn. waited in queue and did not get a connection",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.backend_tls_sess_reuse": {
+      "description": "Backend TLS session reuses",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.backend_tls_sess_new": {
+      "description": "Backend TLS new sessions",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_head": {
+      "description": "Fetch no body (HEAD)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_length": {
+      "description": "Fetch with Length",
+      "flag": "c",
+      "format": "i",
+      "value": 279
+    },
+    "MAIN.fetch_chunked": {
+      "description": "Fetch chunked",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_eof": {
+      "description": "Fetch EOF",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_bad": {
+      "description": "Fetch bad T-E",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_none": {
+      "description": "Fetch no body",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_1xx": {
+      "description": "Fetch no body (1xx)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_204": {
+      "description": "Fetch no body (204)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_304": {
+      "description": "Fetch no body (304)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_fast304": {
+      "description": "Fast 304 inserts",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_stale_deliver": {
+      "description": "Stale deliveries",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_stale_rearm": {
+      "description": "Stale object rearmed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.fetch_failed": {
+      "description": "Fetch failed (all causes)",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MAIN.bgfetch_no_thread": {
+      "description": "Background fetch failed (no thread)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.pools": {
+      "description": "Number of thread pools",
+      "flag": "g",
+      "format": "i",
+      "value": 2
+    },
+    "MAIN.threads": {
+      "description": "Total number of threads",
+      "flag": "g",
+      "format": "i",
+      "value": 200
+    },
+    "MAIN.threads_limited": {
+      "description": "Threads hit max",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.threads_created": {
+      "description": "Threads created",
+      "flag": "c",
+      "format": "i",
+      "value": 200
+    },
+    "MAIN.threads_destroyed": {
+      "description": "Threads destroyed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.threads_failed": {
+      "description": "Thread creation failed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.thread_queue_len": {
+      "description": "Length of session queue",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.task_track_slots": {
+      "description": "Available slots to track tasks",
+      "flag": "g",
+      "format": "i",
+      "value": 58054
+    },
+    "MAIN.task_track_failed": {
+      "description": "Failed to track a task",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.busy_sleep": {
+      "description": "Number of requests sent to sleep on busy objhdr",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.busy_wakeup": {
+      "description": "Number of requests woken after sleep on busy objhdr",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.busy_killed": {
+      "description": "Number of requests killed after sleep on busy objhdr",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_queued": {
+      "description": "Sessions queued for thread",
+      "flag": "c",
+      "format": "i",
+      "value": 8
+    },
+    "MAIN.sess_dropped": {
+      "description": "Sessions dropped for thread",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.req_dropped": {
+      "description": "Requests dropped",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.req_reset": {
+      "description": "Requests reset",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_object": {
+      "description": "object structs made",
+      "flag": "g",
+      "format": "i",
+      "value": 116
+    },
+    "MAIN.n_object_hitmiss": {
+      "description": "object structs made that are hit-for-miss",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_object_hitpass": {
+      "description": "object structs made that are hit-for-pass",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_vampireobject": {
+      "description": "unresurrected objects",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_objectcore": {
+      "description": "objectcore structs made",
+      "flag": "g",
+      "format": "i",
+      "value": 116
+    },
+    "MAIN.n_objecthead": {
+      "description": "objecthead structs made",
+      "flag": "g",
+      "format": "i",
+      "value": 200
+    },
+    "MAIN.n_backend": {
+      "description": "Number of backends",
+      "flag": "g",
+      "format": "i",
+      "value": 2
+    },
+    "MAIN.n_backend_cold": {
+      "description": "Number of cold backends",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_backend_deleted": {
+      "description": "Number of backends",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_expired": {
+      "description": "Number of expired objects",
+      "flag": "c",
+      "format": "i",
+      "value": 2
+    },
+    "MAIN.n_superseded": {
+      "description": "Number of superseded objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_lru_nuked": {
+      "description": "Number of LRU nuked objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_lru_moved": {
+      "description": "Number of LRU moved objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_lru_limited": {
+      "description": "Reached nuke_limit",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.losthdr": {
+      "description": "HTTP header overflows",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.s_sess": {
+      "description": "Total sessions seen",
+      "flag": "c",
+      "format": "i",
+      "value": 4
+    },
+    "MAIN.s_pipe": {
+      "description": "Total pipe sessions seen",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.s_connect": {
+      "description": "Total CONNECT sessions seen",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.s_pass": {
+      "description": "Total pass-ed requests seen",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MAIN.s_fetch": {
+      "description": "Total backend fetches initiated",
+      "flag": "c",
+      "format": "i",
+      "value": 282
+    },
+    "MAIN.s_synth": {
+      "description": "Total synthetic responses made",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.s_req_hdrbytes": {
+      "description": "Request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 51958
+    },
+    "MAIN.s_req_bodybytes": {
+      "description": "Request body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_resp_hdrbytes": {
+      "description": "Response header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 112918
+    },
+    "MAIN.s_resp_bodybytes": {
+      "description": "Response body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 764994888
+    },
+    "MAIN.s_pipe_hdrbytes": {
+      "description": "Pipe request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_pipe_in": {
+      "description": "Piped bytes from client",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_pipe_out": {
+      "description": "Piped bytes to client",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.transit_stored": {
+      "description": "Stored uncacheable body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 41752
+    },
+    "MAIN.transit_buffered": {
+      "description": "Buffered uncacheable response body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_connect_hdrbytes_in": {
+      "description": "CONNECT request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_connect_hdrbytes_out": {
+      "description": "CONNECT response header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_connect_in": {
+      "description": "CONNECT bytes tunnelled from client",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.s_connect_out": {
+      "description": "CONNECT bytes tunnelled to client",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.sess_closed": {
+      "description": "Session Closed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_closed_err": {
+      "description": "Session Closed with error",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_readahead": {
+      "description": "Session Read Ahead",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sess_herd": {
+      "description": "Session herd",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rem_close": {
+      "description": "Session OK  REM_CLOSE",
+      "flag": "c",
+      "format": "i",
+      "value": 4
+    },
+    "MAIN.sc_req_close": {
+      "description": "Session OK  REQ_CLOSE",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_req_http10": {
+      "description": "Session Err REQ_HTTP10",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rx_bad": {
+      "description": "Session Err RX_BAD",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rx_body": {
+      "description": "Session Err RX_BODY",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rx_junk": {
+      "description": "Session Err RX_JUNK",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rx_overflow": {
+      "description": "Session Err RX_OVERFLOW",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rx_timeout": {
+      "description": "Session Err RX_TIMEOUT",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_tx_pipe": {
+      "description": "Session OK  TX_PIPE",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_tx_error": {
+      "description": "Session Err TX_ERROR",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_tx_eof": {
+      "description": "Session OK  TX_EOF",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_resp_close": {
+      "description": "Session OK  RESP_CLOSE",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_overload": {
+      "description": "Session Err OVERLOAD",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_pipe_overflow": {
+      "description": "Session Err PIPE_OVERFLOW",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_range_short": {
+      "description": "Session Err RANGE_SHORT",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_req_http20": {
+      "description": "Session Err REQ_HTTP20",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_vcl_failure": {
+      "description": "Session Err VCL_FAILURE",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_vdp_error": {
+      "description": "Session Err VDP_FAILURE",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_stream_failure": {
+      "description": "Session Err VDP_ERROR_FETCH",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_sock_closed": {
+      "description": "Session OK SOCK_CLOSED",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_rapid_reset": {
+      "description": "Session Err RAPID_RESET",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.sc_bankrupt": {
+      "description": "Session Err BANKRUPT",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.client_resp_500": {
+      "description": "Delivery failed due to insufficient workspace.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.ws_backend_overflow": {
+      "description": "workspace_backend overflows",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.ws_client_overflow": {
+      "description": "workspace_client overflows",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.ws_thread_overflow": {
+      "description": "workspace_thread overflows",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.ws_session_overflow": {
+      "description": "workspace_session overflows",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.shm_records": {
+      "description": "SHM records",
+      "flag": "c",
+      "format": "i",
+      "value": 28558
+    },
+    "MAIN.shm_writes": {
+      "description": "SHM writes",
+      "flag": "c",
+      "format": "i",
+      "value": 1283
+    },
+    "MAIN.shm_flushes": {
+      "description": "SHM flushes due to overflow",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.shm_cont": {
+      "description": "SHM lock contention",
+      "flag": "c",
+      "format": "i",
+      "value": 6
+    },
+    "MAIN.shm_cycles": {
+      "description": "SHM cycles through VSL space",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.shm_bytes": {
+      "description": "SHM bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 892352
+    },
+    "MAIN.backend_req": {
+      "description": "Backend requests made",
+      "flag": "c",
+      "format": "i",
+      "value": 279
+    },
+    "MAIN.n_vcl": {
+      "description": "Number of loaded VCLs in total",
+      "flag": "g",
+      "format": "i",
+      "value": 1
+    },
+    "MAIN.n_vcl_avail": {
+      "description": "Number of VCLs available",
+      "flag": "g",
+      "format": "i",
+      "value": 1
+    },
+    "MAIN.n_vcl_discard": {
+      "description": "Number of discarded VCLs",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.vcl_fail": {
+      "description": "VCL failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans": {
+      "description": "Count of bans",
+      "flag": "g",
+      "format": "i",
+      "value": 1
+    },
+    "MAIN.bans_completed": {
+      "description": "Number of bans marked 'completed'",
+      "flag": "g",
+      "format": "i",
+      "value": 1
+    },
+    "MAIN.bans_obj": {
+      "description": "Number of bans using obj.*",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_req": {
+      "description": "Number of bans using req.*",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_added": {
+      "description": "Bans added",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MAIN.bans_deleted": {
+      "description": "Bans deleted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_tested": {
+      "description": "Bans tested against objects (lookup)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_obj_killed": {
+      "description": "Objects killed by bans (lookup)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_lurker_tested": {
+      "description": "Bans tested against objects (lurker)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_tests_tested": {
+      "description": "Ban tests tested against objects (lookup)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_lurker_tests_tested": {
+      "description": "Ban tests tested against objects (lurker)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_lurker_obj_killed": {
+      "description": "Objects killed by bans (lurker)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_lurker_obj_killed_cutoff": {
+      "description": "Objects killed by bans for cutoff (lurker)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_dups": {
+      "description": "Bans superseded by other bans",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_unsupported": {
+      "description": "Unsupported bans present",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_unsupported_obj_killed": {
+      "description": "Objects killed by unsupported bans",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.bans_lurker_contention": {
+      "description": "Lurker gave way for lookup",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_purges": {
+      "description": "Number of purge operations executed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_obj_purged": {
+      "description": "Number of purged objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.exp_mailed": {
+      "description": "Number of objects mailed to expiry thread",
+      "flag": "c",
+      "format": "i",
+      "value": 282
+    },
+    "MAIN.exp_received": {
+      "description": "Number of objects received by expiry thread",
+      "flag": "c",
+      "format": "i",
+      "value": 282
+    },
+    "MAIN.goto_dns_cache_hits": {
+      "description": "Cache hits within vmod_goto's DNS",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.goto_dns_lookups": {
+      "description": "Number of DNS lookups from vmod_goto's DNS",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.goto_dns_lookup_fails": {
+      "description": "Number of unresolved DNS lookups from vmod_goto's DNS",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.hcb_nolock": {
+      "description": "HCB Lookups without lock",
+      "flag": "c",
+      "format": "i",
+      "value": 378
+    },
+    "MAIN.hcb_lock": {
+      "description": "HCB Lookups with lock",
+      "flag": "c",
+      "format": "i",
+      "value": 200
+    },
+    "MAIN.hcb_insert": {
+      "description": "HCB Inserts",
+      "flag": "c",
+      "format": "i",
+      "value": 200
+    },
+    "MAIN.esi_errors": {
+      "description": "ESI parse errors (unlock)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.esi_warnings": {
+      "description": "ESI parse warnings (unlock)",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.esi_maxdepth": {
+      "description": "ESI hit max_esi_depth",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.vmods": {
+      "description": "Loaded VMODs",
+      "flag": "g",
+      "format": "i",
+      "value": 2
+    },
+    "MAIN.n_gzip": {
+      "description": "Gzip operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_gunzip": {
+      "description": "Gunzip operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.n_test_gunzip": {
+      "description": "Test gunzip operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.c_ykey_purges": {
+      "description": "YKey purge operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.c_ykey_purges_slicer": {
+      "description": "Internal slicer YKey purge operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.c_ykey_purges_expr": {
+      "description": "YKey expression purge operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.c_ykey_purges_expr_failed": {
+      "description": "Failed YKey expression purge operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.c_ykey_expr_visits": {
+      "description": "YKey expression iteration visits",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.c_ykey_stats": {
+      "description": "YKey stats operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.g_mem_rss": {
+      "description": "Worker process RSS memory usage",
+      "flag": "g",
+      "format": "B",
+      "value": 214757376
+    },
+    "MAIN.g_mem_private": {
+      "description": "Worker process private memory usage",
+      "flag": "g",
+      "format": "B",
+      "value": 201859072
+    },
+    "MAIN.g_mem_file": {
+      "description": "RSS file usage",
+      "flag": "g",
+      "format": "B",
+      "value": 12898304
+    },
+    "MAIN.g_mem_swap": {
+      "description": "Varnish worker process swap usage",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MAIN.http1_iovs_flush": {
+      "description": "Premature iovec flushes",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.http1_absolute_form": {
+      "description": "Requests with absolute form request target",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.vgs_msg_created": {
+      "description": "Gravestone message created",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.vgs_msg_nospace": {
+      "description": "Gravestone message insufficient space",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.vgs_msg_frozen": {
+      "description": "Gravestone message frozen",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MAIN.vgs_msg_locked": {
+      "description": "Gravestone message locked",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.accg.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.accg.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.accg.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.accg.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.backend.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "LCK.backend.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.backend.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 698
+    },
+    "LCK.backend.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ban.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 65
+    },
+    "LCK.ban.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ban.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 419
+    },
+    "LCK.ban.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.busyobj.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 4096
+    },
+    "LCK.busyobj.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.busyobj.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 20582
+    },
+    "LCK.busyobj.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.cli.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 2
+    },
+    "LCK.cli.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.cli.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 42
+    },
+    "LCK.cli.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.exp.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.exp.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.exp.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 1135
+    },
+    "LCK.exp.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.hcb.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1024
+    },
+    "LCK.hcb.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.hcb.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 1308
+    },
+    "LCK.hcb.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.lru.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.lru.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.lru.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.lru.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mempool.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 8
+    },
+    "LCK.mempool.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mempool.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 887
+    },
+    "LCK.mempool.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.objhdr.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 328
+    },
+    "LCK.objhdr.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.objhdr.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 4356
+    },
+    "LCK.objhdr.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.pipestat.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.pipestat.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.pipestat.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.pipestat.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.sess.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 4
+    },
+    "LCK.sess.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 4
+    },
+    "LCK.sess.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 568
+    },
+    "LCK.sess.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.conn_pool.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "LCK.conn_pool.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.conn_pool.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 1183
+    },
+    "LCK.conn_pool.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.dead_pool.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.dead_pool.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.dead_pool.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 16
+    },
+    "LCK.dead_pool.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vbe.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.vbe.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vbe.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 92
+    },
+    "LCK.vbe.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vcapace.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.vcapace.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vcapace.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vcapace.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vcashut.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.vcashut.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vcashut.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 18
+    },
+    "LCK.vcashut.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vst.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 2
+    },
+    "LCK.vst.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vst.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 216
+    },
+    "LCK.vst.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vxid.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.vxid.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.vxid.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 2
+    },
+    "LCK.vxid.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.waiter.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 8
+    },
+    "LCK.waiter.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.waiter.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 841
+    },
+    "LCK.waiter.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.wq.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "LCK.wq.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.wq.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 1744
+    },
+    "LCK.wq.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.wstat.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.wstat.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.wstat.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 609
+    },
+    "LCK.wstat.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse4.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 7
+    },
+    "LCK.mse4.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse4.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 2
+    },
+    "LCK.mse4.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse4_ykey.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse4_ykey.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse4_ykey.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.mse4_ykey.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.tls.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "LCK.tls.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.tls.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.tls.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ykey.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 112
+    },
+    "LCK.ykey.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ykey.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ykey.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ocsp.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ocsp.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ocsp.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.ocsp.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.yalloc.creat": {
+      "description": "Created locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.yalloc.destroy": {
+      "description": "Destroyed locks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.yalloc.locks": {
+      "description": "Lock Operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "LCK.yalloc.lock_retry": {
+      "description": "Contended lock operations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.busyobj.init": {
+      "description": "Initialized condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 4096
+    },
+    "COND.busyobj.fini": {
+      "description": "Uninitialized condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.busyobj.signal": {
+      "description": "Number of times a signal is posted on condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.busyobj.broadcast": {
+      "description": "Number of times a broadcast is posted on condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 10730
+    },
+    "COND.busyobj.wait": {
+      "description": "Number of times a wait occurred on condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 6568
+    },
+    "COND.busyobj.waiting": {
+      "description": "Number of threads currently waiting on condition variables.",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "COND.busyobj.wait_duration_ns": {
+      "description": "Amount of nanoseconds spent waiting of condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 14421316964
+    },
+    "COND.busyobj.waiter_sig_sq": {
+      "description": "Square of the number of threads notified to wakeup by a broadcast.",
+      "flag": "c",
+      "format": "i",
+      "value": 6568
+    },
+    "COND.mse4.init": {
+      "description": "Initialized condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.fini": {
+      "description": "Uninitialized condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.signal": {
+      "description": "Number of times a signal is posted on condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.broadcast": {
+      "description": "Number of times a broadcast is posted on condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.wait": {
+      "description": "Number of times a wait occurred on condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.waiting": {
+      "description": "Number of threads currently waiting on condition variables.",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.wait_duration_ns": {
+      "description": "Amount of nanoseconds spent waiting of condition variables.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "COND.mse4.waiter_sig_sq": {
+      "description": "Square of the number of threads notified to wakeup by a broadcast.",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "GOV.g_mem_target": {
+      "description": "Governor memory target",
+      "flag": "g",
+      "format": "B",
+      "value": 209715200
+    },
+    "GOV.g_mem_non_objects": {
+      "description": "Estimate by governor of non-objects memory usage",
+      "flag": "g",
+      "format": "B",
+      "value": 12226024
+    },
+    "GOV.n_eviction_failed": {
+      "description": "Times governor failed to evict any object",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "GOV.g_overloaded": {
+      "description": "Memory governor is overloaded",
+      "flag": "g",
+      "format": "q",
+      "value": 0
+    },
+    "GOV.n_enter_overload": {
+      "description": "Number of times the memory governor was overloaded",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "GOV.n_alloc_failed_overload": {
+      "description": "Number of times the overloaded memory governor failed an allocation",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_requests": {
+      "description": "HTTP requests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_completed": {
+      "description": "Completed HTTP requests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_allocations": {
+      "description": "HTTP handle allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_abandon": {
+      "description": "Abandoned HTTP requests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_freed": {
+      "description": "HTTP handle deallocations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_count": {
+      "description": "Number of allocated handles",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_active": {
+      "description": "Number of active handles",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_active_async": {
+      "description": "Number of asynchronous active handles",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.abandon_queue": {
+      "description": "Number of asynchronous active handles (deprecated)",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_internal_error": {
+      "description": "Handles that reached an internal error state",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VMOD_HTTP.handle_limited": {
+      "description": "Number of handles limited due to max tasks",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_req": {
+      "description": "Count of slicer subrequests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_cache_hit": {
+      "description": "Count of slicer subrequest cache hits",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_cache_miss": {
+      "description": "Count of slicer subrequest cache misses",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.meta_req": {
+      "description": "Count of slicer top-level requests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.meta_cache_hit": {
+      "description": "Count of cache hits for slicer top-level requests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.meta_cache_miss": {
+      "description": "Count of cache misses for slicer top-level requests",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_beresp_200": {
+      "description": "Count of slicer subrequests fetched with a 200 response code",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_beresp_206": {
+      "description": "Count of slicer subrequests fetched with a 206 response code",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_fail_transient": {
+      "description": "Count of transient slicer segment fetch failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "SLICER.slice_fail_coherence": {
+      "description": "Count of slicer segment fetch failures due to a mismatching backend object",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "BROTLI.c_br": {
+      "description": "Brotli compressions",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "BROTLI.c_br_bytes_in": {
+      "description": "Bytes into compressor",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "BROTLI.c_br_bytes_out": {
+      "description": "Bytes out of compressor",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "BROTLI.c_br_fail": {
+      "description": "Brotli compressions failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "BROTLI.c_unbr": {
+      "description": "Brotli decompressions",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "BROTLI.c_unbr_bytes_in": {
+      "description": "Bytes into decompressor",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "BROTLI.c_unbr_bytes_out": {
+      "description": "Bytes out of decompressor",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "BROTLI.c_unbr_fail": {
+      "description": "Brotli decompression Failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "BROTLI.c_testunbr": {
+      "description": "Brotli test decompressions",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "BROTLI.c_testunbr_fail": {
+      "description": "Brotli test decompressions failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req0.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req0.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.req0.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 65536
+    },
+    "MEMPOOL.req0.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 65504
+    },
+    "MEMPOOL.req0.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.req0.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.req0.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.req0.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.req0.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req0.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req0.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess0.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess0.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.sess0.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 768
+    },
+    "MEMPOOL.sess0.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 736
+    },
+    "MEMPOOL.sess0.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.sess0.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.sess0.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.sess0.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.sess0.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess0.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess0.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_0.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_0.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_0.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_0.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_1.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_1.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_1.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_1.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 76
+    },
+    "WAITER.pool0_2.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_2.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_2.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_2.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_3.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 1
+    },
+    "WAITER.pool0_3.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_3.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool0_3.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 7
+    },
+    "MEMPOOL.ssl_buf0.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.ssl_buf0.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 20480
+    },
+    "MEMPOOL.ssl_buf0.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 20448
+    },
+    "MEMPOOL.ssl_buf0.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf0.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj0.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj0.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.busyobj0.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 65536
+    },
+    "MEMPOOL.busyobj0.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 65504
+    },
+    "MEMPOOL.busyobj0.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 84
+    },
+    "MEMPOOL.busyobj0.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 84
+    },
+    "MEMPOOL.busyobj0.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 84
+    },
+    "MEMPOOL.busyobj0.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "MEMPOOL.busyobj0.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj0.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj0.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req1.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req1.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.req1.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 65536
+    },
+    "MEMPOOL.req1.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 65504
+    },
+    "MEMPOOL.req1.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.req1.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.req1.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.req1.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.req1.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req1.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.req1.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess1.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess1.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.sess1.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 768
+    },
+    "MEMPOOL.sess1.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 736
+    },
+    "MEMPOOL.sess1.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.sess1.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.sess1.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.sess1.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.sess1.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess1.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.sess1.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_0.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_0.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 1
+    },
+    "WAITER.pool1_0.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_0.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 40
+    },
+    "WAITER.pool1_1.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 1
+    },
+    "WAITER.pool1_1.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_1.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_1.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 12
+    },
+    "WAITER.pool1_2.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_2.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_2.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_2.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_3.conns": {
+      "description": "Number of idle connections",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_3.remclose": {
+      "description": "Number of idle connections closed by peer",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_3.timeout": {
+      "description": "Number of idle connections timeout",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "WAITER.pool1_3.action": {
+      "description": "Number of idle connections read events",
+      "flag": "c",
+      "format": "i",
+      "value": 141
+    },
+    "ACCG_DIAG.set_key_failure": {
+      "description": "Failed attempts to set key any reason",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.out_of_key_slots": {
+      "description": "Failed to set key due to no key slots",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.key_without_namespace": {
+      "description": "Failed to set key due to no namespace",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.namespace_already_set": {
+      "description": "Attempt to escape namespace",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.namespace_undefined": {
+      "description": "Failed to set namespace due to not created",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.create_namespace_failure": {
+      "description": "Failed attempts to create namespace any reason",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.req_dropped": {
+      "description": "Number of times a request was not accounted for",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "ACCG_DIAG.bereq_dropped": {
+      "description": "Number of times a backend request was not accounted for",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.g_varyspec": {
+      "description": "Number of Vary header keys",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.c_removed": {
+      "description": "Number of persisted objects forcefully removed from disk",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.g_ykey_keys": {
+      "description": "Number of YKeys registered",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.c_ykey_purged": {
+      "description": "Number of objects purged with YKey",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.c_ykey_purged_slicer": {
+      "description": "Number of slicer objects purged with YKey",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.c_ykey_purged_expr": {
+      "description": "Number of objects purged via YKey expression",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.c_ykey_stats": {
+      "description": "Number of objects queried using YKey stats",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4.c_ykey_stats_slicer": {
+      "description": "Number of slicer objects queried using YKey stats",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.g_bytes": {
+      "description": "Bytes in use",
+      "flag": "g",
+      "format": "B",
+      "value": 189633048
+    },
+    "MSE4_MEM.g_bytes_ephemeral": {
+      "description": "Bytes in use for ephemeral object chunks",
+      "flag": "g",
+      "format": "B",
+      "value": 189633048
+    },
+    "MSE4_MEM.g_bytes_persisted": {
+      "description": "Bytes in use for in memory chunks of persisted objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_MEM.g_bytes_pass": {
+      "description": "Bytes allocated for passed objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_MEM.g_bytes_synthetic": {
+      "description": "Bytes in use for client response synthetic objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_MEM.g_bytes_reqbody": {
+      "description": "Bytes in use for request body objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_MEM.g_bytes_buffer": {
+      "description": "Bytes in use for misc buffer space",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_MEM.g_objects": {
+      "description": "Number of objects in memory.",
+      "flag": "g",
+      "format": "i",
+      "value": 116
+    },
+    "MSE4_MEM.g_objects_ephemeral": {
+      "description": "Number of cached ephemeral objects",
+      "flag": "g",
+      "format": "i",
+      "value": 116
+    },
+    "MSE4_MEM.g_objects_persisted": {
+      "description": "Number of persisted objects with at least one chunk in memory",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.g_objects_pass": {
+      "description": "Number of pass objects allocated",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.g_objects_reqbody": {
+      "description": "Number of request body objects",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.g_objects_synthetic": {
+      "description": "Number of client response synthetic objects",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.g_buffers": {
+      "description": "Number of stevedore managed buffers allocated",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.g_space": {
+      "description": "Bytes available",
+      "flag": "g",
+      "format": "B",
+      "value": 7856128
+    },
+    "MSE4_MEM.g_allocations": {
+      "description": "Allocations in use",
+      "flag": "g",
+      "format": "i",
+      "value": 161
+    },
+    "MSE4_MEM.c_allocation": {
+      "description": "Memory allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 409
+    },
+    "MSE4_MEM.c_allocation_ephemeral": {
+      "description": "Memory allocations for ephemeral objects",
+      "flag": "c",
+      "format": "i",
+      "value": 327
+    },
+    "MSE4_MEM.c_allocation_persisted": {
+      "description": "Memory allocations for persisted objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_allocation_pass": {
+      "description": "Memory allocations for private pass objects",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MSE4_MEM.c_allocation_synthetic": {
+      "description": "Memory allocations for synthetic client objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_allocation_reqbody": {
+      "description": "Memory allocations for temporary request objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_allocation_buffer": {
+      "description": "Stevedore managed buffer allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_free": {
+      "description": "Number of memory chunk releases",
+      "flag": "c",
+      "format": "i",
+      "value": 248
+    },
+    "MSE4_MEM.c_free_ephemeral": {
+      "description": "Number of memory chunk releases for ephemeral objects",
+      "flag": "c",
+      "format": "i",
+      "value": 166
+    },
+    "MSE4_MEM.c_free_persisted": {
+      "description": "Number of memory chunk releases for persisted objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_free_pass": {
+      "description": "Number of memory chunk releases for pass objects",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MSE4_MEM.c_free_synthetic": {
+      "description": "Number of memory chunk releases for synthetic client objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_free_reqbody": {
+      "description": "Number of memory chunk releases for request body objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_free_buffer": {
+      "description": "Number of memory chunk releases for stevedore managed buffers",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_eviction": {
+      "description": "Number of evicted objects or persisted chunks",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MSE4_MEM.c_allocation_failure": {
+      "description": "Allocator failures",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_MEM.c_memcache_hit": {
+      "description": "Stored objects memory cache hits",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_MEM.c_memcache_miss": {
+      "description": "Stored objects memory cache misses",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.ssl_buf1.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 20480
+    },
+    "MEMPOOL.ssl_buf1.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 20448
+    },
+    "MEMPOOL.ssl_buf1.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.ssl_buf1.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).g_bytes": {
+      "description": "Bytes in use",
+      "flag": "g",
+      "format": "B",
+      "value": 872448
+    },
+    "MSE4_CAT.(pages).g_bytes_ephemeral": {
+      "description": "Bytes in use for ephemeral object chunks",
+      "flag": "g",
+      "format": "B",
+      "value": 872448
+    },
+    "MSE4_CAT.(pages).g_bytes_persisted": {
+      "description": "Bytes in use for in memory chunks of persisted objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).g_bytes_pass": {
+      "description": "Bytes allocated for passed objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).g_objects": {
+      "description": "Number of objects in memory.",
+      "flag": "g",
+      "format": "i",
+      "value": 71
+    },
+    "MSE4_CAT.(pages).g_objects_ephemeral": {
+      "description": "Number of cached ephemeral objects",
+      "flag": "g",
+      "format": "i",
+      "value": 71
+    },
+    "MSE4_CAT.(pages).g_objects_persisted": {
+      "description": "Number of persisted objects with at least one chunk in memory",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).g_objects_pass": {
+      "description": "Number of pass objects allocated",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).g_allocations": {
+      "description": "Allocations in use",
+      "flag": "g",
+      "format": "i",
+      "value": 71
+    },
+    "MSE4_CAT.(pages).c_allocation": {
+      "description": "Memory allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 155
+    },
+    "MSE4_CAT.(pages).c_allocation_ephemeral": {
+      "description": "Memory allocations for ephemeral objects",
+      "flag": "c",
+      "format": "i",
+      "value": 73
+    },
+    "MSE4_CAT.(pages).c_allocation_persisted": {
+      "description": "Memory allocations for persisted objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).c_allocation_pass": {
+      "description": "Memory allocations for private pass objects",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MSE4_CAT.(pages).c_free": {
+      "description": "Number of memory chunk releases",
+      "flag": "c",
+      "format": "i",
+      "value": 84
+    },
+    "MSE4_CAT.(pages).c_free_ephemeral": {
+      "description": "Number of memory chunk releases for ephemeral objects",
+      "flag": "c",
+      "format": "i",
+      "value": 2
+    },
+    "MSE4_CAT.(pages).c_free_persisted": {
+      "description": "Number of memory chunk releases for persisted objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).c_free_pass": {
+      "description": "Number of memory chunk releases for pass objects",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MSE4_CAT.(pages).c_memcache_hit": {
+      "description": "Stored objects memory cache hits",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(pages).c_memcache_miss": {
+      "description": "Stored objects memory cache misses",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(media).g_bytes": {
+      "description": "Bytes in use",
+      "flag": "g",
+      "format": "B",
+      "value": 188760600
+    },
+    "MSE4_CAT.(media).g_bytes_ephemeral": {
+      "description": "Bytes in use for ephemeral object chunks",
+      "flag": "g",
+      "format": "B",
+      "value": 188760600
+    },
+    "MSE4_CAT.(media).g_bytes_persisted": {
+      "description": "Bytes in use for in memory chunks of persisted objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(media).g_bytes_pass": {
+      "description": "Bytes allocated for passed objects",
+      "flag": "g",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(media).g_objects": {
+      "description": "Number of objects in memory.",
+      "flag": "g",
+      "format": "i",
+      "value": 45
+    },
+    "MSE4_CAT.(media).g_objects_ephemeral": {
+      "description": "Number of cached ephemeral objects",
+      "flag": "g",
+      "format": "i",
+      "value": 45
+    },
+    "MSE4_CAT.(media).g_objects_persisted": {
+      "description": "Number of persisted objects with at least one chunk in memory",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(media).g_objects_pass": {
+      "description": "Number of pass objects allocated",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(media).g_allocations": {
+      "description": "Allocations in use",
+      "flag": "g",
+      "format": "i",
+      "value": 90
+    },
+    "MSE4_CAT.(media).c_allocation": {
+      "description": "Memory allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 254
+    },
+    "MSE4_CAT.(media).c_allocation_ephemeral": {
+      "description": "Memory allocations for ephemeral objects",
+      "flag": "c",
+      "format": "i",
+      "value": 254
+    },
+    "MSE4_CAT.(media).c_allocation_persisted": {
+      "description": "Memory allocations for persisted objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(media).c_allocation_pass": {
+      "description": "Memory allocations for private pass objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(media).c_free": {
+      "description": "Number of memory chunk releases",
+      "flag": "c",
+      "format": "i",
+      "value": 164
+    },
+    "MSE4_CAT.(media).c_free_ephemeral": {
+      "description": "Number of memory chunk releases for ephemeral objects",
+      "flag": "c",
+      "format": "i",
+      "value": 164
+    },
+    "MSE4_CAT.(media).c_free_persisted": {
+      "description": "Number of memory chunk releases for persisted objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(media).c_free_pass": {
+      "description": "Number of memory chunk releases for pass objects",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_CAT.(media).c_memcache_hit": {
+      "description": "Stored objects memory cache hits",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_CAT.(media).c_memcache_miss": {
+      "description": "Stored objects memory cache misses",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).g_bytes": {
+      "description": "Estimated memory usage in bytes",
+      "flag": "g",
+      "format": "B",
+      "value": 4672
+    },
+    "MSE4_LRU.(pages).g_length": {
+      "description": "Length of eviction list",
+      "flag": "g",
+      "format": "i",
+      "value": 71
+    },
+    "MSE4_LRU.(pages).c_eviction": {
+      "description": "Evictions",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_rejection": {
+      "description": "Eviction rejections",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_reorder": {
+      "description": "Reordering events",
+      "flag": "c",
+      "format": "i",
+      "value": 26
+    },
+    "MSE4_LRU.(pages).c_promotion": {
+      "description": "Promotion events",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_reorder_busy": {
+      "description": "Reordering events skipped because the object was busy",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_capacity_error": {
+      "description": "List capacity errors",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_reset": {
+      "description": "Eviction resets",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_merge": {
+      "description": "Blocks merged",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_compaction": {
+      "description": "Blocks compacted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(pages).c_yield": {
+      "description": "Yield",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj1.live": {
+      "description": "In use",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj1.pool": {
+      "description": "In Pool",
+      "flag": "g",
+      "format": "i",
+      "value": 10
+    },
+    "MEMPOOL.busyobj1.sz_wanted": {
+      "description": "Size requested",
+      "flag": "g",
+      "format": "B",
+      "value": 65536
+    },
+    "MEMPOOL.busyobj1.sz_actual": {
+      "description": "Size allocated",
+      "flag": "g",
+      "format": "B",
+      "value": 65504
+    },
+    "MEMPOOL.busyobj1.allocs": {
+      "description": "Allocations",
+      "flag": "c",
+      "format": "i",
+      "value": 198
+    },
+    "MEMPOOL.busyobj1.frees": {
+      "description": "Frees",
+      "flag": "c",
+      "format": "i",
+      "value": 198
+    },
+    "MEMPOOL.busyobj1.recycle": {
+      "description": "Recycled from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 198
+    },
+    "MEMPOOL.busyobj1.timeout": {
+      "description": "Timed out from pool",
+      "flag": "c",
+      "format": "i",
+      "value": 3
+    },
+    "MEMPOOL.busyobj1.toosmall": {
+      "description": "Too small to recycle",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj1.surplus": {
+      "description": "Too many for pool",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MEMPOOL.busyobj1.randry": {
+      "description": "Pool ran dry",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).g_bytes": {
+      "description": "Estimated memory usage in bytes",
+      "flag": "g",
+      "format": "B",
+      "value": 4672
+    },
+    "MSE4_LRU.(media).g_length": {
+      "description": "Length of eviction list",
+      "flag": "g",
+      "format": "i",
+      "value": 45
+    },
+    "MSE4_LRU.(media).c_eviction": {
+      "description": "Evictions",
+      "flag": "c",
+      "format": "i",
+      "value": 82
+    },
+    "MSE4_LRU.(media).c_rejection": {
+      "description": "Eviction rejections",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_reorder": {
+      "description": "Reordering events",
+      "flag": "c",
+      "format": "i",
+      "value": 10
+    },
+    "MSE4_LRU.(media).c_promotion": {
+      "description": "Promotion events",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_reorder_busy": {
+      "description": "Reordering events skipped because the object was busy",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_capacity_error": {
+      "description": "List capacity errors",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_reset": {
+      "description": "Eviction resets",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_merge": {
+      "description": "Blocks merged",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_compaction": {
+      "description": "Blocks compacted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "MSE4_LRU.(media).c_yield": {
+      "description": "Yield",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.happy": {
+      "description": "Happy health probes",
+      "flag": "b",
+      "format": "b",
+      "value": 524287
+    },
+    "VBE.boot.web01.is_healthy": {
+      "description": "Backend health status",
+      "flag": "q",
+      "format": "q",
+      "value": 1
+    },
+    "VBE.boot.web01.bereq_hdrbytes": {
+      "description": "Request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 41924
+    },
+    "VBE.boot.web01.bereq_bodybytes": {
+      "description": "Request body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web01.beresp_hdrbytes": {
+      "description": "Response header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 24928
+    },
+    "VBE.boot.web01.beresp_bodybytes": {
+      "description": "Response body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 486985728
+    },
+    "VBE.boot.web01.pipe_hdrbytes": {
+      "description": "Pipe request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web01.pipe_out": {
+      "description": "Piped bytes to backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web01.pipe_in": {
+      "description": "Piped bytes from backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web01.connect_out": {
+      "description": "CONNECT bytes tunnelled to backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web01.connect_in": {
+      "description": "CONNECT bytes tunnelled from backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web01.conn": {
+      "description": "Concurrent connections to backend",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.req": {
+      "description": "Backend requests sent",
+      "flag": "c",
+      "format": "i",
+      "value": 238
+    },
+    "VBE.boot.web01.unhealthy": {
+      "description": "Fetches not attempted due to backend being unhealthy",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.busy": {
+      "description": "Fetches not attempted due to backend being busy",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail": {
+      "description": "Connections failed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail_eacces": {
+      "description": "Connections failed with EACCES or EPERM",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail_eaddrnotavail": {
+      "description": "Connections failed with EADDRNOTAVAIL",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail_econnrefused": {
+      "description": "Connections failed with ECONNREFUSED",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail_enetunreach": {
+      "description": "Connections failed with ENETUNREACH",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail_etimedout": {
+      "description": "Connections failed ETIMEDOUT",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.fail_other": {
+      "description": "Connections failed for other reason",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web01.helddown": {
+      "description": "Connection opens not attempted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.happy": {
+      "description": "Happy health probes",
+      "flag": "b",
+      "format": "b",
+      "value": 65408
+    },
+    "VBE.boot.web02.is_healthy": {
+      "description": "Backend health status",
+      "flag": "q",
+      "format": "q",
+      "value": 0
+    },
+    "VBE.boot.web02.bereq_hdrbytes": {
+      "description": "Request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 7201
+    },
+    "VBE.boot.web02.bereq_bodybytes": {
+      "description": "Request body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web02.beresp_hdrbytes": {
+      "description": "Response header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 4272
+    },
+    "VBE.boot.web02.beresp_bodybytes": {
+      "description": "Response body bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 46313984
+    },
+    "VBE.boot.web02.pipe_hdrbytes": {
+      "description": "Pipe request header bytes",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web02.pipe_out": {
+      "description": "Piped bytes to backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web02.pipe_in": {
+      "description": "Piped bytes from backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web02.connect_out": {
+      "description": "CONNECT bytes tunnelled to backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web02.connect_in": {
+      "description": "CONNECT bytes tunnelled from backend",
+      "flag": "c",
+      "format": "B",
+      "value": 0
+    },
+    "VBE.boot.web02.conn": {
+      "description": "Concurrent connections to backend",
+      "flag": "g",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.req": {
+      "description": "Backend requests sent",
+      "flag": "c",
+      "format": "i",
+      "value": 41
+    },
+    "VBE.boot.web02.unhealthy": {
+      "description": "Fetches not attempted due to backend being unhealthy",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.busy": {
+      "description": "Fetches not attempted due to backend being busy",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.fail": {
+      "description": "Connections failed",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.fail_eacces": {
+      "description": "Connections failed with EACCES or EPERM",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.fail_eaddrnotavail": {
+      "description": "Connections failed with EADDRNOTAVAIL",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.fail_econnrefused": {
+      "description": "Connections failed with ECONNREFUSED",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.fail_enetunreach": {
+      "description": "Connections failed with ENETUNREACH",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.fail_etimedout": {
+      "description": "Connections failed ETIMEDOUT",
+      "flag": "c",
+      "format": "i",
+      "value": 10
+    },
+    "VBE.boot.web02.fail_other": {
+      "description": "Connections failed for other reason",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    },
+    "VBE.boot.web02.helddown": {
+      "description": "Connection opens not attempted",
+      "flag": "c",
+      "format": "i",
+      "value": 0
+    }
+}

@@ -1,0 +1,4 @@
+--------------------------------
+Item 160: grep r-xp /proc/21/maps
+--------------------------------
+grep: /proc/21/maps: Permission denied

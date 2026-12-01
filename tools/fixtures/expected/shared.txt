@@ -1,0 +1,2 @@
+FAIL 11 tools/fixtures/shared/a/doc.md:11
+FAIL 11 tools/fixtures/shared/a/doc.md:7

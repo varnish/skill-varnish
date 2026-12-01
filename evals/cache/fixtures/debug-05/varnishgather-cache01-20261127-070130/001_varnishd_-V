@@ -1,0 +1,8 @@
+--------------------------------
+Item 1: varnishd -V
+--------------------------------
+varnishd (varnish-9.1.0 revision ffd36e9db9a1ec2bf6637deda180a87d40a13d0f)
+Copyright (c) 2006 Verdens Gang AS
+Copyright (c) 2006-2026 Varnish Software
+Copyright 2010-2026 UPLEX - Nils Goroll Systemoptimierung
+Copyright 2026 The Vinyl Cache Project

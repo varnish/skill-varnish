@@ -1,0 +1,46 @@
+--------------------------------
+Item 141: cat /etc/varnish/default.vcl
+--------------------------------
+vcl 4.1;
+
+import mse4;
+import directors;
+
+probe health {
+    .url = "/health";
+    .interval = 2s;
+    .timeout = 1s;
+    .window = 5;
+    .threshold = 3;
+}
+
+backend web01 {
+    .host = "app01.shop.internal";
+    .port = "8080";
+    .probe = health;
+}
+
+backend web02 {
+    .host = "app02.shop.internal";
+    .port = "8080";
+    .probe = health;
+}
+
+sub vcl_init {
+    new shop = directors.round_robin();
+    shop.add_backend(web01);
+    shop.add_backend(web02);
+}
+
+sub vcl_recv {
+    set req.backend_hint = shop.backend();
+    if (req.url ~ "^/api/") {
+        return (pass);
+    }
+}
+
+sub vcl_backend_response {
+    if (bereq.url ~ "^/media/") {
+        mse4.set_category("media");
+    }
+}

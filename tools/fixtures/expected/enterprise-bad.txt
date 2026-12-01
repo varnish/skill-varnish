@@ -1,0 +1,11 @@
+FAIL 12 tools/fixtures/enterprise-bad/references/license-leak.md:7
+FAIL 13 tools/fixtures/enterprise-bad/references/bad-counter.md:7
+FAIL 13 tools/fixtures/enterprise-bad/references/bad-dynamic-counter.md:7
+FAIL 13 tools/fixtures/enterprise-bad/references/bad-dynamic-counter.md:7
+FAIL 13 tools/fixtures/enterprise-bad/references/bad-mse4-counter.md:7
+FAIL 14 tools/fixtures/enterprise-bad/references/bad-param.md:8
+FAIL 1 tools/fixtures/enterprise-bad/SKILL.md:1
+FAIL 6 tools/fixtures/enterprise-bad/references/semicolon-vtc.md:9
+FAIL 9 tools/fixtures/enterprise-bad/references/troubleshooting.md:1
+FAIL 9 tools/fixtures/enterprise-bad/references/vmod-catalog.md:1
+FAIL 9 tools/fixtures/enterprise-bad/references/vmod-recipes-2.md:1

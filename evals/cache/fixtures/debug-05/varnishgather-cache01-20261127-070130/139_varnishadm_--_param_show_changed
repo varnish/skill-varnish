@@ -1,0 +1,6 @@
+--------------------------------
+Item 139: varnishadm -- param.show changed
+--------------------------------
+default_ttl                   300.000 [seconds]
+thread_pool_max               1000 [threads]
+

@@ -55,6 +55,17 @@ for `varnish-enterprise`; `tools/check.sh` enforces this.
 
 ## Install
 
+### Any agent: `npx skills`
+
+```sh
+npx skills add varnish/skill-varnish
+```
+
+The [`skills`](https://github.com/vercel-labs/skills) CLI finds both skills,
+asks which ones to install and for which agents (Claude Code, Codex, Cursor
+and others), and copies them to the right place. Add `--skill varnish` or
+`--skill varnish-enterprise` to pick one without the prompt.
+
 ### Claude Code: plugin marketplace
 
 ```

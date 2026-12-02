@@ -234,7 +234,7 @@ check_counters() {
             w["MAIN.threads_failed"] = "OS refused thread creation (vm.max_map_count, nproc, TasksMax)"
             w["MAIN.sess_fail_emfile"] = "accept() out of file descriptors (LimitNOFILE)"
             w["MAIN.sess_fail_enomem"] = "accept() out of memory"
-            w["MAIN.ws_client_overflow"] = "client workspace overflow (workspace_client)"
+            w["MAIN.ws_client_overflow"] = "client workspace overflow, or full header table (http_max_hdr) counted the same way: vg-log -s lost headers line tells which"
             w["MAIN.ws_backend_overflow"] = "backend workspace overflow (workspace_backend)"
             w["MAIN.ws_session_overflow"] = "session workspace overflow (workspace_session)"
             w["MAIN.ws_thread_overflow"] = "thread workspace overflow (workspace_thread)"
@@ -250,7 +250,7 @@ check_counters() {
             c["MAIN.backend_unhealthy"] = "fetches not attempted: backend sick"
             c["MAIN.backend_busy"] = "fetches not attempted: .max_connections reached"
             c["MAIN.n_lru_nuked"] = "objects evicted to make room (cache full)"
-            c["MAIN.losthdr"] = "headers dropped (workspace or http_max_hdr)"
+            c["MAIN.losthdr"] = "headers dropped: header table full (http_max_hdr) or workspace, both log out of workspace: vg-log -s lost headers line tells which"
             c["MAIN.client_resp_500"] = "delivery failed with 500 (workspace)"
             c["MAIN.esi_errors"] = "ESI parse errors"
         }

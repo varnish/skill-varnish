@@ -112,7 +112,7 @@ Ranges marked **rule of thumb** are field practice, not numbers from the Varnish
 
 - Default: `96k` (older tutorials say 64k). Minimum `9k`; HTTP/2 needs at least `20k`. Flag `delayed`, live OK for new requests.
 - Controls: per-request scratch memory for client-side headers, VCL string operations and VMOD allocations. See [architecture.md](architecture.md#workspaces-and-why-they-overflow).
-- Change when: `MAIN.ws_client_overflow` > 0 and rising; VSL shows `VCL_Error ... out of workspace` or `Error ... Workspace overflow`; clients get 500/503.
+- Change when: `MAIN.ws_client_overflow` > 0 and rising; VSL shows `VCL_Error ... out of workspace` or `Error ... Workspace overflow`; clients get 500/503. First rule out a full header table, which logs the same `out of workspace` and counts the same counter: if the failing request carries `http_max_hdr` − 5 header lines, raise `http_max_hdr` instead ([troubleshooting.md](troubleshooting.md#workspace-overflow)).
 - Find the cause first: `varnishlog -g request -q 'VCL_Error ~ "(?i)workspace" or Error ~ "(?i)workspace"'`. Typical culprits: huge Cookie/JWT headers, many `regsub`/header rewrites, VMODs that allocate per request.
 - Value: 64k steps: `128k`, `192k`, `256k` (**rule of thumb**). Cost = size x concurrent requests, so do not inflate it "just in case".
 - Raising `http_req_size` or `vsl_buffer` also needs a larger `workspace_client`.
@@ -170,7 +170,8 @@ Ranges marked **rule of thumb** are field practice, not numbers from the Varnish
 - Defaults: `http_req_hdr_len` `8k` (one request header), `http_req_size` `32k` (all request headers), `http_max_hdr` `64` (header lines, both sides). Backend side: `http_resp_hdr_len` `8k`, `http_resp_size` `32k`. All live OK.
 - Change when:
   - legitimate clients get 400 because of large Cookie/JWT/Authorization headers: `MAIN.client_req_400` rising, VSL `BogoHeader` / `Header too long` / `Too many headers`;
-  - backends send very large or very many headers: `FetchError http format error`, `MAIN.losthdr`.
+  - backends send very large or very many headers: `FetchError http format error`, `MAIN.losthdr`;
+  - `http_max_hdr` only: `LostHeader` + `Error out of workspace (req)` on a transaction that already has `http_max_hdr` − 5 header lines (59 at the default): VCL added one header too many. Raise it to `128`; workspace parameters do not help.
 - Value: `16k` to `32k` per header (**rule of thumb**); `http_req_size` must cover all headers combined. Raise `workspace_client` (request side) or `workspace_backend` (response side) to match.
 - Set: `-p http_req_hdr_len=16k -p http_req_size=64k -p workspace_client=160k`.
 

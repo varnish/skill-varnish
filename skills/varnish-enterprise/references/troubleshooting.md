@@ -59,7 +59,7 @@ varnishadm param.show changed          # what someone already tuned
 | `license.status` not `valid`, or the `-a` port refuses connections | [Port does not answer](#port-does-not-answer-varnishd-running) |
 | `MAIN.uptime` ≪ `MGT.uptime`, `MGT.child_start` > 1, `child_panic`/`child_died` > 0 | [Panics](#panics-and-child-restarts), [Memory growth](#memory-growth-and-oom-kills) |
 | `fetch_failed`, `backend_*` rising; sick backends; 503s | [503](#503-and-backend-fetch-failed) |
-| `ws_*_overflow` > 0, `LostHeader`, `out of workspace` | [Workspace overflow](#workspace-overflow) |
+| `ws_*_overflow` > 0, `LostHeader`, `out of workspace` | [Workspace overflow](#workspace-overflow): count the header lines first |
 | `sess_dropped`/`req_dropped`/`sess_drop` > 0, `threads_limited` rising | [Threads](#threads-queued-and-dropped-work) |
 | `GOV.g_overloaded` 1, RSS near RAM or the container limit | [Memory growth](#memory-growth-and-oom-kills) |
 | A store or book not `ONLINE`, heavy eviction, cache empty after restart | [MSE4 problems](#mse4-problems) |
@@ -147,10 +147,25 @@ varnishlog -g request -q 'LostHeader or Error ~ "workspace" or VCL_Error ~ "(?i)
 varnishlog -q 'LostHeader' -i ReqURL,LostHeader,ReqHeader -I 'ReqHeader:^(?i)(cookie|authorization):'
 ```
 
+**Count the header lines first.** A header that does not fit because the header table is full logs exactly what a workspace overflow logs: `LostHeader <name>`, then `Error out of workspace (req)`, and it counts `MAIN.losthdr` and `MAIN.ws_client_overflow`. The table holds `http_max_hdr` (64) lines, 5 of them reserved for the request or status line, so 59 headers fit, whatever the workspace size. Reproduced on 6.0.18r3 and 6.0.18r8 with `workspace_client=1m`: 58 client headers plus `X-Forwarded-For`, then `set req.http.X-Url = req.url` in `vcl_recv` gave `LostHeader X-Url`, `Error out of workspace (req)`, `MAIN.ws_client_overflow 1`. VCL that then copies the lost header back (`set req.url = req.http.X-Url`) fails with `VCL_Error Setting req.url to empty string`: a 503 "VCL failed" on every request.
+
+```sh
+# header lines each failing request held when its first header was lost
+varnishlog -d -g vxid -q 'LostHeader' -i ReqHeader,ReqUnset,LostHeader | \
+  awk '/^\*/{n=0; d=0} d{next} /ReqHeader/{n++} /ReqUnset/{n--} /LostHeader/{print n; d=1}'
+```
+
+- Count at `http_max_hdr` − 5, or one more when Varnish merged duplicate headers such as two `X-Forwarded-For` → **header table full**: raise `http_max_hdr` (128) and unset unused headers early in `vcl_recv` (proxy, WAF and tracing `X-*` headers, a duplicated `X-Forwarded-For`). Raising `workspace_client` does nothing. Backend side: the same count with `Bereq*` or `Beresp*`.
+- Net count well below it → real workspace overflow: the table below.
+- In a gather, `scripts/vg-log -s` prints this count on its `lost headers:` line.
+
+Guard every copy of a header your VCL set earlier (`if (req.http.X-Url) { set req.url = req.http.X-Url; }`), so that one lost header cannot become a 503.
+
 | Evidence | Cause | Fix |
 |---|---|---|
 | `VCL_Error <vmod>...: Out of workspace` (`cookieplus`, `headerplus`, `urlplus`, `jwt`, `rewrite`) | An Enterprise VMOD allocates per request | Expected cost of the VMOD: raise `workspace_client` |
-| Big `Cookie`/`Authorization`, many headers | Client data fills the workspace | Strip unused cookies early, then raise |
+| Header lines at `http_max_hdr` − 5 | Header table full, not workspace | Raise `http_max_hdr`; unset unused headers |
+| Big `Cookie`/`Authorization` values | Client data fills the workspace | Strip unused cookies early, then raise |
 | VCL concatenations, `regsuball` on long values, restarts | Strings are copied, nothing is freed until the request ends | Rewrite the VCL to copy less |
 | `ws_backend_overflow`, `FetchError out of workspace` | Big origin headers, bereq manipulation, retries | Raise `workspace_backend` |
 
@@ -325,7 +340,7 @@ varnishscoreboard                                                               
 
 ## 400s and lost headers
 
-`BogoHeader` = a malformed or oversized request (400 at once) or backend response (fetch fails). `Too many headers` → `http_max_hdr` (64); `Header too long` → `http_req_hdr_len`/`http_resp_hdr_len` (8k). `LostHeader` and `MAIN.losthdr` = VCL added more than fits. On HTTP/2 (off by default, `feature +http2`), an oversized header list closes the whole connection: `h2_max_header_list_size`. Raise limits together with `workspace_client` ([parameters.md](parameters.md#http_req_hdr_len-and-the-header-limits)).
+`BogoHeader` = a malformed or oversized request (400 at once) or backend response (fetch fails). `Too many headers` → `http_max_hdr` (64); `Header too long` → `http_req_hdr_len`/`http_resp_hdr_len` (8k). `LostHeader` and `MAIN.losthdr` = VCL added more than fits: more lines than `http_max_hdr`, or no workspace left. Both log `out of workspace`: count the lines ([Workspace overflow](#workspace-overflow)). On HTTP/2 (off by default, `feature +http2`), an oversized header list closes the whole connection: `h2_max_header_list_size`. Raise limits together with `workspace_client` ([parameters.md](parameters.md#http_req_hdr_len-and-the-header-limits)).
 
 ## Client TLS failures
 

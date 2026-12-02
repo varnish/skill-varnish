@@ -1,0 +1,40 @@
+varnishtest "ent-debug-07: a CDN request fills the header table (http_max_hdr), not the workspace"
+
+# Reproduces the fixture: 57 client headers + X-Forwarded-For merge + X-Portal
+# + X-Forwarded-Host = 59 lines = http_max_hdr (64) - 5 reserved. X-Url is
+# lost, logged as "out of workspace", and req.url becomes empty: 503.
+# workspace_client is 512k throughout. Run both:
+#   varnishtest -D maxhdr=64 -D status=503 reproduce.vtc    # the fixture
+#   varnishtest -D maxhdr=128 -D status=200 reproduce.vtc   # the fix
+
+server s1 -repeat 2 {
+	rxreq
+	txresp -body "ok"
+} -start
+
+varnish v1 -arg "-p workspace_client=512k" -arg "-p http_max_hdr=${maxhdr}" -vcl+backend {
+	import std;
+
+	sub vcl_recv {
+		if (req.restarts == 0) {
+			set req.http.X-Portal = std.tolower(req.http.host);
+			set req.http.X-Forwarded-Host = req.http.X-Portal;
+			set req.http.X-Url = regsub(req.url, "\?(utm_[^&]*&?)+$", "");
+		}
+		set req.url = req.http.X-Url;
+		unset req.http.Cookie;
+		return (hash);
+	}
+} -start
+
+client c1 {
+	txreq -url "/category/shoes" -hdr "Host: www.shop.example" -hdr "Accept: */*"
+	rxresp
+	expect resp.status == 200
+} -run
+
+client c2 {
+	txreq -url "/category/shoes"  -hdr "Host: www.shop.example" -hdr "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0" -hdr "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" -hdr "Accept-Language: de-DE,de;q=0.9,en;q=0.8" -hdr "Accept-Encoding: gzip, deflate, br, zstd" -hdr "Referer: https://www.shop.example/" -hdr "Origin: https://www.shop.example" -hdr "Cookie: session=4f1c2a9b; consent=1" -hdr "Sec-Fetch-Dest: document" -hdr "Sec-Fetch-Mode: navigate" -hdr "Sec-Fetch-Site: same-origin" -hdr "Sec-Fetch-User: ?1" -hdr "Sec-CH-UA: \"Chromium\";v=\"139\"" -hdr "Sec-CH-UA-Mobile: ?0" -hdr "Sec-CH-UA-Platform: \"Linux\"" -hdr "Upgrade-Insecure-Requests: 1" -hdr "Priority: u=0, i" -hdr "X-Forwarded-For: 203.0.113.45" -hdr "X-Forwarded-Proto: https" -hdr "X-Real-IP: 203.0.113.45" -hdr "Via: 1.1 edge-fra-07 (EdgeCDN)" -hdr "CDN-Loop: edgecdn; loops=1" -hdr "Traceparent: 00-7d3f1a2b9c8e4f60a1b2c3d4e5f60718-1a2b3c4d5e6f7081-01" -hdr "Tracestate: edgecdn=1a2b3c4d" -hdr "X-Request-Id: 9f2e6c1a-3b7d-4e8f-a0c5-6d1e2f3a4b5c" -hdr "X-Edge-Request-Id: 01JDX7Q4M8N2P6R0S3T5V7W9Y1" -hdr "X-Edge-Pop: FRA07" -hdr "X-Edge-Region: eu-central" -hdr "X-Edge-Server: fra07-cache-112" -hdr "X-Edge-Connection-Id: 88213374" -hdr "X-Edge-Client-Country: DE" -hdr "X-Edge-Client-Region: HH" -hdr "X-Edge-Client-City: Hamburg" -hdr "X-Edge-Client-ASN: 64500" -hdr "X-Edge-Client-Latitude: 53.55" -hdr "X-Edge-Client-Longitude: 9.99" -hdr "X-Edge-Device-Type: desktop" -hdr "X-Edge-Bot-Score: 12" -hdr "X-Edge-Bot-Verified: false" -hdr "X-Edge-TLS-Version: TLSv1.3" -hdr "X-Edge-TLS-Cipher: TLS_AES_128_GCM_SHA256" -hdr "X-Edge-JA4: t13d1516h2_8daaf6152771_b186095e22b6" -hdr "X-Edge-HTTP-Version: h2" -hdr "X-Edge-Cache-Key: www.shop.example/category/shoes" -hdr "X-Edge-Cache-Status: MISS" -hdr "X-Edge-Original-URL: https://www.shop.example/category/shoes" -hdr "X-Edge-Origin-Shield: fra-shield-2" -hdr "X-Edge-Origin-Host: www.shop.example" -hdr "X-Edge-Pullzone: shop-www" -hdr "X-Edge-Auth: 8b0f3e1d7a6c5b4a" -hdr "X-WAF-Score: 0" -hdr "X-WAF-Action: allow" -hdr "X-WAF-Rules: none" -hdr "X-WAF-Mode: block" -hdr "X-WAF-Ruleset: 2026.11" -hdr "X-Edge-Signature: v1=3c9f0d2e8b7a6f5e" -hdr "X-Edge-Timestamp: 1795941202"
+	rxresp
+	expect resp.status == ${status}
+} -run

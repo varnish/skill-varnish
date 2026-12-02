@@ -139,10 +139,10 @@ Pressure builds in this order: `MAIN.threads` climbs to `thread_pools × thread_
 
 | Counter | Meaning | Alarm | Do |
 |---|---|---|---|
-| `MAIN.ws_client_overflow` | Client workspace exhausted; client gets 500/503 (`MAIN.client_resp_500` counts delivery failures) | Warn on increase | Find the cause in the log, then [workspace_client](parameters.md#workspace_client) (64k default) |
+| `MAIN.ws_client_overflow` | Client workspace exhausted, or a full header table (`http_max_hdr`) counted the same way; client gets 500/503 (`MAIN.client_resp_500` counts delivery failures) | Warn on increase | Count the header lines ([troubleshooting.md](troubleshooting.md#workspace-overflow)), then [workspace_client](parameters.md#workspace_client) (64k default) |
 | `MAIN.ws_backend_overflow` | Backend workspace exhausted; fetch fails or headers dropped | Warn on increase | [workspace_backend](parameters.md#workspace_backend) |
 | `MAIN.vcl_fail` | VCL failures (`return (fail)`, VMOD error, workspace in VCL) | Page on increase | `varnishlog -g request -q 'VCL_Error'` |
-| `MAIN.losthdr` | Headers dropped: too many or no workspace | Warn | `LostHeader` records; header limits |
+| `MAIN.losthdr` | Headers dropped: too many lines (`http_max_hdr`) or no workspace; both log `out of workspace` | Warn | `LostHeader` records; count the header lines ([troubleshooting.md](troubleshooting.md#workspace-overflow)) |
 
 Enterprise VMODs (`cookieplus`, `headerplus`, `urlplus`, `jwt`...) allocate from the workspace: an overflow right after a deploy that added one is the usual story ([architecture.md](architecture.md#workspaces-and-why-they-overflow)).
 

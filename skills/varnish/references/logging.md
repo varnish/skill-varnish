@@ -56,7 +56,7 @@ Full list: `varnishd -x vsl` or [vsl(7)](https://www.varnish.org/docs/reference/
 | `RespStatus`, `RespReason`, `RespHeader` | what the client got |
 | `BereqURL`, `BereqHeader`, `BerespStatus`, `BerespHeader` | what was sent to / received from the backend |
 | `FetchError` | why a fetch failed: `backend app: fail errno 111 (Connection refused)`, `first byte timeout`, `backend app: busy` or `backend app: unhealthy` |
-| `Error`, `VCL_Error`, `LostHeader` | Varnish errors (`out of workspace (req)`, `workspace_client overflow`); VCL runtime errors; headers dropped for lack of workspace |
+| `Error`, `VCL_Error`, `LostHeader` | Varnish errors (`out of workspace (req)`, `workspace_client overflow`); VCL runtime errors; headers dropped for lack of workspace or because the header table is full (`http_max_hdr`; it also logs `out of workspace`) |
 | `VCL_call` / `VCL_return` | path through the state machine: `RECV`→`HASH`→`HIT`/`MISS`/`PASS`→`DELIVER`, `BACKEND_ERROR`, `SYNTH` ([vcl-fsm.md](vcl-fsm.md)) |
 | `VCL_Log` | your `std.log()` lines |
 | `Hit`, `HitMiss`, `HitPass` | cache hit; hit on a hit-for-miss / hit-for-pass marker |
@@ -166,7 +166,7 @@ varnishlog -b -q 'BerespStatus >= 500' -i BereqURL,BerespStatus  # backend 5xx (
 varnishlog -q '*Error'                                        # Error, FetchError or VCL_Error anywhere
 varnishlog -g request -q "VCL_call eq 'BACKEND_ERROR'"        # fetches that ended in vcl_backend_error
 varnishlog -g request -q "VCL_call eq 'SYNTH' and RespStatus >= 500"  # client-side synth errors
-varnishlog -q 'Error ~ "workspace" or LostHeader'             # workspace overflow (often a 500)
+varnishlog -q 'Error ~ "workspace" or LostHeader'             # workspace overflow or full header table (often a 500/503)
 varnishlog -g raw -i Backend_health                           # probe results, live
 ```
 

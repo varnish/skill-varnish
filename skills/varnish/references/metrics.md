@@ -161,7 +161,7 @@ Pressure builds in this order: `threads` climbs, then `threads_limited`, then `s
 
 Why workspaces overflow: [architecture.md](architecture.md#workspaces-and-why-they-overflow).
 
-20. `MAIN.ws_client_overflow`: client workspace ran out; the client gets a 500/503 (`MAIN.client_resp_500` counts delivery failures).
+20. `MAIN.ws_client_overflow`: client workspace ran out, or the header table was full (`http_max_hdr`, counted the same way: [troubleshooting.md](troubleshooting.md#workspace-overflow)); the client gets a 500/503 (`MAIN.client_resp_500` counts delivery failures).
     - Healthy 0. Alarming: rising.
     - Do: find the cause in the log first (`varnishlog -g request -q 'VCL_Error ~ "(?i)workspace" or Error ~ "(?i)workspace"'`), then [workspace_client](parameters.md#workspace_client).
     - `varnishstat -1 -f MAIN.ws_client_overflow`

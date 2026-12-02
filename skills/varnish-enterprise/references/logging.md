@@ -54,7 +54,7 @@ Full list with formats: `varnishd -x vsl`. Client tags start with `Req`/`Resp`, 
 | `RespStatus`, `RespReason`, `RespHeader` | what the client got |
 | `BereqURL`, `BereqHeader`, `BerespStatus`, `BerespHeader` | what was sent to / received from the backend |
 | `FetchError` | why a fetch failed: `backend boot.app: fail errno 111 (Connection refused)`, `HTC idle (3)` (first byte timeout), `backend boot.app: unhealthy` ([troubleshooting.md](troubleshooting.md#503-and-backend-fetch-failed)) |
-| `Error`, `VCL_Error`, `LostHeader` | Varnish errors (workspace overflow, `Illegal 'Vary' header`), VCL runtime errors (often a VMOD: `cookieplus...: Out of workspace`), headers dropped |
+| `Error`, `VCL_Error`, `LostHeader` | Varnish errors (workspace overflow, `Illegal 'Vary' header`), VCL runtime errors (often a VMOD: `cookieplus...: Out of workspace`), headers dropped (no workspace, or header table full at `http_max_hdr`: both log `out of workspace`) |
 | `VCL_call` / `VCL_return` | path through the state machine: `RECV`→`HASH`→`HIT`/`MISS`/`PASS`→`DELIVER`, `BACKEND_ERROR`, `SYNTH` ([vcl-fsm.md](vcl-fsm.md)) |
 | `VCL_Log` | `std.log()` lines, and the `Cluster:`, `udo:` and `otel-` lines of shipped VCL |
 | `Hit`, `HitMiss`, `HitPass` | cache hit; hit on a hit-for-miss / hit-for-pass marker |
@@ -177,7 +177,7 @@ varnishlog -b -q 'FetchError' -i BereqURL,FetchError          # why fetches fail
 varnishlog -q '*Error'                                        # Error, FetchError or VCL_Error anywhere
 varnishlog -g request -q "VCL_call eq 'BACKEND_ERROR'"        # fetches that ended in vcl_backend_error
 varnishlog -g request -q "VCL_call eq 'SYNTH' and RespStatus >= 500"  # client-side synth errors
-varnishlog -q 'Error ~ "workspace" or LostHeader'             # workspace overflow (often a 500)
+varnishlog -q 'Error ~ "workspace" or LostHeader'             # workspace overflow or full header table (often a 500/503)
 varnishlog -g raw -i Backend_health                           # probe results, live
 ```
 

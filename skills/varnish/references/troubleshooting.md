@@ -52,7 +52,7 @@ varnishadm param.show changed           # what someone already tuned
 | `MAIN.uptime` much lower than `MGT.uptime`, `MGT.child_start` > 1, `child_panic`/`child_died` > 0 | [Panics and child restarts](#panics-and-child-restarts) |
 | `fetch_failed`, `backend_fail`, `backend_unhealthy`, `backend_busy` rising; `sick` backends | [503 and "Backend fetch failed"](#503-and-backend-fetch-failed) |
 | `sess_dropped`/`req_dropped` > 0, `threads_limited`/`sess_queued` rising, `threads_failed` > 0 | [Thread starvation](#thread-starvation-queued-and-dropped-sessions) |
-| `ws_*_overflow` > 0, `LostHeader` or `out of workspace` in the log | [Workspace overflow](#workspace-overflow) |
+| `ws_*_overflow` > 0, `LostHeader` or `out of workspace` in the log | [Workspace overflow](#workspace-overflow): count the header lines first |
 | `n_lru_limited` > 0, `n_lru_nuked` rising, `g_space` near 0 | [LRU nuking and full storage](#lru-nuking-and-full-storage) |
 | `cache_hit / (cache_hit + cache_miss)` low, or `s_pass` large | [Low hit rate](#low-hit-rate) |
 | `-d` returned nothing | Start a live `varnishlog` (same query, no `-d`), then reproduce |
@@ -236,9 +236,24 @@ varnishlog -g request -q 'LostHeader or Error ~ "workspace" or VCL_Error ~ "(?i)
 varnishlog -q 'LostHeader' -i ReqURL,LostHeader -I 'ReqHeader:^(?i)(cookie|authorization):'   # how big are cookies/JWTs?
 ```
 
+**Count the header lines first.** A header that does not fit because the header table is full logs exactly what a workspace overflow logs: `LostHeader <name>`, then `Error out of workspace (req)`, and it counts `MAIN.losthdr` and `MAIN.ws_client_overflow`. The table holds `http_max_hdr` (64) lines, 5 of them reserved for the request or status line, so 59 headers fit, whatever the workspace size. Reproduced on 9.1.0 with `workspace_client=1m`: 58 client headers plus `X-Forwarded-For`, then `set req.http.X-Url = req.url` in `vcl_recv` gave `LostHeader X-Url`, `Error out of workspace (req)`, `MAIN.ws_client_overflow 1`. VCL that then copies the lost header back (`set req.url = req.http.X-Url`) fails with `VCL_Error Setting req.url to empty string`: a 503 "VCL failed" on every request.
+
+```sh
+# header lines each failing request held when its first header was lost
+varnishlog -d -g vxid -q 'LostHeader' -i ReqHeader,ReqUnset,LostHeader | \
+  awk '/^\*/{n=0; d=0} d{next} /ReqHeader/{n++} /ReqUnset/{n--} /LostHeader/{print n; d=1}'
+```
+
+- Count at `http_max_hdr` − 5, or one more when Varnish merged duplicate headers such as two `X-Forwarded-For` → **header table full**: raise `http_max_hdr` (128) and unset unused headers early in `vcl_recv` (proxy, WAF and tracing `X-*` headers, a duplicated `X-Forwarded-For`). Raising `workspace_client` does nothing. Backend side: the same count with `Bereq*` or `Beresp*`.
+- Net count well below it → real workspace overflow: the table below.
+- In a gather, `scripts/vg-log -s` prints this count on its `lost headers:` line.
+
+Guard every copy of a header your VCL set earlier (`if (req.http.X-Url) { set req.url = req.http.X-Url; }`), so that one lost header cannot become a 503.
+
 | Evidence | Cause | Fix |
 |---|---|---|
-| Big `Cookie`, `Authorization` or many headers on the failing requests | Client data fills `workspace_client` | Strip unused cookies early in `vcl_recv`; then raise `workspace_client` |
+| Header lines at `http_max_hdr` − 5 | Header table full, not workspace | Raise `http_max_hdr`; unset unused headers |
+| Big `Cookie` or `Authorization` values on the failing requests | Client data fills `workspace_client` | Strip unused cookies early in `vcl_recv`; then raise `workspace_client` |
 | VCL concatenates headers, `regsuball` on long values, loops via restarts | VCL copies strings (nothing is freed until the request ends) | Rewrite the VCL to copy less |
 | A VMOD call right before the error | VMOD allocates on workspace | Check the VMOD's docs/options |
 | `ws_backend_overflow`, `FetchError out of workspace` | Big origin headers, `bereq` manipulation, retries (they reuse the workspace) | Raise `workspace_backend` |

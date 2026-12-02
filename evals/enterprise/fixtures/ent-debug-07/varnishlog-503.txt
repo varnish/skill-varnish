@@ -1,0 +1,98 @@
+*   << Request  >> 1004      
+-   Begin          req 1003 rxreq
+-   Timestamp      Start: 1796175940.359062 0.000000 0.000000
+-   Timestamp      Req: 1796175940.359062 0.000000 0.000000
+-   ReqStart       127.0.0.1 60360 a0 http
+-   ReqMethod      GET
+-   ReqURL         /category/shoes
+-   ReqProtocol    HTTP/1.1
+-   ReqHeader      Host: www.shop.example
+-   ReqHeader      User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0
+-   ReqHeader      Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+-   ReqHeader      Accept-Language: de-DE,de;q=0.9,en;q=0.8
+-   ReqHeader      Accept-Encoding: gzip, deflate, br, zstd
+-   ReqHeader      Referer: https://www.shop.example/
+-   ReqHeader      Origin: https://www.shop.example
+-   ReqHeader      Cookie: session=4f1c2a9b; consent=1
+-   ReqHeader      Sec-Fetch-Dest: document
+-   ReqHeader      Sec-Fetch-Mode: navigate
+-   ReqHeader      Sec-Fetch-Site: same-origin
+-   ReqHeader      Sec-Fetch-User: ?1
+-   ReqHeader      Sec-CH-UA: "Chromium";v="139"
+-   ReqHeader      Sec-CH-UA-Mobile: ?0
+-   ReqHeader      Sec-CH-UA-Platform: "Linux"
+-   ReqHeader      Upgrade-Insecure-Requests: 1
+-   ReqHeader      Priority: u=0, i
+-   ReqHeader      X-Forwarded-For: 203.0.113.45
+-   ReqHeader      X-Forwarded-Proto: https
+-   ReqHeader      X-Real-IP: 203.0.113.45
+-   ReqHeader      Via: 1.1 edge-fra-07 (EdgeCDN)
+-   ReqHeader      CDN-Loop: edgecdn; loops=1
+-   ReqHeader      Traceparent: 00-7d3f1a2b9c8e4f60a1b2c3d4e5f60718-1a2b3c4d5e6f7081-01
+-   ReqHeader      Tracestate: edgecdn=1a2b3c4d
+-   ReqHeader      X-Request-Id: 9f2e6c1a-3b7d-4e8f-a0c5-6d1e2f3a4b5c
+-   ReqHeader      X-Edge-Request-Id: 01JDX7Q4M8N2P6R0S3T5V7W9Y1
+-   ReqHeader      X-Edge-Pop: FRA07
+-   ReqHeader      X-Edge-Region: eu-central
+-   ReqHeader      X-Edge-Server: fra07-cache-112
+-   ReqHeader      X-Edge-Connection-Id: 88213374
+-   ReqHeader      X-Edge-Client-Country: DE
+-   ReqHeader      X-Edge-Client-Region: HH
+-   ReqHeader      X-Edge-Client-City: Hamburg
+-   ReqHeader      X-Edge-Client-ASN: 64500
+-   ReqHeader      X-Edge-Client-Latitude: 53.55
+-   ReqHeader      X-Edge-Client-Longitude: 9.99
+-   ReqHeader      X-Edge-Device-Type: desktop
+-   ReqHeader      X-Edge-Bot-Score: 12
+-   ReqHeader      X-Edge-Bot-Verified: false
+-   ReqHeader      X-Edge-TLS-Version: TLSv1.3
+-   ReqHeader      X-Edge-TLS-Cipher: TLS_AES_128_GCM_SHA256
+-   ReqHeader      X-Edge-JA4: t13d1516h2_8daaf6152771_b186095e22b6
+-   ReqHeader      X-Edge-HTTP-Version: h2
+-   ReqHeader      X-Edge-Cache-Key: www.shop.example/category/shoes
+-   ReqHeader      X-Edge-Cache-Status: MISS
+-   ReqHeader      X-Edge-Original-URL: https://www.shop.example/category/shoes
+-   ReqHeader      X-Edge-Origin-Shield: fra-shield-2
+-   ReqHeader      X-Edge-Origin-Host: www.shop.example
+-   ReqHeader      X-Edge-Pullzone: shop-www
+-   ReqHeader      X-Edge-Auth: 8b0f3e1d7a6c5b4a
+-   ReqHeader      X-WAF-Score: 0
+-   ReqHeader      X-WAF-Action: allow
+-   ReqHeader      X-WAF-Rules: none
+-   ReqHeader      X-WAF-Mode: block
+-   ReqHeader      X-WAF-Ruleset: 2026.11
+-   ReqHeader      X-Edge-Signature: v1=3c9f0d2e8b7a6f5e
+-   ReqHeader      X-Edge-Timestamp: 1795941202
+-   ReqUnset       X-Forwarded-For: 203.0.113.45
+-   ReqHeader      X-Forwarded-For: 203.0.113.45, 127.0.0.1
+-   VCL_call       RECV
+-   ReqHeader      X-Portal: www.shop.example
+-   ReqHeader      X-Forwarded-Host: www.shop.example
+-   LostHeader     X-Url: /category/shoes
+-   Error          out of workspace (req)
+-   VCL_Error      Setting req.url to empty string
+-   VCL_return     fail
+-   ReqUnset       Accept-Encoding: gzip, deflate, br, zstd
+-   Error          out of workspace (req)
+-   LostHeader     Accept-Encoding: br, gzip
+-   VCL_call       HASH
+-   VCL_return     lookup
+-   RespHeader     Date: Wed, 02 Dec 2026 01:45:40 GMT
+-   RespHeader     Server: Varnish
+-   RespHeader     X-Varnish: 1004
+-   RespProtocol   HTTP/1.1
+-   RespStatus     503
+-   RespReason     Service Unavailable
+-   RespReason     VCL failed
+-   VCL_call       SYNTH
+-   RespHeader     Content-Type: text/html; charset=utf-8
+-   RespHeader     Retry-After: 5
+-   VCL_return     deliver
+-   Timestamp      Process: 1796175940.359385 0.000323 0.000323
+-   RespHeader     Content-Length: 251
+-   Storage        malloc Transient
+-   RespHeader     Connection: close
+-   Timestamp      Resp: 1796175940.359470 0.000408 0.000085
+-   ReqAcct        1922 0 1922 194 251 445
+-   End            
+

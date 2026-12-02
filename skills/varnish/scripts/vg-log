@@ -25,7 +25,8 @@ Usage: $PROG [-g GATHER_DIR] [-m auto|local|docker] [-t log|ncsa|json] [-n] [--]
            json = varnishlog-json (all three ship with Varnish Cache)
   -s       summary report: time span, handling and status mix,
            response times, 5xx URLs, FetchError and VCL_Error reasons,
-           uncacheable responses, incomplete or overflowed transactions
+           uncacheable responses, lost headers (header table full or
+           workspace), incomplete or overflowed transactions
   -n       dry run: print the command instead of running it
   -h, --help  this help
 
@@ -153,6 +154,7 @@ if [ "$DRY" -eq 1 ]; then
     run varnishncsa -F '%t %{Varnish:handling}x %s %{Varnish:time_firstbyte}x %U%q'
     run varnishlog -g raw -i FetchError,VCL_Error,TTL
     run varnishlog -g request -i VSL
+    run varnishlog -g vxid -q LostHeader -i ReqHeader,ReqUnset,RespHeader,RespUnset,BereqHeader,BereqUnset,BerespHeader,BerespUnset,LostHeader
     exit 0
 fi
 
@@ -166,6 +168,7 @@ failed() {
 NCSA=$(run varnishncsa -F '%t %{Varnish:handling}x %s %{Varnish:time_firstbyte}x %U%q') || failed $? varnishncsa
 RAWREC=$(run varnishlog -g raw -i FetchError,VCL_Error,TTL) || failed $? varnishlog
 VSLREC=$(run varnishlog -g request -i VSL) || failed $? varnishlog
+LOSTREC=$(run varnishlog -g vxid -q LostHeader -i ReqHeader,ReqUnset,RespHeader,RespUnset,BereqHeader,BereqUnset,BerespHeader,BerespUnset,LostHeader) || failed $? varnishlog
 
 echo "== varnishlog.raw summary (${MODE}${IMAGE:+ $IMAGE}; client transactions, last vsl_space of traffic, times in UTC)"
 if [ -z "$NCSA" ]; then
@@ -215,4 +218,33 @@ else
     echo "log store overflow: none"
 fi
 echo "incomplete transactions: $TMO timed out (-T), $FLU still open at end of capture (expected in a ring dump)"
+
+# Lost headers: a full header table (http_max_hdr) logs the same
+# "LostHeader" + "Error out of workspace" as a real workspace overflow.
+# Count the header lines each transaction held when its first header was
+# lost: http_max_hdr - 5 (request/status line slots) means the table was full.
+MAXHDR=64
+for f in "$G"/*varnishadm_--_param_show; do
+    [ -f "$f" ] && [ ! -L "$f" ] || continue
+    v=$(awk '$1 == "http_max_hdr" && $2 ~ /^[0-9]+$/ { print $2; exit }' "$f")
+    [ -n "$v" ] && MAXHDR=$v
+done
+awk -v max="$MAXHDR" '
+    /^\*/ { tx++; done = 0; delete n; next }
+    done || NF < 2 { next }
+    $2 ~ /^(Req|Resp|Bereq|Beresp)Header$/ { k = $2; sub(/Header$/, "", k); n[k]++; next }
+    $2 ~ /^(Req|Resp|Bereq|Beresp)Unset$/ { k = $2; sub(/Unset$/, "", k); n[k]--; next }
+    $2 == "LostHeader" {
+        m = 0; for (k in n) if (n[k] > m) m = n[k]
+        nt++; if (m >= max - 5) full++
+        if (nt == 1 || m > hi) hi = m
+        if (nt == 1 || m < lo) lo = m
+        done = 1
+    }
+    END {
+        if (!nt) { print "lost headers: none"; exit }
+        printf "lost headers: %d transaction(s); header lines when the first was lost: min %d, max %d (http_max_hdr %d: %d fit, 1 more if duplicate headers were merged)\n", nt, lo, hi, max, max - 5
+        if (full) printf "  %d of them had a full header table: raise http_max_hdr or unset headers; workspace_* does not help\n", full
+        if (nt - full) printf "  %d of them had room in the table: workspace overflow (big values, VCL copies)\n", nt - full
+    }' <<<"$LOSTREC"
 exit 0

@@ -1,6 +1,6 @@
 ---
 name: varnish
-description: Varnish Cache 9.0+ (open source, not Varnish Enterprise / varnish-plus) for admins and developers. Use when installing, configuring, operating, debugging or tuning Varnish as an HTTP cache or reverse proxy; writing, reviewing or testing VCL; or when the task mentions varnishd, varnishadm, varnishlog, varnishstat, varnishncsa, varnishlog-json, varnishtest or VTC, varnishgather, varnish-otel, vmods, the cache hit rate, 503 or Guru Meditation errors, purge, ban, grace, TTL, backends and probes, workspace overflow, or the official varnish Docker image.
+description: Varnish Cache 9.0+ (open source, not Varnish Enterprise / varnish-plus) for admins and developers. Use when installing, configuring, operating, debugging or tuning Varnish as an HTTP cache or reverse proxy; writing, reviewing or testing VCL; writing a VMOD in Rust (varnish-rs, the `varnish` crate, `#[varnish::vmod]`, `run_vtc_tests!`); or when the task mentions varnishd, varnishadm, varnishlog, varnishstat, varnishncsa, varnishlog-json, varnishtest or VTC, varnishgather, varnish-otel, vmods, the cache hit rate, 503 or Guru Meditation errors, purge, ban, grace, TTL, backends and probes, workspace overflow, or the official varnish Docker image.
 ---
 
 # Varnish Cache 9

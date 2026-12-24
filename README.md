@@ -46,6 +46,7 @@ skills/varnish-enterprise/
   scripts/       vg-check and vg-log, Enterprise versions
 evals/cache/     scenarios and fixtures for the varnish skill
 evals/enterprise/  scenarios and fixtures for the varnish-enterprise skill
+evals/triggering/  prompts that check when the skills load
 tools/           check.sh and the tests that keep the skills correct (see Contributing)
 ```
 
